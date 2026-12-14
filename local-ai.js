@@ -57,17 +57,19 @@ function routeConsultation(question,history,byId){
  function startLocalModel(){
   if(worker||busy||ready)return;busy=true;mode="loading";report("Preparing local AI. First use may download approximately 400 MB. Your queued question will be sent on this device when ready.");state();
   try{
-   const instance=new window.Worker(new window.URL("local-ai-worker.js?v=20261214-consultant",document.baseURI),{type:"module"});worker=instance;state();
+   const instance=new window.Worker(new window.URL("local-ai-worker.js?v=20261214-long-input",document.baseURI),{type:"module"});worker=instance;state();
    instance.onerror=()=>{if(worker===instance)halt("Local AI failed to initialise.")};
    instance.onmessage=({data:d})=>{
     if(worker!==instance)return;
     if(d.type==="progress"){if(d.status==="progress"&&Number.isFinite(d.percent))report("Downloading "+(d.file||"model file")+" · "+Math.max(0,Math.min(100,d.percent))+"% (current file)");else if(d.status==="initiate")report("Loading "+(d.file||"model resources")+"…");else if(d.status==="done")report("Loaded "+(d.file||"a model resource")+". Preparing remaining resources…")}
     else if(d.type==="ready"){if(ready)return;clearTimer();ready=true;busy=false;mode="ai";const q=queued;queued="";report("Local AI ready. Messages are processed on your device.");state();if(q)generate(q);else input.focus()}
+    else if(d.type==="reading-input"){report("Reading your input · section "+d.current+" of "+d.total+". You can stop or switch to guided mode.");watchdog(60000)}
+    else if(d.type==="consolidating-input"){report("Combining findings from your input…");watchdog(60000)}
     else if(d.type==="consulting"){report("Reviewing your challenge with our internal AI expertise…");watchdog(60000)}
     else if(d.type==="internal-progress"){if(pending)watchdog(45000)}
     else if(d.type==="generating"){report("Generating on your device · waiting for first words. Switch to guided mode if needed.");watchdog(60000)}
     else if(d.type==="delta"){if(!pending||!answerNode||typeof d.text!=="string"||!d.text)return;streamed+=d.text;answerNode.querySelector("p").textContent=streamed;transcript.scrollTop=transcript.scrollHeight;report("Writing your response…");watchdog(45000)}
-    else if(d.type==="answer"){if(!pending)return;clearTimer();remember(pending,d.answer);pending="";pendingNode=null;if(answerNode)answerNode.querySelector("p").textContent=d.answer;else say(agentName,d.answer);answerNode=null;streamed="";transcript.scrollTop=transcript.scrollHeight;busy=false;report("AI draft · verify before relying on it.");state();input.focus()}
+    else if(d.type==="answer"){if(!pending)return;clearTimer();remember(typeof d.contextQuestion==="string"?d.contextQuestion:pending,d.answer);pending="";pendingNode=null;if(answerNode)answerNode.querySelector("p").textContent=d.answer;else say(agentName,d.answer);answerNode=null;streamed="";transcript.scrollTop=transcript.scrollHeight;busy=false;report(d.summarized?"AI draft based on condensed notes from all input sections · verify against your original document.":"AI draft · verify before relying on it.");state();input.focus()}
     else if(d.type==="error")halt("Local AI could not complete the request. ("+String(d.message||"Unknown error")+")");
    };
    watchdog(600000);instance.postMessage({type:"load"});
