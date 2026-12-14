@@ -310,3 +310,20 @@ footer{border-top:0;background:linear-gradient(115deg,#32205f,#4a3181 58%,#0b5d6
  #local-chat .consult-bottom,#local-chat .chat-copyright{padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){#local-chat .suggestion-card{transition:none}#local-chat .suggestion-card:hover{transform:none}}
+
+
+/* Browser-local document intake */
+#local-chat .attach-document{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 11px;background:#f5efff;border:1px solid #e1d3f6;border-radius:10px;color:#5836a4;box-shadow:none;font-size:12px}
+#local-chat .attach-document svg{width:16px;height:16px;flex:none}
+#local-chat .attach-document:hover:not(:disabled){background:#eaddff;color:#48278d;border-color:#c6a9ef}
+#local-chat .consult-composer .actions .muted{margin-right:auto}
+.document-intake{width:min(720px,calc(100vw - 26px));padding:26px}
+.document-intake h2{margin:5px 0 9px;font-size:26px}
+.document-intake p{font-size:13px}
+.document-intake .document-picker{margin-top:16px;padding:14px;border-radius:14px;border:1px dashed #b9a0e4;background:#faf7ff}
+.document-intake input[type=file]{padding:9px;background:white}
+.document-intake .document-preview-label{margin-top:15px}
+.document-intake textarea{font:14px/1.55 system-ui,sans-serif;min-height:180px;resize:vertical}
+.document-intake .actions{justify-content:flex-end}
+.document-intake .document-status{min-height:32px;margin-top:10px;color:#614887;font-size:12px;line-height:1.6}
+@media(max-width:680px){.document-intake{padding:17px}.document-intake h2{font-size:23px}.document-intake textarea{min-height:150px}#local-chat .attach-document{min-height:36px}}
