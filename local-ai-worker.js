@@ -14,21 +14,41 @@ async function load(){
  })();
  try{return await loading}finally{loading=null}
 }
+// Independent local role passes share one model; only the consultant response is streamed.
+async function runRole(g,messages,maxTokens,onText){
+ let streamed="";
+ const streamer=new Streamer(g.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:chunk=>{
+  if(typeof chunk==="string"&&chunk){streamed+=chunk;if(onText)onText(chunk)}
+ }});
+ const output=await g(messages,{max_new_tokens:maxTokens,do_sample:false,return_full_text:false,streamer});
+ const value=output?.[0]?.generated_text;
+ const answer=typeof value==="string"?value:Array.isArray(value)?value.filter(m=>m.role==="assistant").at(-1)?.content:null;
+ const result=typeof answer==="string"&&answer.trim()?answer.trim():streamed.trim();
+ if(!result)throw Error("The model returned an empty answer.");
+ return result;
+}
 self.onmessage=async e=>{
  if(busy)return;busy=true;
  try{
-  const g=await load();
-  if(e.data.type==="load"){send("ready");return}
-  if(e.data.type!=="generate")throw Error("Unknown operation");
+  const g=await load(),d=e.data;
+  if(d.type==="load"){send("ready");return}
+  if(d.type!=="generate")throw Error("Unknown operation");
+  const question=String(d.question||"").slice(0,1200);
+  const history=Array.isArray(d.history)?d.history.slice(-4).map(m=>({role:m.role==="assistant"?"assistant":"user",content:String(m.content||"").slice(0,450)})):[];
+  const specialists=Array.isArray(d.specialists)?d.specialists.slice(0,2):[];
+  const notes=[];
+  for(const role of specialists){
+   send("consulting");
+   const note=await runRole(g,[
+    {role:"system",content:"You are an internal fictional HR adviser. Role: "+role.name+". Focus: "+role.mission+". Inputs: "+role.inputs+". Quality check: "+role.check+". Give one short diagnostic insight or missing question. No invented facts, individual employment decisions, private data requests or external actions."},
+    ...history,{role:"user",content:question}
+   ],36,()=>send("internal-progress"));
+   notes.push(role.name+": "+note.slice(0,500));
+  }
   send("generating");
-  const messages=e.data.messages;
-  let streamed="";
-  const streamer=new Streamer(g.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:chunk=>{if(typeof chunk==="string"&&chunk){streamed+=chunk;send("delta",{text:chunk})}}});
-  const output=await g(messages,{max_new_tokens:112,do_sample:false,return_full_text:false,streamer});
-  const value=output?.[0]?.generated_text;
-  const answer=typeof value==="string"?value:Array.isArray(value)?value.filter(m=>m.role==="assistant").at(-1)?.content:null;
-  const finalAnswer=typeof answer==="string"&&answer.trim()?answer.trim():streamed.trim();
-  if(!finalAnswer)throw Error("The model returned an empty answer.");
-  send("answer",{answer:finalAnswer});
+  const instructions="You are Shreedha Consulting's front-facing AI sales and consulting adviser. Speak as one friendly consultant. Understand the client's goal first; ask one focused question if context is missing. If enough context, offer a concise next step or options. Treat internal notes as unverified suggestions; never show internal role names, handoffs or notes. No fabricated evidence, pricing, commitments, individual employment decisions or confidential data requests. Use only supplied context. Recommend human review. Keep replies under 60 words. English.";
+  const messages=[{role:"system",content:instructions+(notes.length?"\nInternal advisory notes (not client-facing): "+notes.join(" | "):"")},...history,{role:"user",content:question}];
+  const answer=await runRole(g,messages,96,text=>send("delta",{text}));
+  send("answer",{answer});
  }catch(err){send("error",{message:String(err?.message||err).slice(0,240)})}finally{busy=false}
 };
