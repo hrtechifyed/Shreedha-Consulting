@@ -157,3 +157,82 @@ footer{border-top:0;background:linear-gradient(115deg,#32205f,#4a3181 58%,#0b5d6
 @keyframes network-node{0%,100%{stroke-opacity:.7;fill-opacity:.92}50%{stroke-opacity:1;fill-opacity:1;stroke-width:2.1}}
 @keyframes network-core{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.hero-network *{animation:none!important}.hero-network .network-signal,.hero-network .network-ripple{display:none}}
+
+
+/* Customer-facing conversation workspace. Presentation only. */
+#local-chat{max-width:1040px;margin-inline:auto;padding-block:28px 40px}
+#local-chat .consult-intro{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:0 4px;margin-bottom:20px}
+#local-chat .consult-intro .eyebrow{margin-bottom:6px}
+#local-chat .consult-intro h2{font-size:clamp(27px,4vw,40px);line-height:1.12}
+#local-chat .consult-intro p{font-size:15px;margin-top:7px;color:var(--muted);max-width:680px}
+#local-chat .consult-privacy{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:#e3f9ef;color:#08665e;border:1px solid #c6eadd;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+#local-chat .consult-shell{overflow:hidden;padding:0;background:white;border:1px solid #ddd3f0;border-radius:26px;box-shadow:0 16px 48px #49339b14}
+#local-chat .consult-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px;background:linear-gradient(115deg,#f0e8ff,#e1faf1);border-bottom:1px solid #e2d9f1}
+#local-chat .consult-person{display:flex;align-items:center;gap:13px;min-width:0}
+#local-chat .consult-avatar{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,#8759e5,#5430ba 65%,#07887e);color:white;box-shadow:0 5px 14px #6046bc35}
+#local-chat .consult-avatar svg{width:29px;height:29px}
+#local-chat .consult-person h3{font-size:17px;letter-spacing:-.02em}
+#local-chat .consult-person p{font-size:12px;color:var(--muted);margin-top:3px}
+#local-chat .consult-tools{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+#local-chat .consult-tools .btn{min-height:36px;padding:7px 12px;font-size:12px}
+#local-chat .consult-shell:has(#localActivationHint:not([hidden])) #localEnable{display:none}
+#local-chat #localEnable:disabled,#local-chat #localStop:disabled{display:none}
+#local-chat .consult-activation{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 18px;margin:14px 22px 0;background:linear-gradient(105deg,#f1e9ff,#e7faf2);border:1px solid #d9cdef;border-radius:16px}
+#local-chat .activation-copy{display:flex;gap:12px;align-items:flex-start;min-width:0}
+#local-chat .activation-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#e4d4ff;color:#5830af;flex:none}
+#local-chat .activation-icon svg{width:20px;height:20px}
+#local-chat .consult-activation strong{display:block;font-size:14px;color:#38236e;line-height:1.4}
+#local-chat .consult-activation p{font-size:12px;color:#5a516f;margin-top:3px;line-height:1.5}
+#local-chat .consult-activation .btn{flex:none;min-height:41px;max-width:100%}
+#local-chat .local-transcript{min-height:190px;height:clamp(200px,34vh,440px);padding:24px 26px 20px;background:linear-gradient(180deg,#fff,#faf8ff);gap:18px}
+#local-chat .local-transcript article{max-width:min(86%,680px);padding:14px 18px;border-radius:5px 18px 18px 18px;box-shadow:0 4px 15px #49339b0a;border:1px solid #e6dff3;background:#fff}
+#local-chat .local-transcript article p{font-size:15px;line-height:1.65;color:var(--ink)}
+#local-chat .local-transcript article strong{font-size:11px;letter-spacing:.01em;color:#6242a7}
+#local-chat .local-transcript article.user-message{background:#eae2ff;border-color:#dcd0fa;border-radius:18px 5px 18px 18px}
+#local-chat .local-transcript article.user-message strong{color:#5230a0}
+#local-chat .consult-composer{padding:16px 24px 18px;border-top:1px solid #eae4f3;background:#fff}
+#local-chat .consult-starters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+#local-chat .consult-starters>span{font-size:12px;font-weight:700;color:#6a5d82;margin-right:3px}
+#local-chat .consult-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #e2d5fb;background:#f6f0ff;color:#54329e;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:650;line-height:1.4;text-align:left}
+#local-chat .consult-chip:hover{background:#eadfff;border-color:#ba9beb}
+#local-chat .consult-inputbox{border:1px solid #d9ccef;border-radius:18px;background:white;padding:12px 14px 10px;box-shadow:0 4px 12px #38236e08}
+#local-chat .consult-inputbox:focus-within{border-color:#9473db;box-shadow:0 0 0 3px #e8dcff}
+#local-chat .consult-inputbox label{font-size:12px;color:#645777;margin:0}
+#local-chat .consult-inputbox textarea{border:0;outline:none;box-shadow:none;min-height:78px;padding:8px 0;margin:0;resize:vertical;font-size:15px;line-height:1.55}
+#local-chat .consult-inputbox textarea:focus-visible{outline:none}
+#local-chat .consult-composer .actions{gap:8px;justify-content:flex-end}
+#local-chat .consult-composer .actions .muted{margin-right:auto;font-size:11px}
+#local-chat #localSend{min-height:41px;padding-inline:18px}
+#local-chat #localFallback{min-height:38px;padding-inline:12px;font-size:12px}
+#local-chat #localComposerStatus{min-height:18px;margin:9px 2px 0;color:#655783;font-size:12px}
+#local-chat .consult-disclosure{padding:0 24px 14px;color:#655d76;font-size:12px}
+#local-chat .consult-disclosure p{line-height:1.6}
+#local-chat .consult-disclosure details{margin-top:8px}
+#local-chat .consult-disclosure summary{cursor:pointer;color:#5636a1;font-weight:650}
+#local-chat .consult-disclosure details p{margin-top:7px}
+#local-chat .chat-copyright{padding:11px 24px;background:#faf7ff;font-size:11px}
+@media(max-width:680px){
+ #local-chat{padding-block:18px 26px}
+ #local-chat .consult-intro{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:14px}
+ #local-chat .consult-intro p{font-size:14px}
+ #local-chat .consult-shell{border-radius:19px}
+ #local-chat .consult-header{padding:14px;align-items:flex-start;flex-wrap:wrap;gap:10px}
+ #local-chat .consult-avatar{width:42px;height:42px;border-radius:14px}
+ #local-chat .consult-person h3{font-size:15px}
+ #local-chat .consult-tools{justify-content:flex-start;gap:6px}
+ #local-chat .consult-tools .btn{font-size:11px;min-height:34px}
+ #local-chat .consult-activation{margin:11px 12px 0;padding:12px;flex-wrap:wrap;gap:10px}
+ #local-chat .consult-activation .btn{width:100%}
+ #local-chat .local-transcript{padding:16px 13px;min-height:180px;height:clamp(190px,31vh,350px)}
+ #local-chat .local-transcript article{max-width:94%;padding:12px 14px}
+ #local-chat .local-transcript article p{font-size:14px}
+ #local-chat .consult-composer{padding:13px}
+ #local-chat .consult-starters{gap:6px;margin-bottom:10px}
+ #local-chat .consult-starters>span{flex-basis:100%}
+ #local-chat .consult-chip{font-size:11px;padding:6px 9px}
+ #local-chat .consult-inputbox{padding:10px}
+ #local-chat .consult-inputbox textarea{font-size:16px}
+ #local-chat .consult-composer .actions .muted{flex-basis:100%;margin:0}
+ #local-chat .composer .actions .btn{margin-left:0}
+ #local-chat .consult-disclosure,#local-chat .chat-copyright{padding-inline:13px}
+}
