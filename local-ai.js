@@ -7,9 +7,11 @@
  let notice=get("localComposerStatus");
  if(!notice){notice=document.createElement("p");notice.id="localComposerStatus";notice.className="chat-status";notice.setAttribute("role","status");form.append(notice)}
  let worker=null,ready=false,busy=false,mode="idle",history=[],queued="",pending="",pendingNode=null,agent=null,timer=null;
+ const requirement=get("localActivationHint"),activate=get("localActivateFromChat");
+ if(activate)activate.onclick=()=>openConsent(input.value.trim());
  const report=m=>{status.textContent=m;notice.textContent=m};
  const clearTimer=()=>{if(timer!==null){window.clearTimeout(timer);timer=null}};
- const state=()=>{enable.disabled=busy||ready;send.disabled=busy;input.disabled=busy;stop.disabled=!worker;reset.disabled=busy;choice.disabled=busy;fallback.disabled=busy;fallback.textContent=mode==="guided"?"Guided mode active":"Use guided fallback";send.textContent=busy?(ready?"Generating…":"Preparing AI…"):"Send message →"};
+ const state=()=>{if(requirement)requirement.hidden=ready||mode==="guided";if(activate)activate.disabled=busy||ready;enable.disabled=busy||ready;send.disabled=busy;input.disabled=busy;stop.disabled=!worker;reset.disabled=busy;choice.disabled=busy;fallback.disabled=busy;fallback.textContent=mode==="guided"?"Guided mode active":"Use guided fallback";send.textContent=busy?(ready?"Generating…":"Preparing AI…"):"Send message →"};
  const say=(name,message)=>{const article=document.createElement("article"),head=document.createElement("strong"),p=document.createElement("p");head.textContent=name;if(name==="You")article.classList.add("user-message");p.textContent=message;article.append(head,p);transcript.append(article);transcript.scrollTop=transcript.scrollHeight;return article};
  const choose=()=>{agent=byId.get(choice.value)||records[0];get("chatAgentName").textContent=agent.name;get("chatAgentDept").textContent=agent.department;get("chatIcon").textContent=shortCode(agent);history=[];queued="";pending="";pendingNode=null;transcript.replaceChildren();say(agent.name,"Describe your fictional or anonymised business challenge. I can help with "+agent.mission.charAt(0).toLowerCase()+agent.mission.slice(1)+".")};
  records.forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=a.name+" · "+a.department;choice.append(o)});choice.onchange=choose;choose();
@@ -58,6 +60,6 @@
  form.onsubmit=e=>{e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;if(ready)generate(q);else if(mode==="guided")sendGuided(q);else openConsent(q)};
  fallback.onclick=()=>{if(busy)return;if(worker){clearTimer();const oldWorker=worker;worker=null;oldWorker.terminate();ready=false}if(mode!=="guided"){history=[];mode="guided";say("System","Guided fallback is a rule-based consultation guide, not a live AI model. No downloads or API charges.")}const q=input.value.trim();if(q)sendGuided(q);else{report("Guided mode ready. Enter your question and click Send message.");state();input.focus()}};
  stop.onclick=()=>halt("Local model stopped.");
- reset.onclick=()=>{if(busy)return;input.value="";choose();report(ready?"Local AI ready. New conversation started.":mode==="guided"?"Guided mode ready. New conversation started.":"Type a question and click Send message to start. Download permission is required for local AI.");state()};
- report("Type a question and click Send message. We will ask permission before downloading the free local AI model.");state();
+ reset.onclick=()=>{if(busy)return;input.value="";choose();report(ready?"Local AI ready. New conversation started.":mode==="guided"?"Guided mode ready. New conversation started.":"To chat with an AI specialist, first enable free local AI and approve the download.");state()};
+ report("To chat with an AI specialist, first enable free local AI and approve the download.");state();
 })(document,window,records,byId,shortCode);
