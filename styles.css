@@ -236,3 +236,77 @@ footer{border-top:0;background:linear-gradient(115deg,#32205f,#4a3181 58%,#0b5d6
  #local-chat .composer .actions .btn{margin-left:0}
  #local-chat .consult-disclosure,#local-chat .chat-copyright{padding-inline:13px}
 }
+
+
+/* Consultation lounge — conversation first, no dashboard furniture. */
+#local-chat{max-width:1080px;padding-block:24px 36px}
+#local-chat .consult-intro{display:none}
+#local-chat .consult-shell{border-radius:24px;border:1px solid #ded5f0;box-shadow:0 16px 50px #3f297d14;overflow:hidden}
+#local-chat .consult-header{padding:15px 24px;background:linear-gradient(115deg,#392177,#6241b4 68%,#126c79);border:0;color:#fff}
+#local-chat .consult-person h2{color:white;font-size:19px;letter-spacing:-.015em}
+#local-chat .consult-person p{color:#e8dcff;font-size:12px}
+#local-chat .consult-avatar{width:46px;height:46px;background:#ffffff20;border:1px solid #ffffff55;box-shadow:none;border-radius:15px}
+#local-chat .consult-tools .btn{background:#ffffff12;border:1px solid #ffffff50;color:#fff;box-shadow:none;border-radius:10px;min-height:36px}
+#local-chat .consult-tools .btn:hover:not(:disabled){background:#ffffff2b;border-color:#fff;color:#fff}
+#local-chat .consult-stage{position:relative;background:radial-gradient(ellipse at 0 0,#f4edff 0,transparent 54%),radial-gradient(ellipse at 100% 100%,#e5faf3 0,transparent 56%),#fff;display:flex;flex-direction:column;min-width:0}
+#local-chat .consult-activation{margin:14px 20px 0;padding:12px 15px;background:#fff;border:1px solid #dcd0f0;box-shadow:0 4px 12px #472c8110;border-radius:13px;gap:12px}
+#local-chat .activation-icon{width:32px;height:32px;border-radius:10px}
+#local-chat .consult-activation strong{font-size:13px}
+#local-chat .consult-activation p{font-size:12px}
+#local-chat .consult-activation .btn{font-size:12px;min-height:38px}
+#local-chat .consult-welcome{padding:30px 25px 22px;max-width:780px;width:100%;margin:0 auto;text-align:center}
+#local-chat .welcome-mark{display:grid;place-items:center;margin:0 auto 12px;width:54px;height:54px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#9a67ee,#5832b7 75%);box-shadow:0 7px 20px #6744c535;transform:rotate(-5deg)}
+#local-chat .welcome-mark svg{width:30px;height:30px;transform:rotate(5deg)}
+#local-chat .consult-welcome h3{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;color:#30204e;line-height:1.15}
+#local-chat .consult-welcome>p{margin:9px auto 21px;color:#685b7b;max-width:500px;font-size:14px}
+#local-chat .consult-suggestions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left}
+#local-chat .suggestion-card{display:flex;flex-direction:column;gap:7px;align-items:flex-start;min-width:0;text-align:left;border:1px solid #e0d6ee;border-radius:15px;background:#fff;padding:14px;color:#30204e;box-shadow:0 3px 12px #38236e06;transition:transform .18s,border-color .18s}
+#local-chat .suggestion-card:hover{transform:translateY(-3px);border-color:#a98be3}
+#local-chat .suggestion-card strong{font-size:14px;line-height:1.4}
+#local-chat .suggestion-card small{font-size:12px;color:#6a607a;line-height:1.5}
+#local-chat .suggestion-icon{display:grid;place-items:center;width:34px;height:34px;background:#eee3ff;color:#6540bc;border-radius:11px}
+#local-chat .suggestion-card:nth-child(2) .suggestion-icon{background:#dff8ef;color:#08776b}
+#local-chat .suggestion-card:nth-child(3) .suggestion-icon{background:#fff0d9;color:#925016}
+#local-chat .suggestion-icon svg{width:19px;height:19px}
+#local-chat .local-transcript{height:clamp(270px,43vh,520px);min-height:240px;padding:22px clamp(16px,5vw,56px);background:transparent;gap:15px}
+#local-chat .consult-stage:not(:has(.local-transcript article:nth-child(2))) .local-transcript{display:none}
+#local-chat .consult-stage:has(.local-transcript article:nth-child(2)) .consult-welcome{display:none}
+#local-chat .local-transcript article{background:#fff;border:1px solid #e4dcf0;max-width:min(87%,700px);font-size:15px}
+#local-chat .local-transcript article.user-message{background:#eee5ff;border-color:#dfd2f9}
+#local-chat .consult-composer{padding:15px 22px 12px;border-top:1px solid #e7e0f0}
+#local-chat .consult-inputbox{border-radius:16px;padding:12px 14px 9px}
+#local-chat .consult-inputbox textarea{min-height:64px;line-height:1.6}
+#local-chat .consult-inputbox label{font-size:12px}
+#local-chat #localSend{border-radius:12px}
+#local-chat #localFallback{border:0;background:transparent;color:#6945ab;box-shadow:none;padding-inline:8px}
+#local-chat #localFallback:hover{background:#f2eaff}
+#local-chat .consult-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px 14px;color:#665c77;font-size:11px;flex-wrap:wrap}
+#local-chat .consult-bottom details{max-width:100%;flex:0 1 auto}
+#local-chat .consult-bottom summary{cursor:pointer;color:#5d38a6;font-weight:700}
+#local-chat .consult-bottom details[open]{flex-basis:100%}
+#local-chat .consult-bottom details p{margin-top:8px;font-size:12px;line-height:1.6}
+#local-chat .chat-copyright{padding:9px 22px;text-align:center;font-size:10px}
+@media(max-width:680px){
+ #local-chat{padding-block:12px 22px}
+ #local-chat .consult-shell{border-radius:17px}
+ #local-chat .consult-header{padding:12px 13px;gap:9px}
+ #local-chat .consult-person h2{font-size:16px}
+ #local-chat .consult-person p{font-size:11px}
+ #local-chat .consult-avatar{width:38px;height:38px}
+ #local-chat .consult-tools{gap:5px}
+ #local-chat .consult-tools .btn{min-height:33px;font-size:11px;padding:6px 9px}
+ #local-chat .consult-activation{margin:10px 12px 0;padding:11px}
+ #local-chat .consult-welcome{padding:22px 13px 17px}
+ #local-chat .consult-welcome h3{font-size:26px}
+ #local-chat .consult-welcome>p{font-size:13px;margin-bottom:15px}
+ #local-chat .consult-suggestions{grid-template-columns:minmax(0,1fr);gap:7px}
+ #local-chat .suggestion-card{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:10px;align-items:center}
+ #local-chat .suggestion-icon{grid-row:span 2}
+ #local-chat .suggestion-card strong{font-size:13px}
+ #local-chat .suggestion-card small{font-size:11px}
+ #local-chat .local-transcript{padding:15px 12px;height:clamp(245px,42vh,430px);min-height:215px}
+ #local-chat .consult-composer{padding:12px}
+ #local-chat .consult-inputbox{padding:10px}
+ #local-chat .consult-bottom,#local-chat .chat-copyright{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){#local-chat .suggestion-card{transition:none}#local-chat .suggestion-card:hover{transform:none}}
