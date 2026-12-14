@@ -140,3 +140,20 @@ footer{border-top:0;background:linear-gradient(115deg,#32205f,#4a3181 58%,#0b5d6
 .footer-copyright strong{color:#fff}
 @media(max-width:680px){.hero{border-radius:24px}.metrics{gap:10px}.metric{border-radius:16px}.page-head{border-radius:20px}.panel,.agent,.dept-card,.cases button{border-radius:18px}.chat-copyright{padding-inline:14px}.free-label{padding:4px 8px}.footer-inner{padding-block:20px 14px}}
 @media(prefers-reduced-motion:reduce){.hero-visual svg{animation:none}.btn,.dept-card,.agent,.cases button{transition:none}.btn:hover:not(:disabled),.dept-card:hover,.agent:hover,.cases button:hover{transform:none}}
+
+
+/* Connected workforce: quick data signals, staggered node pulses, no heavy animation library. */
+.hero-visual svg{animation:none;overflow:visible}
+.hero-network .network-orbit{transform-origin:170px 155px;animation:network-orbit 8s linear infinite}
+.hero-network .network-ripple{transform-origin:170px 155px;animation:network-ripple 2.4s ease-out infinite}
+.hero-network .network-flow{stroke-dasharray:5 10;animation:network-flow 1.05s linear infinite}
+.hero-network .network-signal{opacity:0;animation:network-signal 1.65s linear infinite;animation-delay:var(--delay,0s)}
+.hero-network .network-node rect{animation:network-node 2.4s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.hero-network .network-core{transform-origin:170px 155px;animation:network-core 2.4s ease-in-out infinite}
+@keyframes network-orbit{to{transform:rotate(360deg)}}
+@keyframes network-ripple{0%{transform:scale(.83);opacity:.55}100%{transform:scale(1.46);opacity:0}}
+@keyframes network-flow{to{stroke-dashoffset:-30}}
+@keyframes network-signal{0%{transform:translate(0px,0px);opacity:0}13%{opacity:1}82%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes network-node{0%,100%{stroke-opacity:.7;fill-opacity:.92}50%{stroke-opacity:1;fill-opacity:1;stroke-width:2.1}}
+@keyframes network-core{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.hero-network *{animation:none!important}.hero-network .network-signal,.hero-network .network-ripple{display:none}}
