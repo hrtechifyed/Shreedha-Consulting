@@ -1,8 +1,8 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Shreedha Consulting",
-  "description": "Shreedha ARIA (Agent Resources Intelligence Architecture) is a free-first experimental agent workforce intelligence service: context architecture, evidence-based performance and operational health assessment, and governance recommendations for synthetic agent workforces. Also supports fictional HR consulting; no remote enforcement or professional advice.",
-  "version": "0.4.0",
+  "name": "ARIA",
+  "description": "ARIA by Shreedha Consulting (Agent Resources Intelligence Architecture) is a free-first experimental agent workforce intelligence service: context architecture, evidence-based performance and operational health assessment, and governance recommendations for synthetic agent workforces. Also supports fictional HR consulting; no remote enforcement or professional advice.",
+  "version": "0.4.1",
   "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
   "preferredTransport": "JSONRPC",
   "supportedInterfaces": [
@@ -30,7 +30,7 @@
   "skills": [
     {
       "id": "agent-resources-intelligence",
-      "name": "Shreedha ARIA — Agent Resources Intelligence Architecture",
+      "name": "ARIA — Agent Resources Intelligence Architecture",
       "description": "Send an ARIA: fictional agent workforce challenge for context architecture, performance and reliability assessment, and a prioritised intervention plan. Uses three sequential role-based AI calls when available, with labelled fallback. No private fleet access or remote enforcement.",
       "tags": [
         "agent-resources",
