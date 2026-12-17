@@ -1,12 +1,21 @@
 {
-  "name": "Shreedha Consulting",
-  "description": "Free-first, experimental HR consulting agent service for synthetic and anonymised organisational challenges. Public discovery and GitHub Issues intake are available; live A2A task execution is not yet hosted.",
-  "version": "0.1.0",
+  "protocolVersion": "0.3.0",
+  "name": "ARIA",
+  "description": "ARIA by Shreedha Consulting (Agent Resources Intelligence Architecture) is a free-first experimental agent workforce intelligence service: context architecture, evidence-based performance and operational health assessment, and governance recommendations for synthetic agent workforces. Also supports fictional HR consulting; no remote enforcement or professional advice.",
+  "version": "0.4.1",
+  "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
+  "preferredTransport": "JSONRPC",
+  "supportedInterfaces": [
+    {
+      "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3.0"
+    }
+  ],
   "provider": {
-    "organization": "Shreedha Consulting (fictional practice project)",
+    "organization": "Shreedha Consulting (fictional educational project)",
     "url": "https://hrtechifyed.github.io/Shreedha-Consulting/"
   },
-  "documentationUrl": "https://github.com/hrtechifyed/Shreedha-Consulting",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
@@ -20,29 +29,37 @@
   ],
   "skills": [
     {
-      "id": "hr-diagnostic-intake",
-      "name": "HR challenge intake",
-      "description": "Accept synthetic HR challenges for review and simulated consulting workflow.",
+      "id": "agent-resources-intelligence",
+      "name": "ARIA — Agent Resources Intelligence Architecture",
+      "description": "Send an ARIA: fictional agent workforce challenge for context architecture, performance and reliability assessment, and a prioritised intervention plan. Uses three sequential role-based AI calls when available, with labelled fallback. No private fleet access or remote enforcement.",
       "tags": [
-        "human-resources",
-        "talent",
-        "organisation-design",
-        "leadership",
+        "agent-resources",
+        "agent-workforce",
+        "context-engineering",
+        "agent-evaluation",
+        "agent-health",
+        "governance",
         "synthetic"
       ],
       "examples": [
-        "Design a fictional 90-day onboarding improvement plan."
+        "ARIA: Fictional startup has 12 agents; retries increased from 4% to 18% and context usage is 88%. Propose a measured intervention."
+      ]
+    },
+    {
+      "id": "synthetic-hr-consulting",
+      "name": "Synthetic HR consulting intake and structured advice",
+      "description": "Receive fictional HR challenges and return structured diagnostic hypotheses, possible interventions, and a 30/60/90-day pilot outline, using AI when available and deterministic fallback otherwise.",
+      "tags": [
+        "human-resources",
+        "talent",
+        "leadership",
+        "onboarding",
+        "organisation-design",
+        "synthetic"
+      ],
+      "examples": [
+        "A fictional 200-person company has inconsistent onboarding. Suggest a 90-day pilot."
       ]
     }
-  ],
-  "contact": {
-    "type": "github-issues",
-    "url": "https://github.com/hrtechifyed/Shreedha-Consulting/issues/new",
-    "requiresAuthentication": true
-  },
-  "limitations": [
-    "Discovery only: no public A2A JSON-RPC endpoint is hosted on GitHub Pages.",
-    "GitHub issue submissions require the submitting account's authorization.",
-    "No paid services or autonomous employment decisions."
   ]
 }
