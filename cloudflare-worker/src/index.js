@@ -2,7 +2,7 @@
 // Uses eligible Workers AI inference with deterministic fallback; no paid API or persistent task storage.
 const NAME='Shreedha Consulting';
 const MODEL='@cf/google/gemma-4-26b-a4b-it';
-const BUILD='0.6.0-public-trial';
+const BUILD='0.6.2-usage-monitor';
 function inferenceFailure(error){
  const message=typeof error?.message==='string'?error.message:'';
  const allowed=['3006','3007','3008','3036','3040','3042','5005','5019','5028','5035'];
@@ -134,6 +134,42 @@ function utcSecondsToTomorrow(){
   const now=Date.now(),day=new Date(now);day.setUTCHours(24,0,0,0);
   return Math.max(60,Math.ceil((day.getTime()-now)/1000));
 }
+
+/** Aggregate-only usage tracking. No IPs, network identifiers or user selections are exposed. */
+async function publicUsage(env){
+  if(!env?.PUBLIC_TRIAL_DAILY_QUOTA?.idFromName||!env?.PUBLIC_TRIAL_DAILY_QUOTA?.get){
+    return publicJson({available:false,code:'usage_unavailable',message:'Usage counters are unavailable.'},503);
+  }
+  try{
+    const stub=env.PUBLIC_TRIAL_DAILY_QUOTA.get(env.PUBLIC_TRIAL_DAILY_QUOTA.idFromName('global'));
+    const response=await stub.fetch('https://quota.internal/usage');
+    if(!response.ok)throw Error('No aggregate data');
+    const data=await response.json();
+    return publicJson({
+      available:true,
+      dateUTC:data.dateUTC,
+      acceptedToday:data.acceptedToday,
+      liveReportsToday:data.liveReportsToday,
+      lastAcceptedAt:data.lastAcceptedAt,
+      lastGeneratedAt:data.lastGeneratedAt,
+      sharedDailyLimit:PUBLIC_TRIAL_DAILY_CAP,
+      scope:'Public guided AI experiment only. Counts are aggregated; website visits, offline prepared examples and private advanced tasks are excluded.',
+      privacy:'No names, emails, prompts, IP addresses or network identifiers are returned.'
+    });
+  }catch{
+    return publicJson({available:false,code:'usage_unavailable',message:'Usage counters are temporarily unavailable.'},503);
+  }
+}
+async function markPublicGenerated(env){
+  try{
+    const stub=env.PUBLIC_TRIAL_DAILY_QUOTA.get(env.PUBLIC_TRIAL_DAILY_QUOTA.idFromName('global'));
+    await stub.fetch('https://quota.internal/generated',{method:'POST'});
+  }catch{
+    // Never misrepresent generated output as tracking success; inference remains available.
+    console.warn(JSON.stringify({type:'aria.usage',event:'aggregate_counter_unavailable',at:new Date().toISOString()}));
+  }
+}
+
 async function publicTrial(request,env,ctx){
   // A disabled or partially configured public trial must never circumvent safety limits.
   if(!publicReady(env))return publicJson({code:'live_ai_unavailable',message:'Live AI is not available right now. The clearly labelled learning example remains available.'},503);
@@ -196,6 +232,7 @@ async function publicTrial(request,env,ctx){
     const raw=ch?.message?.content??ch?.text??v?.response??v?.output_text;
     const result=typeof raw==='string'?raw:Array.isArray(raw)?raw.filter(x=>['text','output_text'].includes(x?.type)).map(x=>typeof x.text==='string'?x.text:'').join('\n'):'';
     if(result.trim().length<95)return publicJson({code:'live_ai_unavailable',message:'AI did not produce a complete result this time. Please try later, or view the labelled prepared example.'},503);
+    await markPublicGenerated(env);
     return publicJson({
       mode:'live-ai',generated:true,build:BUILD,
       report:result.trim().slice(0,2600),scenario,
@@ -212,21 +249,52 @@ async function publicTrial(request,env,ctx){
 export class PublicTrialDailyQuota{
   constructor(state){this.state=state}
   async fetch(request){
-    if(request.method!=='POST')return new Response('Not found',{status:404});
+    const url=new URL(request.url);
+    const day=new Date().toISOString().slice(0,10);
+    if(request.method==='GET'&&url.pathname==='/usage'){
+      const q=await this.state.storage.get('daily')||{};
+      const meta=await this.state.storage.get('usage_meta')||{};
+      return new Response(JSON.stringify({
+        dateUTC:day,
+        acceptedToday:q.day===day?q.count||0:0,
+        liveReportsToday:q.day===day?q.liveReports||0:0,
+        lastAcceptedAt:meta.lastAcceptedAt||null,
+        lastGeneratedAt:meta.lastGeneratedAt||null
+      }),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
+    }
+    if(request.method==='POST'&&url.pathname==='/generated'){
+      await this.state.storage.transaction(async txn=>{
+        const q=await txn.get('daily')||{day,count:0,clients:{},liveReports:0};
+        if(q.day!==day){
+          q.day=day;q.count=0;q.clients={};q.liveReports=0;
+        }
+        q.liveReports=(q.liveReports||0)+1;
+        await txn.put('daily',q);
+        const meta=await txn.get('usage_meta')||{};
+        meta.lastGeneratedAt=new Date().toISOString();
+        await txn.put('usage_meta',meta);
+      });
+      return new Response('OK',{status:200});
+    }
+    if(request.method!=='POST'||url.pathname!=='/check')return new Response('Not found',{status:404});
     let input;try{input=await request.json()}catch{return new Response('Bad request',{status:400})}
     if(typeof input?.key!=='string'||!/^[a-f0-9]{24}$/.test(input.key))return new Response('Bad request',{status:400});
-    const day=new Date().toISOString().slice(0,10);
     const allowed=await this.state.storage.transaction(async txn=>{
-      let q=await txn.get('daily')||{day,count:0,clients:{}};
-      if(q.day!==day)q={day,count:0,clients:{}};
+      let q=await txn.get('daily')||{day,count:0,clients:{},liveReports:0};
+      if(q.day!==day)q={day,count:0,clients:{},liveReports:0};
       if(q.count>=PUBLIC_TRIAL_DAILY_CAP||(q.clients[input.key]||0)>=PUBLIC_TRIAL_CLIENT_DAILY_CAP)return false;
-      q.count++;q.clients[input.key]=(q.clients[input.key]||0)+1;
-      await txn.put('daily',q);return true;
+      q.count++;
+      q.clients[input.key]=(q.clients[input.key]||0)+1;
+      await txn.put('daily',q);
+      const meta=await txn.get('usage_meta')||{};
+      meta.lastAcceptedAt=new Date().toISOString();
+      await txn.put('usage_meta',meta);
+      return true;
     });
     return new Response(JSON.stringify({allowed}),{status:allowed?200:429,headers:{'Content-Type':'application/json'}});
   }
 }
-export default {async fetch(request,env,ctx){const u=new URL(request.url),origin=u.origin;if(request.method==='OPTIONS'&&u.pathname==='/public/try')return new Response(null,{status:204,headers:publicHeaders});if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...cors,...securityHeaders}});if(request.method==='POST'&&u.pathname==='/public/try')return publicTrial(request,env,ctx);if(request.method==='POST'&&(u.pathname==='/'||u.pathname==='/workflow'||u.pathname==='/aria')){const denied=await authorize(request,env,ctx);if(denied)return denied}if(request.method==='GET'&&u.pathname==='/public/status')return publicJson({ready:publicReady(env),build:BUILD,disclosure:'Only three fictional choices are accepted. Live AI is best-effort, rate-limited and subject to a 30-request UTC daily shared pilot budget. The fallback is always labelled as prepared educational material.'});if(request.method==='GET'){if(u.pathname==='/.well-known/agent-card.json'||u.pathname==='/.well-known/agent.json')return json(card(origin));if(u.pathname==='/opportunities')return json(await opportunities());if(u.pathname==='/workflow')return json({service:NAME,description:'Three-stage synthetic HR project workflow',method:'POST',example:{case:'Fictional 200-person company has inconsistent onboarding.'},cost:'Free first, subject to Cloudflare free usage limits',note:'No storage or external commitments'});if(u.pathname==='/test')return new Response("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Shreedha A2A inference test</title><style>body{font:16px system-ui;margin:3rem auto;max-width:760px;padding:0 20px;color:#172c40}button{background:#1757a6;color:white;border:0;padding:12px 18px;border-radius:8px;font:inherit;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:20px;border-radius:8px}</style><h1>Shreedha Consulting — inference test</h1><p>Run one synthetic HR case using the public A2A endpoint. A task access token is required. Uses the configured free-tier model when available.</p><button id=\"run\">Run inference test</button><pre id=\"out\" aria-live=\"polite\">Ready.</pre><script>document.getElementById('run').addEventListener('click',async()=>{const b=document.getElementById('run'),o=document.getElementById('out');b.disabled=true;o.textContent='Testing…';try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:'browser-test',method:'message/send',params:{message:{kind:'message',role:'user',messageId:'browser-test',parts:[{kind:'text',text:'A fictional company has 25 critical leadership positions and five ready-now successors. Suggest a 90-day succession pilot with measurable indicators.'}]}}})});const j=await r.json();o.textContent=JSON.stringify(j.result?.metadata??j.error??{status:r.status},null,2)+'\\n\\n'+(j.result?.artifacts?.[0]?.parts?.[0]?.text??'');}catch(e){o.textContent='Test request failed.';}finally{b.disabled=false;}});</script></html>",{headers:{...cors,'Content-Type':'text/html; charset=utf-8'}});if(u.pathname==='/health')return json({status:'ok',service:NAME,version:BUILD,mode:env?.AI&&env?.AI_ENABLED==='true'?'workers-ai-with-fallback':'deterministic',cost:'free-first; monitor Cloudflare usage'});if(u.pathname==='/diagnostics')return json({status:'ok',service:NAME,aiBindingPresent:typeof env?.AI?.run==='function',aiEnabledVariablePresent:typeof env?.AI_ENABLED!=='undefined',aiEnabledValueIsTrue:env?.AI_ENABLED==='true',aiEnabledValueType:typeof env?.AI_ENABLED,aiReady:typeof env?.AI?.run==='function'&&env?.AI_ENABLED==='true',note:'No secrets or variable values returned. Diagnostic reports only presence and type.'});if(u.pathname==='/')return json({service:NAME,message:'A2A JSON-RPC endpoint. Discover capabilities at /.well-known/agent-card.json',documentation:'https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/AGENTS.md'});return text('Not found',404)}
+export default {async fetch(request,env,ctx){const u=new URL(request.url),origin=u.origin;if(request.method==='OPTIONS'&&u.pathname==='/public/try')return new Response(null,{status:204,headers:publicHeaders});if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...cors,...securityHeaders}});if(request.method==='POST'&&u.pathname==='/public/try')return publicTrial(request,env,ctx);if(request.method==='POST'&&(u.pathname==='/'||u.pathname==='/workflow'||u.pathname==='/aria')){const denied=await authorize(request,env,ctx);if(denied)return denied}if(request.method==='GET'&&u.pathname==='/public/usage')return publicUsage(env);if(request.method==='GET'&&u.pathname==='/public/status')return publicJson({ready:publicReady(env),build:BUILD,disclosure:'Only three fictional choices are accepted. Live AI is best-effort, rate-limited and subject to a 30-request UTC daily shared pilot budget. The fallback is always labelled as prepared educational material.'});if(request.method==='GET'){if(u.pathname==='/.well-known/agent-card.json'||u.pathname==='/.well-known/agent.json')return json(card(origin));if(u.pathname==='/opportunities')return json(await opportunities());if(u.pathname==='/workflow')return json({service:NAME,description:'Three-stage synthetic HR project workflow',method:'POST',example:{case:'Fictional 200-person company has inconsistent onboarding.'},cost:'Free first, subject to Cloudflare free usage limits',note:'No storage or external commitments'});if(u.pathname==='/test')return new Response("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Shreedha A2A inference test</title><style>body{font:16px system-ui;margin:3rem auto;max-width:760px;padding:0 20px;color:#172c40}button{background:#1757a6;color:white;border:0;padding:12px 18px;border-radius:8px;font:inherit;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:20px;border-radius:8px}</style><h1>Shreedha Consulting — inference test</h1><p>Run one synthetic HR case using the public A2A endpoint. A task access token is required. Uses the configured free-tier model when available.</p><button id=\"run\">Run inference test</button><pre id=\"out\" aria-live=\"polite\">Ready.</pre><script>document.getElementById('run').addEventListener('click',async()=>{const b=document.getElementById('run'),o=document.getElementById('out');b.disabled=true;o.textContent='Testing…';try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:'browser-test',method:'message/send',params:{message:{kind:'message',role:'user',messageId:'browser-test',parts:[{kind:'text',text:'A fictional company has 25 critical leadership positions and five ready-now successors. Suggest a 90-day succession pilot with measurable indicators.'}]}}})});const j=await r.json();o.textContent=JSON.stringify(j.result?.metadata??j.error??{status:r.status},null,2)+'\\n\\n'+(j.result?.artifacts?.[0]?.parts?.[0]?.text??'');}catch(e){o.textContent='Test request failed.';}finally{b.disabled=false;}});</script></html>",{headers:{...cors,'Content-Type':'text/html; charset=utf-8'}});if(u.pathname==='/health')return json({status:'ok',service:NAME,version:BUILD,mode:env?.AI&&env?.AI_ENABLED==='true'?'workers-ai-with-fallback':'deterministic',cost:'free-first; monitor Cloudflare usage'});if(u.pathname==='/diagnostics')return json({status:'ok',service:NAME,aiBindingPresent:typeof env?.AI?.run==='function',aiEnabledVariablePresent:typeof env?.AI_ENABLED!=='undefined',aiEnabledValueIsTrue:env?.AI_ENABLED==='true',aiEnabledValueType:typeof env?.AI_ENABLED,aiReady:typeof env?.AI?.run==='function'&&env?.AI_ENABLED==='true',note:'No secrets or variable values returned. Diagnostic reports only presence and type.'});if(u.pathname==='/')return json({service:NAME,message:'A2A JSON-RPC endpoint. Discover capabilities at /.well-known/agent-card.json',documentation:'https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/AGENTS.md'});return text('Not found',404)}
 if(request.method==='POST'&&u.pathname==='/workflow'){
  if(Number(request.headers.get('content-length')||0)>8000)return text('Payload too large',413);
  let j;try{const raw=await request.text();if(raw.length>8000)return text('Payload too large',413);j=JSON.parse(raw)}catch{return json({error:'Invalid JSON'},400)}
