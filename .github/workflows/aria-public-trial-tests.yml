@@ -23,3 +23,10 @@ jobs:
           node-version: '20'
       - name: Check no-token public AI, rate limits and protected agent routes
         run: node --test tests/public-trial.test.mjs
+      - name: Report live Worker version (informational; not deployment)
+        run: |
+          set +e
+          echo "Published Cloudflare status:"
+          curl -sS --max-time 12 -i https://shreedha-a2a.hrtechifyed.workers.dev/public/status | head -c 1200
+          echo
+          echo "This check does not prove live inference: activate the Worker separately and test a generated report."
