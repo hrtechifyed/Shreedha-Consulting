@@ -91,11 +91,11 @@ test('existing protected A2A endpoint still rejects a missing private token',asy
  assert.equal(x.status,401);
 });
 test('quota object caps daily global requests and per-client requests',async()=>{
- let record;
- const state={storage:{transaction:async fn=>fn({
-   get:async()=>record,
-   put:async(_key,v)=>{record=v}
- })}};
+ const store=new Map();
+ const state={storage:{
+   get:async key=>store.get(key),
+   transaction:async fn=>fn({get:async key=>store.get(key),put:async(key,value)=>{store.set(key,value)}})
+ }};
  const quota=new PublicTrialDailyQuota(state);
  const req=(key)=>new Request('https://quota.internal/check',{method:'POST',body:JSON.stringify({key})});
  const user='a'.repeat(24);
@@ -119,4 +119,45 @@ test('guided tour clearly distinguishes real AI and prepared fallback',async()=>
   for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){
     assert.doesNotThrow(()=>new Function(match[1]));
   }
+});
+
+test('usage summary exposes aggregate counts only, not network identifiers',async()=>{
+ const store=new Map();
+ const state={storage:{
+   get:async key=>store.get(key),
+   transaction:async fn=>fn({get:async key=>store.get(key),put:async(key,v)=>{store.set(key,v)}})
+ }};
+ const quota=new PublicTrialDailyQuota(state);
+ const key='c'.repeat(24);
+ const accept=await quota.fetch(new Request('https://quota.internal/check',{method:'POST',body:JSON.stringify({key})}));
+ assert.equal(accept.status,200);
+ const generated=await quota.fetch(new Request('https://quota.internal/generated',{method:'POST'}));
+ assert.equal(generated.status,200);
+ const res=await quota.fetch(new Request('https://quota.internal/usage'));
+ assert.equal(res.status,200);
+ const summary=await res.json();
+ assert.equal(summary.acceptedToday,1);
+ assert.equal(summary.liveReportsToday,1);
+ assert.ok(summary.lastAcceptedAt);
+ assert.ok(summary.lastGeneratedAt);
+ assert.ok(!JSON.stringify(summary).includes(key));
+});
+test('public usage route reports aggregate counters without private information',async()=>{
+ const response=await worker.fetch(new Request('https://aria.example/public/usage'),env({
+   PUBLIC_TRIAL_DAILY_QUOTA:{
+     idFromName:()=>1,
+     get:()=>({fetch:async()=>new Response(JSON.stringify({
+       dateUTC:'2026-12-17',acceptedToday:4,liveReportsToday:3,
+       lastAcceptedAt:'2026-12-17T12:00:00Z',lastGeneratedAt:'2026-12-17T12:01:00Z',
+       clients:{'super-secret-user':'must never leak'}
+     }),{status:200})})
+   }
+ }),{waitUntil(){}});
+ assert.equal(response.status,200);
+ const result=await response.json();
+ assert.equal(result.acceptedToday,4);
+ assert.equal(result.liveReportsToday,3);
+ assert.equal(result.clients,undefined);
+ assert.equal(result.privacy.includes('IP addresses'),true);
+ assert.equal(response.headers.get('cache-control'),'no-store');
 });
