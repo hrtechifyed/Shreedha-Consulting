@@ -1,0 +1,33 @@
+/* ARIA responsive layout guard
+   Shared across the learning tour and experimental workspaces.
+   Intentionally avoids changing layout on wide screens. */
+html{max-width:100%;-webkit-text-size-adjust:100%}
+body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+:where(main,section,article,aside,header,footer,.app,.card,.panel,.tile,.step,.field,.orbit,.showcase,.learn,.hero,.grid,.flow,.duo,.split,.lower,.result-grid,.report-card,.options){min-width:0}
+:where(.grid,.flow,.duo,.split,.lower,.result-grid,.options,.steps,.access,.hero,.showcase,.learn) > *{min-width:0;max-width:100%}
+:where(h1,h2,h3,h4,p,li,summary,small,blockquote,label,.metric,.note,.hint,.report-card,.sample-row,.option,.title,.sub,.disclosure,.notice){overflow-wrap:anywhere}
+:where(img,video,canvas){max-width:100%;height:auto}
+:where(svg){max-width:100%}
+:where(pre,code,.json,.output,#output,#result,#liveText){max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+:where(input,select,textarea,button){max-width:100%;min-width:0}
+:where(.grid,.hero,.duo,.access,.flow,.lower,.split,.result-grid,.options,.steps,.showcase,.learn){column-gap:clamp(10px,2vw,24px)}
+:where(.nav,.navrow,.navlinks,.top,.toplinks,.actions,.row,.controls){min-width:0}
+@media(max-width:760px){
+  :where(.hero,.grid,.duo,.access,.flow,.lower,.split,.steps,.showcase,.learn,.result-grid){grid-template-columns:minmax(0,1fr)!important}
+  :where(.wrap,.container,.shell,.app,main){max-width:100%}
+  :where(.options){grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+  :where(.actions,.controls){flex-wrap:wrap}
+  :where(h1){overflow-wrap:break-word}
+}
+@media(max-width:440px){
+  :where(.card,.panel,.tile,.step,.report-card,.sample,.notice){max-width:100%;overflow-wrap:anywhere}
+  :where(.actions button,.actions .btn){white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.orbit,.guided-agent-visual,.agent-journey,.learn-network) *,
+  :where(.orbit,.guided-agent-visual,.agent-journey,.learn-network)::before,
+  :where(.orbit,.guided-agent-visual,.agent-journey,.learn-network)::after{
+     animation-duration:0.001ms!important;animation-iteration-count:1!important;transition:none!important;
+  }
+}
