@@ -1,0 +1,22 @@
+# Shreedha ARIA — Agent Resources Intelligence Architecture
+
+One founder-facing product for planning, developing, evaluating and governing an agent workforce. The existing Shreedha Consulting identity and HR service remain intact.
+
+## Use
+Open the GitHub Pages root. Synthetic demo and personal workspace are separate browser-local stores. Use Workforce to register an agent or paste its public A2A card; Context to create a JSON mission brief; Performance & health to record measured evaluation results; Governance to record proposed local intervention states; Advisory to submit explicitly fictional cases for role-based hosted inference.
+
+## Evaluation contract
+Weighted score (0–100): accuracy 25%, completion 20%, policy compliance 20%, reliability 15%, context grounding 10%, efficiency 5%, collaboration 5%. All values are percentages (higher is better), derived from a declared evaluation set; sample at least ten tasks and provide all seven metrics before assigning a band. Bands: >=90 star performer, 75–89 effective, 60–74 needs improvement, below 60 underperforming. Ten is a pilot minimum, not statistically adequate assurance; adapt evaluation to risk and task type.
+Operational strain signals: unsupported claims >=10%, retry rate >=15%, context utilisation >=85%, quality drop >=10 percentage points. These are configurable-in-future pilot thresholds, not universal facts or human burnout. Observed policy violations >0 raise a policy review; three consecutive failed probes raise a potentially defunct alert. Verify evidence before changing real systems. Missing data is unknown, not zero.
+
+## Public service
+GET https://shreedha-a2a.hrtechifyed.workers.dev/aria describes the advisory endpoint.
+POST /aria with JSON {"case":"Fictional agent workforce has rising retries and missing context."}
+Or A2A JSON-RPC message/send at / with text starting "ARIA: Fictional ..." or params.metadata.skillId "agent-resources-intelligence".
+The case must be synthetic, fictional or hypothetical and no longer than 1200 characters. No private inputs. Three sequential roles share the same Workers AI model; per-stage status reports inference or deterministic fallback, including length truncation. No third-party agent calls, persistent service-side storage, commitments, or remote actions. Existing HR /workflow remains.
+ 
+## Integration boundaries
+This first release provides a local evidence register and advisory service, not live fleet observability. To connect a real fleet, authorised agents/runtimes must emit task outcomes, trace IDs, latency and retry metrics, evaluation results, source checks, security or policy events and periodic probe outcomes. An authenticated ingestion endpoint with tenant isolation, redaction, rate limits, audit and signed runtime control is required before production use. Local states are intentions, not remote enforcement. Free hosting quota applies; no paid services added. The existing registry claim is preserved; sync the GitHub source manifest to refresh the listing.
+
+## Data
+Exported JSON has version:1, profile, agents and audit. Agent fields include id, name, role, provider, endpoint, state, optional context (mission, sources, bounds, criteria, updatedAt), optional evaluation (tasks, accuracy, completion, policy, reliability, grounding, efficiency, collaboration, unsupported, retries, contextUse, decline, violations, failed, evidence, recordedAt). Keep private or personal data out of synthetic public advisory cases. Browser local storage is not encrypted or a secure production vault. Export your workspace before changing devices or clearing browser data.
