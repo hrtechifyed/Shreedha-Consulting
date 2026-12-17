@@ -4,7 +4,7 @@ on:
     paths:
       - '.github/workflows/aria-usage-monitor.yml'
   schedule:
-    - cron: '17 * * * *'
+    - cron: '5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
