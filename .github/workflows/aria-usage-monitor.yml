@@ -1,0 +1,93 @@
+name: ARIA usage monitor
+on:
+  push:
+    paths:
+      - '.github/workflows/aria-usage-monitor.yml'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: aria-usage-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check privacy-safe public ARIA usage
+        env:
+          GH_TOKEN: \${{ github.token }}
+          API: https://shreedha-a2a.hrtechifyed.workers.dev/public/usage
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 "$API" -o /tmp/aria-usage.json
+          python3 - <<'PY'
+          import json
+          data=json.load(open('/tmp/aria-usage.json'))
+          assert data.get('available') is True, "Usage endpoint unavailable; no notification can be inferred"
+          assert isinstance(data.get('acceptedToday'),int), data
+          assert isinstance(data.get('liveReportsToday'),int), data
+          print('Aggregate-only usage available. Accepted today:',data['acceptedToday'],'Live reports today:',data['liveReportsToday'])
+          PY
+          LAST=$(python3 - <<'PY'
+          import json
+          print(json.load(open('/tmp/aria-usage.json')).get('lastAcceptedAt') or '')
+          PY
+          )
+          if [ -z "$LAST" ]; then
+            echo 'No accepted public ARIA trial recorded yet.'
+            exit 0
+          fi
+          DAY=$(python3 - <<'PY'
+          import json
+          print(json.load(open('/tmp/aria-usage.json')).get('dateUTC','unknown'))
+          PY
+          )
+          ACCEPTED=$(python3 - <<'PY'
+          import json
+          print(json.load(open('/tmp/aria-usage.json')).get('acceptedToday',0))
+          PY
+          )
+          GENERATED=$(python3 - <<'PY'
+          import json
+          print(json.load(open('/tmp/aria-usage.json')).get('liveReportsToday',0))
+          PY
+          )
+          ISSUE=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title \
+            --jq '.[] | select(.title == "ARIA usage activity") | .number' | head -1)
+          NEWBODY=$(cat <<EOF
+          ARIA's public learning experiment is monitored using aggregate counters only.
+
+          Last accepted public experiment: $LAST
+
+          Snapshot ($DAY UTC): $ACCEPTED accepted guided AI requests, $GENERATED completed live AI reports.
+
+          This issue is used for usage notifications. No visitor names, addresses, input prompts or personal records are collected here.
+
+          <!-- aria_usage_last_seen:$LAST -->
+          EOF
+          )
+          if [ -z "$ISSUE" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "ARIA usage activity" --body "$NEWBODY"
+            echo 'Created baseline; no new-user alert issued for earlier smoke tests.'
+            exit 0
+          fi
+          EXISTING=$(gh issue view "$ISSUE" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+          PREVIOUS=$(printf '%s\n' "$EXISTING" | sed -n 's/.*<!-- aria_usage_last_seen:\([^ ]*\) -->.*/\1/p' | tail -1)
+          if [ -z "$PREVIOUS" ]; then
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$NEWBODY"
+            echo 'Established safe baseline.'
+            exit 0
+          fi
+          if [[ "$LAST" > "$PREVIOUS" ]]; then
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body \
+              "🔔 **New ARIA usage detected.** At least one public guided AI experiment was submitted since the last check. Latest accepted request: $LAST. Current $DAY UTC totals: $ACCEPTED accepted requests; $GENERATED completed live AI reports. No visitor identities or prompts are recorded."
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$NEWBODY"
+            echo 'Usage notification posted to GitHub.'
+          else
+            echo 'No new accepted public AI experiment.'
+          fi
