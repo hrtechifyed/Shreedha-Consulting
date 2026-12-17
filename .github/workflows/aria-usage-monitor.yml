@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Check privacy-safe public ARIA usage
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           API: https://shreedha-a2a.hrtechifyed.workers.dev/public/usage
         shell: bash
         run: |
@@ -39,8 +39,10 @@ jobs:
           PY
           )
           if [ -z "$LAST" ]; then
-            echo 'No accepted public ARIA trial recorded yet.'
-            exit 0
+            # Earlier experiments may predate timestamp tracking; establish a monitor baseline now.
+            # This does not claim a new visitor and allows the next event to trigger a notification.
+            LAST=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+            echo 'No timestamped activity yet; establishing monitor baseline.'
           fi
           DAY=$(python3 - <<'PY'
           import json
