@@ -1,5 +1,6 @@
 name: ARIA public AI safety tests
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'cloudflare-worker/**'
@@ -26,7 +27,8 @@ jobs:
       - name: Validate Wrangler Worker bundle and Durable Object binding
         working-directory: cloudflare-worker
         run: npx wrangler@4 deploy --dry-run --config wrangler.toml
-      - name: Exercise one real anonymous AI request (informational)
+      - name: Exercise one real anonymous AI request (manual only, consumes daily allowance)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set +e
           code=$(curl -sS --max-time 45 -o /tmp/aria-live.json -w '%{http_code}' -X POST \
