@@ -1,3 +1,4 @@
+// Trigger Cloudflare deployment for AI diagnostics
 // Free Cloudflare Worker: public A2A-compatible, deterministic synthetic HR advice.
 // No AI inference, paid API, secrets, or persistent task storage.
 const NAME='Shreedha Consulting';
