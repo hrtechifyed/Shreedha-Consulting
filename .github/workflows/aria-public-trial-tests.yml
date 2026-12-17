@@ -26,6 +26,26 @@ jobs:
       - name: Validate Wrangler Worker bundle and Durable Object binding
         working-directory: cloudflare-worker
         run: npx wrangler@4 deploy --dry-run --config wrangler.toml
+      - name: Exercise one real anonymous AI request (informational)
+        run: |
+          set +e
+          code=$(curl -sS --max-time 45 -o /tmp/aria-live.json -w '%{http_code}' -X POST \
+            https://shreedha-a2a.hrtechifyed.workers.dev/public/try \
+            -H 'Content-Type: application/json' \
+            -d '{"choices":[0,1,0]}')
+          echo "Actual anonymous live AI HTTP status: $code"
+          python3 - <<'PY'
+          import json
+          try:
+            r=json.load(open('/tmp/aria-live.json'))
+            print('Mode:',r.get('mode'))
+            print('Generated:',r.get('generated'))
+            print('Error code:',r.get('code'))
+            print('Report preview:',str(r.get('report') or r.get('message') or '')[:500])
+          except Exception as e:
+            print('Could not decode response:',str(e))
+          PY
+          echo 'This is a single fictional smoke request; no real records are sent.'
       - name: Report live Worker version (informational; not deployment)
         run: |
           set +e
