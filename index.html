@@ -41,9 +41,41 @@ footer{border-top:1px solid #ffffff29;margin-top:32px;padding:29px 0 46px;color:
 </style><link rel="stylesheet" href="aria-layout.css">
 <link rel="stylesheet" href="aria-site-nav.css">
 <script defer src="aria-site-nav.js"></script>
-</head><body><header><div class="wrap navrow"><a class="brand" href="./" aria-label="ARIA home"><span class="brandicon" aria-hidden="true">A</span><span class="brandtext">ARIA<small>SHREEDHA CONSULTING · HRTECHIFY</small></span></a><nav class="navlinks" aria-label="Main navigation"><a href="#what">The idea</a><a href="technology-explained.html">NoTechie? Learn here</a><a href="#example">Sample output</a><a href="#about">About</a><a class="start" href="guided-tour.html">Try ARIA →</a></nav></div></header>
-<main><div class="wrap"><section class="hero"><div><span class="eyebrow">A personal learning experiment</span><h1>AI agents are joining the team.<br><span class="gradient">Who's keeping track?</span></h1><p class="intro">What can organisational design teach us about assigning responsibility, coordinating work and maintaining accountability as AI agents become more capable? ARIA is an early experiment exploring those questions.</p><div class="actions"><a class="btn primary" href="guided-tour.html">✨ Try an example — no login</a><a class="btn secondary" href="#example">See what you'll get</a></div><div class="tiny">Fictional examples · No token · Live AI when available; labelled sample otherwise</div></div>
+<style id="aria-film-styles">
+.aria-film-section{scroll-margin-top:calc(var(--aria-fixed-nav-height,75px) + 24px)!important}
+.aria-film-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:23px;align-items:stretch}
+.aria-film-player{position:relative;aspect-ratio:16/9;background:linear-gradient(125deg,#1c2752,#34235d 70%,#162c3c);border-radius:25px;border:1px solid #afa8ec78;box-shadow:0 21px 65px #03071e8a;overflow:hidden;min-width:0}
+.aria-film-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.aria-film-side{min-width:0;padding:clamp(19px,2vw,31px);border:1px solid #b7a2fb54;border-radius:25px;background:linear-gradient(130deg,#26254a,#172a43);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.aria-film-side h3{font-size:clamp(23px,2.6vw,32px);margin:0;line-height:1.21}
+.aria-film-side p{font-size:14px;margin:5px 0}
+.aria-film-side .btn{align-self:flex-start;margin-top:12px}
+.aria-film-label{color:#9df6dc;font-size:12px;font-weight:850;letter-spacing:.13em}
+.aria-film-side .aria-film-caption{font-size:11px;color:#bfc5d5;margin-top:18px;line-height:1.6}
+@media(max-width:930px){.aria-film-layout{grid-template-columns:minmax(0,1fr)}.aria-film-side{gap:6px}}
+@media(max-width:560px){.aria-film-player{border-radius:17px}.aria-film-side{padding:20px;border-radius:17px}.aria-film-side h3{font-size:25px}}
+</style></head><body><header><div class="wrap navrow"><a class="brand" href="./" aria-label="ARIA home"><span class="brandicon" aria-hidden="true">A</span><span class="brandtext">ARIA<small>SHREEDHA CONSULTING · HRTECHIFY</small></span></a><nav class="navlinks" aria-label="Main navigation"><a href="#what">The idea</a><a href="technology-explained.html">NoTechie? Learn here</a><a href="#example">Sample output</a><a href="#about">About</a><a class="start" href="guided-tour.html">Try ARIA →</a></nav></div></header>
+<main><div class="wrap"><section class="hero"><div><span class="eyebrow">A personal learning experiment</span><h1>AI agents are joining the team.<br><span class="gradient">Who's keeping track?</span></h1><p class="intro">What can organisational design teach us about assigning responsibility, coordinating work and maintaining accountability as AI agents become more capable? ARIA is an early experiment exploring those questions.</p><div class="actions"><a class="btn primary" href="guided-tour.html">✨ Try an example — no login</a><a class="btn secondary" href="#example">See what you'll get</a></div><div class="tiny">Live AI when available · No login · No private token · Anonymous aggregate usage alert to the product owner</div></div>
 <div class="orbit" aria-label="Illustration of different AI agents organised around ARIA"><svg viewBox="0 0 520 455" role="img" aria-labelledby="orbit-title"><title id="orbit-title">Conceptual ARIA agent network showing roles, coordination, quality review and oversight</title><circle class="ring ring-outer" cx="260" cy="225" r="180"/><circle class="ring ring-inner" cx="260" cy="225" r="123"/><path class="connect" d="M260 225L260 65M260 225L445 165M260 225L391 359M260 225L121 359M260 225L79 169"/><g class="aria-signal-dots" aria-hidden="true"><circle r="5" fill="#9efbe4"><animateMotion dur="4.5s" repeatCount="indefinite" path="M260 225L260 65"/></circle><circle r="4" fill="#ffe0a4"><animateMotion dur="5s" begin="-1.2s" repeatCount="indefinite" path="M260 225L445 165"/></circle><circle r="4" fill="#bbadff"><animateMotion dur="4.9s" begin="-2.5s" repeatCount="indefinite" path="M391 359L260 225"/></circle><circle r="4" fill="#9efbe4"><animateMotion dur="5.3s" begin="-1.3s" repeatCount="indefinite" path="M121 359L260 225"/></circle><circle r="4" fill="#ffe0a4"><animateMotion dur="5.7s" begin="-2.7s" repeatCount="indefinite" path="M260 225L79 169"/></circle></g><circle class="agent" cx="260" cy="65" r="52"/><circle class="agent" cx="445" cy="165" r="56"/><circle class="agent" cx="391" cy="359" r="55"/><circle class="agent" cx="121" cy="359" r="55"/><circle class="agent" cx="79" cy="169" r="55"/><circle class="core" cx="260" cy="225" r="77"/><text class="coretext" x="260" y="219">ARIA</text><text class="label" x="260" y="247">Explore · Learn</text><text class="label" x="260" y="60">Assign</text><text class="label" x="260" y="80">work</text><text class="label" x="445" y="161">Check</text><text class="label" x="445" y="183">quality</text><text class="label" x="391" y="354">Track</text><text class="label" x="391" y="376">costs</text><text class="label" x="121" y="354">Human</text><text class="label" x="121" y="376">review</text><text class="label" x="79" y="164">Define</text><text class="label" x="79" y="186">roles</text></svg><div class="orbit-note">A concept illustration — not a live network of agents.</div></div></section>
+<section class="section aria-film-section" id="film" aria-labelledby="aria-film-heading">
+  <div class="section-head">
+    <div class="eyebrow">ARIA in 46 seconds</div>
+    <h2 id="aria-film-heading">An idea worth exploring.</h2>
+    <p>A short introduction to why AI-agent workforces raise interesting questions about responsibility, coordination, performance and human oversight.</p>
+  </div>
+  <div class="aria-film-layout">
+    <div class="aria-film-player" aria-label="ARIA introductory video">
+      <iframe title="ARIA — Agent Resources Intelligence Architecture introductory film" src="https://drive.google.com/file/d/1zFgtNKzQHQ81tsAAYIeYbgoDumL3VLYO/preview" loading="lazy" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe>
+    </div>
+    <div class="aria-film-side">
+      <span class="aria-film-label">THE QUESTION</span>
+      <h3>What happens when AI agents become a workforce of their own?</h3>
+      <p>Explore the intersection of People, Technology and Organisational Design—without pretending all the answers are known.</p>
+      <a href="guided-tour.html" class="btn primary">Try an ARIA experiment →</a>
+      <p class="aria-film-caption">This video is hosted on Google Drive. The owner must enable public viewing for everyone to be able to play it here.</p>
+    </div>
+  </div>
+</section>
 <section class="section" id="what"><div class="section-head"><div class="eyebrow">Start here</div><h2>A new type of workforce. Familiar questions.</h2><p>AI agents can pursue defined objectives using information, reasoning and tools. As these capabilities grow, so does the need to clarify roles, coordination, evaluation and human oversight. ARIA explores those questions through fictional scenarios.</p></div><div class="grid">
 <article class="tile"><div class="emoji" aria-hidden="true">👥</div><div class="kicker">People + technology</div><h3>Work together</h3><p>Who should do what? When should a person step in and review the work?</p><a href="guided-tour.html">Explore with an example →</a></article>
 <article class="tile"><div class="emoji" aria-hidden="true">🤖</div><div class="kicker">Digital teams</div><h3>Agents working with agents</h3><p>How might specialised AI agents exchange tasks, coordinate decisions and remain accountable?</p><a href="explore.html">Explore the idea →</a></article>
