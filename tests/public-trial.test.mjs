@@ -108,3 +108,15 @@ test('quota object caps daily global requests and per-client requests',async()=>
  }
  assert.equal((await quota.fetch(req('b'.repeat(24)))).status,429);
 });
+
+test('guided tour clearly distinguishes real AI and prepared fallback',async()=>{
+  const html=await readFile(new URL('../guided-tour.html',import.meta.url),'utf8');
+  assert.match(html,/public\/try/);
+  assert.match(html,/mode!=='live-ai'/);
+  assert.match(html,/prepared educational/i);
+  assert.match(html,/try again tomorrow/i);
+  assert.doesNotMatch(html,/Authorization.*Bearer/i);
+  for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){
+    assert.doesNotThrow(()=>new Function(match[1]));
+  }
+});
