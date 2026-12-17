@@ -1,8 +1,8 @@
 {
   "protocolVersion": "0.3.0",
   "name": "Shreedha Consulting",
-  "description": "Free experimental synthetic HR consulting service. Public Cloudflare A2A endpoint provides verified AI-assisted diagnostic hypotheses, practical interventions, KPIs and 30/60/90-day pilot suggestions with deterministic fallback. For fictional or non-confidential scenarios only; not professional advice. Free service subject to available usage quotas.",
-  "version": "0.3.1",
+  "description": "Shreedha ARIA (Agent Resources Intelligence Architecture) is a free-first experimental agent workforce intelligence service: context architecture, evidence-based performance and operational health assessment, and governance recommendations for synthetic agent workforces. Also supports fictional HR consulting; no remote enforcement or professional advice.",
+  "version": "0.4.0",
   "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
   "preferredTransport": "JSONRPC",
   "supportedInterfaces": [
@@ -28,6 +28,23 @@
     "text/plain"
   ],
   "skills": [
+    {
+      "id": "agent-resources-intelligence",
+      "name": "Shreedha ARIA — Agent Resources Intelligence Architecture",
+      "description": "Send an ARIA: fictional agent workforce challenge for context architecture, performance and reliability assessment, and a prioritised intervention plan. Uses three sequential role-based AI calls when available, with labelled fallback. No private fleet access or remote enforcement.",
+      "tags": [
+        "agent-resources",
+        "agent-workforce",
+        "context-engineering",
+        "agent-evaluation",
+        "agent-health",
+        "governance",
+        "synthetic"
+      ],
+      "examples": [
+        "ARIA: Fictional startup has 12 agents; retries increased from 4% to 18% and context usage is 88%. Propose a measured intervention."
+      ]
+    },
     {
       "id": "synthetic-hr-consulting",
       "name": "Synthetic HR consulting intake and structured advice",
