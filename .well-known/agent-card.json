@@ -1,0 +1,48 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Shreedha Consulting",
+  "description": "Free experimental synthetic HR consulting service. Public Cloudflare A2A endpoint provides deterministic diagnostic frameworks and 30/60/90-day pilot suggestions; no hosted LLM inference.",
+  "version": "0.2.1",
+  "url": "https://shreedha-consulting.hrtechifyed.workers.dev/",
+  "preferredTransport": "JSONRPC",
+  "supportedInterfaces": [
+    {
+      "url": "https://shreedha-consulting.hrtechifyed.workers.dev/",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3.0"
+    }
+  ],
+  "provider": {
+    "organization": "Shreedha Consulting (fictional educational project)",
+    "url": "https://hrtechifyed.github.io/Shreedha-Consulting/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "synthetic-hr-consulting",
+      "name": "Synthetic HR consulting intake and structured advice",
+      "description": "Receive fictional HR challenges and return a deterministic diagnostic checklist, possible interventions, and a 30/60/90-day pilot outline.",
+      "tags": [
+        "human-resources",
+        "talent",
+        "leadership",
+        "onboarding",
+        "organisation-design",
+        "synthetic"
+      ],
+      "examples": [
+        "A fictional 200-person company has inconsistent onboarding. Suggest a 90-day pilot."
+      ]
+    }
+  ]
+}
