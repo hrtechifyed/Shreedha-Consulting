@@ -31,3 +31,18 @@ body{max-width:100%;overflow-x:clip}
      animation-duration:0.001ms!important;animation-iteration-count:1!important;transition:none!important;
   }
 }
+
+/* 2026-12-17: prevent media and text collisions across ARIA pages. */
+:where(.aria-film-section,.aria-film-layout,.aria-film-player,.aria-film-side){min-width:0;max-width:100%}
+.aria-film-layout{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)!important;align-items:start!important;gap:clamp(16px,2.5vw,28px)!important}
+.aria-film-player{width:100%;height:auto!important;aspect-ratio:16/9;min-height:0;overflow:hidden;isolation:isolate}
+.aria-film-player :where(video,iframe){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain}
+.aria-film-side{height:auto!important;min-height:0;overflow-wrap:anywhere}
+.aria-film-side :where(h2,h3,p,a,span){max-width:100%;overflow-wrap:anywhere}
+:where(.tile,.step,.sample,.showcase,.learn,.card,.panel,.report-card,.aria-film-side){height:auto;min-height:0}
+:where(.tile,.step,.sample,.showcase,.learn,.card,.panel,.report-card) :where(h1,h2,h3,h4,p,small,strong,a,span,li){overflow-wrap:anywhere;max-width:100%}
+:where(.grid,.steps,.showcase,.learn,.aria-film-layout) > *{min-width:0}
+:where(.actions,.sample-row,.row){flex-wrap:wrap}
+:where(iframe,video,img,svg){max-width:100%}
+@media(max-width:930px){.aria-film-layout{grid-template-columns:minmax(0,1fr)!important}.aria-film-player{max-width:100%}.aria-film-side{width:100%}}
+@media(max-width:480px){.aria-film-player{border-radius:15px}.aria-film-side{padding:18px!important}.aria-film-side .btn{width:100%;white-space:normal}}
