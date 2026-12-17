@@ -8,3 +8,11 @@ AI_ENABLED = "true"
 
 [ai]
 binding = "AI"
+
+# Free Cloudflare Worker rate-limiting binding: shared task budget, 10 per 60 seconds.
+# Add ARIA_TASK_TOKEN via: npx wrangler secret put ARIA_TASK_TOKEN
+[[unsafe.bindings]]
+name = "TASK_RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
