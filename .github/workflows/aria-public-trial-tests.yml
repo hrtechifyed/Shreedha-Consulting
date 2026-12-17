@@ -23,6 +23,9 @@ jobs:
           node-version: '20'
       - name: Check no-token public AI, rate limits and protected agent routes
         run: node --test tests/public-trial.test.mjs
+      - name: Validate Wrangler Worker bundle and Durable Object binding
+        working-directory: cloudflare-worker
+        run: npx wrangler@4 deploy --dry-run --config wrangler.toml
       - name: Report live Worker version (informational; not deployment)
         run: |
           set +e
