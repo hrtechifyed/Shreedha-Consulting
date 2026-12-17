@@ -50,4 +50,12 @@ Before enabling public inference, the Cloudflare operator must:
 
 The Cloudflare release identifier for this change is `0.6.0-public-trial`. The CI workflow `.github/workflows/aria-public-trial-tests.yml` tests the public route, validation, daily quota, fail-closed behavior, and private-route protection.
 
-**Until the Cloudflare deployment and live inference are independently verified, describe this as “implemented in source, activation not confirmed”—not an already-live public AI service.**
+## Verified rollout — 17 December 2026
+
+A GitHub Actions end-to-end smoke test confirmed the Cloudflare Worker returned `/public/status` with `ready:true` and version `0.6.0-public-trial`. A real anonymous `POST /public/try` using fictional choices `[0,1,0]` returned HTTP 200, `mode:"live-ai"`, `generated:true`, and generated text.
+
+The safety CI suite passed all nine tests and Wrangler's deployment dry-run validated the bundle and bindings. This confirms the public model route works, but **does not** prove constant availability, accurate AI answers, the site's appearance on every device, exact production enforcement during heavy traffic, or zero Cloudflare account charges. Quota controls were tested through mocks rather than exhaustion of the live shared budget.
+
+Evidence: [GitHub Actions public AI safety tests](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50058917748).
+
+Do not infer live AI success solely from `/public/status`: check that a generated report explicitly returns `mode:"live-ai"`. The guided page transparently labels the fallback when the model cannot run.
