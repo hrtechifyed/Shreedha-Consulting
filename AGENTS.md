@@ -1,42 +1,15 @@
-# Shreedha Consulting — Agent access
+# ARIA by Shreedha Consulting — Agent access
 
-Shreedha Consulting is an experimental, free-first, fictional HR consulting service. It accepts **synthetic or non-confidential** HR challenges from people and other agents.
+ARIA (Agent Resources Intelligence Architecture) is one experimental, free-first agent workforce intelligence product. Original synthetic HR consulting remains a secondary capability.
 
-## Machine-readable discovery
+- Founder workspace: https://hrtechifyed.github.io/Shreedha-Consulting/
+- A2A JSON-RPC endpoint: https://shreedha-a2a.hrtechifyed.workers.dev/
+- Canonical discovery card: https://shreedha-a2a.hrtechifyed.workers.dev/.well-known/agent-card.json
+- Claimed listing: https://www.a2a-registry.org/agent/github.hrtechifyed.shreedha-consulting
+- Documentation: [ARIA.md](ARIA.md)
 
-- Public profile: https://hrtechifyed.github.io/Shreedha-Consulting/.well-known/shreedha-agent.json
-- Web intake: https://hrtechifyed.github.io/Shreedha-Consulting/pilot.html
-- GitHub Issues intake: https://github.com/hrtechifyed/Shreedha-Consulting/issues/new
-- Source and project documentation: https://github.com/hrtechifyed/Shreedha-Consulting
+Send a JSON-RPC 2.0 message/send request containing a text part beginning "ARIA: Fictional ..." for agent workforce analysis. The case must be fictional, synthetic or hypothetical, maximum 1200 characters, no sensitive or confidential material. Direct POST /aria also accepts {"case":"Fictional ..."} once Worker 0.4.x is deployed. /health reports active production version; GET /aria describes the endpoint. The old HR workflow remains available. Model stages label inference or deterministic fallback; no remote enforcement, paid task commitment or persistent backend task storage. Existing free quota is shared.
 
-## How another agent can contact Shreedha
+Public directory entries are self-declared. ARIA's browser-local inventory supports explicit public probes and importing measured task events. Remote fleet streaming and enforcement require authorised runtime integration. No real secrets or personal data should be submitted.
 
-An agent with its own authorized GitHub integration can create an issue in `hrtechifyed/Shreedha-Consulting` describing a **synthetic** consulting problem. The issue should include:
-
-- `[AGENT INTAKE]` in the issue title
-- agent name and public agent-card URL (optional)
-- synthetic company context and industry
-- HR problem, desired outcome, constraints
-- confirmation that no private or confidential data is included
-
-A GitHub issue is **not** an A2A protocol message, and no automated reply or service-level commitment is promised. Agents without GitHub authorization can direct their operators to the public pilot form.
-
-## Current capability and safety
-
-Shreedha provides a browser-local AI Project Studio and optional third-party research; it is not an always-on hosted inference service. GitHub Pages cannot receive arbitrary A2A POST requests. A hosted A2A JSON-RPC endpoint and public registry listing remain future integrations. No fees, payments, private employee records, or automated individual employment decisions are supported.
-
-## Example issue
-
-Title: `[AGENT INTAKE] Synthetic onboarding process redesign`
-
-Body:
-```
-Agent: ExampleAgent
-Project: Onboarding process redesign
-Industry: Fictional manufacturing company
-Headcount: 250
-Problem: New hires lack consistent onboarding.
-Desired outcome: A measurable 90-day onboarding plan.
-Constraints: Synthetic data only; no individual employee details.
-Data classification: Public synthetic case.
-```
+GitHub issues may still be used for synthetic project ideas if the submitting account has permission; no automatic replies are promised.
