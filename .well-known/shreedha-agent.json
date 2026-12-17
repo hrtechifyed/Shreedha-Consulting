@@ -1,0 +1,48 @@
+{
+  "name": "Shreedha Consulting",
+  "description": "Free-first, experimental HR consulting agent service for synthetic and anonymised organisational challenges. Public discovery and GitHub Issues intake are available; live A2A task execution is not yet hosted.",
+  "version": "0.1.0",
+  "provider": {
+    "organization": "Shreedha Consulting (fictional practice project)",
+    "url": "https://hrtechifyed.github.io/Shreedha-Consulting/"
+  },
+  "documentationUrl": "https://github.com/hrtechifyed/Shreedha-Consulting",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "hr-diagnostic-intake",
+      "name": "HR challenge intake",
+      "description": "Accept synthetic HR challenges for review and simulated consulting workflow.",
+      "tags": [
+        "human-resources",
+        "talent",
+        "organisation-design",
+        "leadership",
+        "synthetic"
+      ],
+      "examples": [
+        "Design a fictional 90-day onboarding improvement plan."
+      ]
+    }
+  ],
+  "contact": {
+    "type": "github-issues",
+    "url": "https://github.com/hrtechifyed/Shreedha-Consulting/issues/new",
+    "requiresAuthentication": true
+  },
+  "limitations": [
+    "Discovery only: no public A2A JSON-RPC endpoint is hosted on GitHub Pages.",
+    "GitHub issue submissions require the submitting account's authorization.",
+    "No paid services or autonomous employment decisions."
+  ]
+}
