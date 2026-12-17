@@ -17,6 +17,18 @@ Results are truthfully labelled:
 - A request failure, disabled service or exhausted quota does **not** fake a generated report. The page separately labels and displays a prepared educational example.
 - Neither kind of report evaluates a real organisation, person, agent inventory, costs or work performance.
 
+## Owner usage notifications and visitor privacy
+
+When a visitor submits a guided ARIA AI experiment, the product owner receives **periodic aggregate usage alerts**, not an immediate message containing individual submissions. The monitoring checks usage counters approximately hourly and posts a GitHub notification when it detects new accepted requests. This covers submitted public AI experiments, **not simple page views**.
+
+The notification includes only aggregate counts and timestamps. It does **not** include visitors' names, email addresses, IP addresses, selections or prompts. A temporary hashed network identifier is retained in the server-side daily quota system to enforce fair usage. Cloudflare necessarily processes connection metadata to serve requests; do not claim that no provider ever processes technical metadata.
+
+The public site informs visitors of this before they start, and links to this documentation.
+
+## Homepage introductory video
+
+The ARIA homepage embeds a film from the owner's Google Drive. As a privacy-conscious alternative, the player automatically prefers a locally hosted `ARIA3_web_720p.mp4` file if that file is uploaded to the root of the public GitHub Pages repository. Until one of those options is public, the video may not play for anonymous visitors. The film is an introduction to the idea, not proof of live agent-orchestration capabilities.
+
 ## Resource, privacy and security controls
 
 The public endpoint is separate from the existing protected `/`, `/workflow` and `/aria` task routes. Their private bearer token stays server-side and is never included in the public website.
