@@ -22,4 +22,4 @@ const msg=data.params.message;const input=msg.parts.filter(p=>p?.kind==='text'&&
 if(/\b(password|api key|passport number|aadhaar number|social security number)\b/i.test(input))return reject(id,-32602,'Do not send sensitive personal or credential data');
 const answer=advise(input),taskId=crypto.randomUUID(),messageId=crypto.randomUUID();
 return json({jsonrpc:'2.0',id:id??null,result:{id:taskId,contextId:msg.contextId||crypto.randomUUID(),status:{state:'completed',timestamp:new Date().toISOString()},artifacts:[{artifactId:crypto.randomUUID(),name:'Synthetic HR advisory response',parts:[{kind:'text',text:answer}]}],history:[{role:'agent',messageId,parts:[{kind:'text',text:answer}]}],metadata:{mode:'deterministic',persistent:false,free:true}}});
-}}
+}
