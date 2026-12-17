@@ -1,0 +1,44 @@
+name: Deploy ARIA public Worker (manual approval)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run public AI safety tests
+        run: node --test tests/public-trial.test.mjs
+      - name: Check Cloudflare deployment credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Set the CLOUDFLARE_API_TOKEN repository secret"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Set the CLOUDFLARE_ACCOUNT_ID repository secret"; exit 1; }
+          echo "Before deploying, verify the Cloudflare Workers/Workers AI free plan or account spending limits."
+      - name: Deploy rate-limited Cloudflare Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: cloudflare-worker
+        run: npx wrangler@4 deploy --config wrangler.toml
+      - name: Verify public status and private route protection
+        env:
+          API: https://shreedha-a2a.hrtechifyed.workers.dev
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 15 "$API/public/status" > public_status.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('public_status.json'))
+          assert r.get('build')=='0.6.0-public-trial', r
+          assert r.get('ready') is True, "Public AI bindings unavailable; confirm Workers AI + limiter + Durable Object"
+          PY
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 -X POST "$API/" -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":"smoke","method":"message/send","params":{}}')
+          test "$status" = "401" || { echo "Protected A2A endpoint should reject missing token; got $status"; exit 1; }
