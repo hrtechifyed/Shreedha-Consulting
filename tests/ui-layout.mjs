@@ -24,8 +24,29 @@ for(const width of widths){
     return {viewport,scrollWidth,flagged};
    });
    const overflow=issue.scrollWidth>width+5;
-   if(overflow){failed++;console.error('LAYOUT OVERFLOW',name,width,JSON.stringify(issue));}
-   else console.log('OK',name,width,'scroll='+issue.scrollWidth);
+   const navCheck=await page.evaluate(()=>{
+     const bar=document.getElementById('aria-global-nav');
+     if(!bar)return {present:false};
+     const box=bar.getBoundingClientRect();
+     return {present:true,position:getComputedStyle(bar).position,top:box.top,height:box.height,links:bar.querySelectorAll('nav a').length};
+   });
+   await page.evaluate(()=>window.scrollTo(0,Math.min(900,document.documentElement.scrollHeight-window.innerHeight)));
+   await page.waitForTimeout(35);
+   const pinned=await page.evaluate(()=>{
+     const bar=document.getElementById('aria-global-nav');
+     return !!bar&&getComputedStyle(bar).position==='fixed'&&Math.abs(bar.getBoundingClientRect().top)<3;
+   });
+   const expectedVideo=name!=='index.html'||await page.evaluate(()=>{
+     const frame=document.querySelector('#film .aria-film-player iframe');
+     return !!frame&&frame.getAttribute('src').includes('/preview');
+   });
+   const expectedPrivacy=name!=='guided-tour.html'||await page.evaluate(()=>{
+     const box=document.querySelector('.aria-owner-privacy');
+     return !!box&&box.textContent.includes('product owner');
+   });
+   if(overflow||!pinned||!expectedVideo||!expectedPrivacy){
+     failed++;console.error('LAYOUT/ACCESSIBILITY CHECK',name,width,JSON.stringify({overflow,issue,navCheck,pinned,expectedVideo,expectedPrivacy}));
+   }else console.log('OK',name,width,'scroll='+issue.scrollWidth,'nav='+navCheck.links,'pinned='+pinned);
    if(overflow&&failed<10){await fs.mkdir(path.join(root,'layout-failures'),{recursive:true});await page.screenshot({path:path.join(root,'layout-failures',name.replace('.html','')+'-'+width+'.png'),fullPage:true});}
   }catch(e){failed++;console.error('PAGE ERROR',name,width,String(e).slice(0,300));}
  }
