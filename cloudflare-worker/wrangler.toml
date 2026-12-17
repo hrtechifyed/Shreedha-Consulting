@@ -5,6 +5,8 @@ workers_dev = true
 
 [vars]
 AI_ENABLED = "true"
+# Enable only with verified free-plan/spending controls. Missing quota bindings fail closed.
+PUBLIC_TRIAL_ENABLED = "true"
 
 [ai]
 binding = "AI"
@@ -27,3 +29,21 @@ simple = { limit = 20, period = 60 }
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+
+# Public guided AI trial: per-client short-window protection.
+# A single Durable Object additionally enforces a GLOBAL 30-response UTC daily cap
+# and a two-trials-per-client UTC daily cap, regardless of edge location.
+[[unsafe.bindings]]
+name = "PUBLIC_TRIAL_RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1003"
+simple = { limit = 2, period = 60 }
+
+[[durable_objects.bindings]]
+name = "PUBLIC_TRIAL_DAILY_QUOTA"
+class_name = "PublicTrialDailyQuota"
+
+[[migrations]]
+tag = "v1-public-trial-quota"
+new_sqlite_classes = ["PublicTrialDailyQuota"]
