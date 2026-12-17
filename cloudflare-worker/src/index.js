@@ -29,4 +29,4 @@ if(env?.AI && env?.AI_ENABLED==='true'){
 }
 const taskId=crypto.randomUUID(),messageId=crypto.randomUUID();
 return json({jsonrpc:'2.0',id:id??null,result:{id:taskId,contextId:msg.contextId||crypto.randomUUID(),status:{state:'completed',timestamp:new Date().toISOString()},artifacts:[{artifactId:crypto.randomUUID(),name:'Synthetic HR advisory response',parts:[{kind:'text',text:answer}]}],history:[{role:'agent',messageId,parts:[{kind:'text',text:answer}]}],metadata:{mode,persistent:false,freeFirst:true}}});
-}}};
+}};
