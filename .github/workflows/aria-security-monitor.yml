@@ -1,0 +1,45 @@
+name: ARIA security smoke monitor
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  security-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify public discovery and protected task endpoint
+        env:
+          API: https://shreedha-a2a.hrtechifyed.workers.dev
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 12 "$API/health" -o health.json
+          python3 - <<'PY'
+          import json
+          h=json.load(open('health.json'))
+          assert h.get('version')=='0.5.0-security', f"Unexpected live version: {h.get('version')}"
+          PY
+          curl -fsS --max-time 12 "$API/.well-known/agent-card.json" -o card.json
+          python3 - <<'PY'
+          import json
+          c=json.load(open('card.json'))
+          assert c.get('securitySchemes',{}).get('bearerAuth'), 'Missing bearer auth declaration'
+          PY
+          status=$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' -X POST "$API/" -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":"smoke","method":"message/send","params":{}}')
+          test "$status" = "401" || { echo "Unauthenticated POST expected 401, got $status"; exit 1; }
+      - name: Open or update GitHub incident issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="ARIA SECURITY MONITOR: production verification failed"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          body="Scheduled verification failed at ${{ github.run_id }}. Check Worker deployment, bearer protection and Cloudflare logs. Workflow: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
