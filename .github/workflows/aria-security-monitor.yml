@@ -20,7 +20,7 @@ jobs:
           python3 - <<'PY'
           import json
           h=json.load(open('health.json'))
-          assert h.get('version')=='0.5.0-security', f"Unexpected live version: {h.get('version')}"
+          assert h.get('version') in ('0.5.0-security','0.6.0-public-trial'), f"Unexpected live version: {h.get('version')}"
           PY
           curl -fsS --max-time 12 "$API/.well-known/agent-card.json" -o card.json
           python3 - <<'PY'
