@@ -49,6 +49,72 @@ const steps=[
 let step=0;const answers=[null,null,null],$=id=>document.getElementById(id);let lastReport='';
 function draw(){const s=steps[step];$('stepno').textContent='Question '+(step+1)+' of 3';$('question').textContent=s.q;$('explain').textContent=s.why;$('error').textContent='';$('options').replaceChildren();s.items.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.type='button';b.setAttribute('aria-pressed',answers[step]===i?'true':'false');let icon=document.createElement('span');icon.className='emoji';icon.textContent=v.icon;const txt=document.createElement('span');txt.innerHTML='<span class="title"></span><span class="sub"></span>';txt.querySelector('.title').textContent=v.title;txt.querySelector('.sub').textContent=v.sub;b.append(icon,txt);b.onclick=()=>{answers[step]=i;draw()};$('options').append(b)});for(let i=0;i<3;i++)$('rail'+i).classList.toggle('active',i===step);$('back').disabled=step===0;$('next').textContent=step===2?'⚡ Generate an AI report →':'Next question →';$('questionpanel').hidden=false;$('result').style.display='none'}
 $('back').onclick=()=>{if(step>0){step--;draw()}};$('next').onclick=()=>{if(answers[step]===null){$('error').textContent='Choose one option first.';return}if(step<2){step++;draw()}else show()};
-function show(){const work=steps[0].items[answers[0]].title,concern=answers[1],oversight=answers[2];const issues=[{name:'Repeated work',desc:'When two helpers complete the same task, it may waste time or money. But you need evidence before concluding that duplication exists.',checks:['List the tasks assigned to each helper.','Compare a small set of completed tasks for overlap.','Decide whether any duplicated task actually serves a purpose.'],action:'Start with a single task and clarify which helper owns it.'},{name:'Quality of answers',desc:'A confident answer is not always a correct one. A person should verify important outputs against trusted information.',checks:['Pick five fictional outputs and define what a good answer looks like.','Review each against a reliable source or expected result.','Write down how errors will be corrected and who approves changes.'],action:'Start with five sample answers before trusting automated replies.'},{name:'Unclear operating costs',desc:'More digital helpers do not automatically mean better value. Costs depend on the actual tasks, tools and volume of usage.',checks:['Estimate how many times each helper is used.','Track the cost per task where that information exists.','Compare the expense with time saved and the quality of the result.'],action:'Begin with a simple costs-versus-outcomes log for one helper.'}];const issue=issues[concern];let list=issue.checks.slice();if(oversight===2)list[2]='Assign a person who can review important work and stop unsafe actions.';else if(oversight===1)list[2]='Define which unusual outcomes trigger human review.';else if(concern!==1)list[2]='Ask the assigned human reviewer to sign off on important outcomes.';$('scenario').textContent=work;$('summary').textContent='Imagine several AI helpers that '+(work==='Answer customer questions'?'respond to customers':work==='Help with HR paperwork'?'prepare onboarding paperwork':'prepare business summaries')+'. You selected a concern to explore, not a confirmed problem.';$('riskname').textContent=issue.name;$('why').textContent=issue.desc;$('checks').replaceChildren();list.forEach(s=>{let li=document.createElement('li');li.textContent=s;$('checks').append(li)});$('action').textContent='Try this next: '+issue.action;lastReport=['ARIA — fictional learning example','Work: '+work,'Concern: '+issue.name,'What it means: '+issue.desc,'Checks: '+list.map((x,i)=>(i+1)+'. '+x).join(' | '),'Next step: '+issue.action,'Illustrative guidance only, not a live AI evaluation.'].join('\n');$('questionpanel').hidden=true;$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'start'})}
+function show(){const work=steps[0].items[answers[0]].title,concern=answers[1],oversight=answers[2];const issues=[{name:'Repeated work',desc:'When two helpers complete the same task, it may waste time or money. But you need evidence before concluding that duplication exists.',checks:['List the tasks assigned to each helper.','Compare a small set of completed tasks for overlap.','Decide whether any duplicated task actually serves a purpose.'],action:'Start with a single task and clarify which helper owns it.'},{name:'Quality of answers',desc:'A confident answer is not always a correct one. A person should verify important outputs against trusted information.',checks:['Pick five fictional outputs and define what a good answer looks like.','Review each against a reliable source or expected result.','Write down how errors will be corrected and who approves changes.'],action:'Start with five sample answers before trusting automated replies.'},{name:'Unclear operating costs',desc:'More digital helpers do not automatically mean better value. Costs depend on the actual tasks, tools and volume of usage.',checks:['Estimate how many times each helper is used.','Track the cost per task where that information exists.','Compare the expense with time saved and the quality of the result.'],action:'Begin with a simple costs-versus-outcomes log for one helper.'}];const issue=issues[concern];let list=issue.checks.slice();if(oversight===2)list[2]='Assign a person who can review important work and stop unsafe actions.';else if(oversight===1)list[2]='Define which unusual outcomes trigger human review.';else if(concern!==1)list[2]='Ask the assigned human reviewer to sign off on important outcomes.';$('scenario').textContent=work;$('summary').textContent='Imagine several AI helpers that '+(work==='Answer customer questions'?'respond to customers':work==='Help with HR paperwork'?'prepare onboarding paperwork':'prepare business summaries')+'. You selected a concern to explore, not a confirmed problem.';$('riskname').textContent=issue.name;$('why').textContent=issue.desc;$('checks').replaceChildren();list.forEach(s=>{let li=document.createElement('li');li.textContent=s;$('checks').append(li)});$('action').textContent='Try this next: '+issue.action;lastReport=['ARIA — fictional learning example','Work: '+work,'Concern: '+issue.name,'What it means: '+issue.desc,'Checks: '+list.map((x,i)=>(i+1)+'. '+x).join(' | '),'Next step: '+issue.action,'Illustrative guidance only, not a live AI evaluation.'].join('\n');$('questionpanel').hidden=true;$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'start'});runLiveTrial()}
 $('restart').onclick=()=>{step=0;answers.fill(null);draw();window.scrollTo({top:0,behavior:'smooth'})};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastReport);$('copymsg').textContent='Sample report copied.'}catch{$('copymsg').textContent='Copy unavailable in this browser. You can select the report text instead.'}};draw();
+</script>
+<script>
+/* The live result is separate from the explicitly prepared educational example. */
+const PUBLIC_ARIA_API='https://shreedha-a2a.hrtechifyed.workers.dev';
+let liveRequestNumber=0;
+async function checkLiveAvailability(){
+  try{
+    const response=await fetch(PUBLIC_ARIA_API+'/public/status',{cache:'no-store',signal:AbortSignal.timeout(9000)});
+    if(!response.ok)throw Error('not deployed');
+    const state=await response.json();
+    $('availability').textContent=state?.ready===true ?
+      '⚡ Live AI is available for a limited number of fictional experiments.' :
+      'ⓘ Live AI is not enabled right now. The prepared learning example is still available.';
+  }catch{
+    $('availability').textContent='ⓘ Live AI cannot be confirmed right now. You can still explore a clearly labelled prepared example.';
+  }
+}
+async function runLiveTrial(){
+  const requestId=++liveRequestNumber;
+  $('liveReport').hidden=false;
+  $('preparedReport').hidden=true;
+  $('liveText').textContent='Connecting to the AI model…';
+  $('liveMeta').textContent='Only your three fictional choices are sent; no real company systems are accessed.';
+  $('reportType').textContent='Checking the live AI service';
+  $('resultBanner').textContent='Trying one live AI request. If the service is unavailable, this page will show a clearly labelled prepared example instead.';
+  $('retryLive').disabled=true;
+  try{
+    const response=await fetch(PUBLIC_ARIA_API+'/public/try',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({choices:answers.slice()}),
+      cache:'no-store',
+      signal:AbortSignal.timeout(35000)
+    });
+    let data;
+    try{data=await response.json()}catch{data={}};
+    if(!response.ok||data?.mode!=='live-ai'||data?.generated!==true||typeof data?.report!=='string'){
+      const error=new Error(data?.message||'The live AI service is not available.');
+      error.code=data?.code||'live_ai_unavailable';
+      throw error;
+    }
+    if(requestId!==liveRequestNumber)return;
+    $('liveText').textContent=data.report;
+    $('liveMeta').textContent='Live Cloudflare Workers AI · '+new Date(data.generatedAt||Date.now()).toLocaleString()+' · Fictional educational output only.';
+    $('reportType').textContent='Live AI result — not verified evidence';
+    $('resultBanner').textContent='✓ This text was actually generated by an AI model for your three fictional selections. The AI can be wrong. No actual agents, organisations or costs were inspected.';
+    $('availability').textContent='⚡ A live AI response was generated for your fictional case.';
+    lastReport=['ARIA — LIVE AI EXPERIMENT','Fictional choices: '+answers.map((x,i)=>steps[i].items[x].title).join(' / '),'',data.report,'','Not verified evidence, live monitoring, employment guidance or professional advice.'].join('\n');
+  }catch(error){
+    if(requestId!==liveRequestNumber)return;
+    $('liveReport').hidden=true;
+    $('preparedReport').hidden=false;
+    $('reportType').textContent='Prepared educational example — not live AI';
+    const issue=error.code==='daily_limit' ?
+      'The free live AI allowance for today has been used. Please try again tomorrow.' :
+      error.code==='short_rate_limit' ?
+      'There have been too many requests in a short period. Please try again later.' :
+      'Live AI could not generate a response at this time.';
+    $('resultBanner').textContent='ⓘ '+issue+' The result below is PREWRITTEN educational guidance selected from your answers; it is not a live AI output.';
+    $('availability').textContent='ⓘ '+issue+' The labelled prepared example remains available.';
+  }finally{
+    if(requestId===liveRequestNumber)$('retryLive').disabled=false;
+  }
+}
+$('retryLive').onclick=runLiveTrial;
+checkLiveAvailability();
 </script></body></html>
