@@ -1,13 +1,13 @@
 {
   "protocolVersion": "0.3.0",
   "name": "Shreedha Consulting",
-  "description": "Free experimental synthetic HR consulting service. Public Cloudflare A2A endpoint provides deterministic diagnostic frameworks and 30/60/90-day pilot suggestions; no hosted LLM inference.",
-  "version": "0.2.1",
-  "url": "https://shreedha-consulting.hrtechifyed.workers.dev/",
+  "description": "Free experimental synthetic HR consulting service. Public Cloudflare A2A endpoint supports AI-assisted diagnostic frameworks and 30/60/90-day pilot suggestions with deterministic fallback. AI configuration is enabled; live inference validation is pending.",
+  "version": "0.3.0",
+  "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
   "preferredTransport": "JSONRPC",
   "supportedInterfaces": [
     {
-      "url": "https://shreedha-consulting.hrtechifyed.workers.dev/",
+      "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
       "protocolBinding": "JSONRPC",
       "protocolVersion": "0.3.0"
     }
@@ -31,7 +31,7 @@
     {
       "id": "synthetic-hr-consulting",
       "name": "Synthetic HR consulting intake and structured advice",
-      "description": "Receive fictional HR challenges and return a deterministic diagnostic checklist, possible interventions, and a 30/60/90-day pilot outline.",
+      "description": "Receive fictional HR challenges and return structured diagnostic hypotheses, possible interventions, and a 30/60/90-day pilot outline, using AI when available and deterministic fallback otherwise.",
       "tags": [
         "human-resources",
         "talent",
