@@ -68,10 +68,11 @@ footer{border-top:1px solid #ffffff29;margin-top:32px;padding:29px 0 46px;color:
 .aria-activity-status:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
 .aria-activity-status[data-state="live"]{color:var(--mint)}
 .aria-activity-status[data-state="unavailable"]{color:var(--gold)}
-.aria-activity-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aria-activity-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .aria-activity-metric{background:#0b142d98;border:1px solid #b2c9f02e;border-radius:18px;padding:16px;min-width:0}
 .aria-activity-metric dt{font-size:12px;font-weight:780;color:var(--muted);line-height:1.4}
 .aria-activity-metric dd{font-size:clamp(29px,4vw,42px);line-height:1.15;font-weight:850;letter-spacing:-.035em;margin:9px 0 5px;color:var(--mint);font-variant-numeric:tabular-nums}
+.aria-activity-metric:first-child{border-color:#93f2da88;background:linear-gradient(135deg,#163b42,#12263a)}
 .aria-activity-metric dd.aria-activity-unknown{font-size:clamp(19px,2.5vw,25px);color:var(--gold);line-height:1.35}
 .aria-activity-metric small{display:block;color:#b7c2dc;font-size:11px;line-height:1.5}
 .aria-activity-details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;font-size:12px;color:var(--muted)}
@@ -79,17 +80,19 @@ footer{border-top:1px solid #ffffff29;margin-top:32px;padding:29px 0 46px;color:
 .aria-activity-note a{color:var(--mint);font-weight:700}
 .aria-activity-refresh{font:inherit;border:0;background:transparent;color:var(--mint);cursor:pointer;text-decoration:underline;padding:0}
 .aria-activity-refresh:disabled{opacity:.5;cursor:default}
-@media(max-width:640px){.aria-activity-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.aria-activity-metric{padding:13px}.aria-activity-metric:last-child{grid-column:1/-1}.aria-activity-details{flex-direction:column;gap:5px}}
+@media(max-width:940px){.aria-activity-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.aria-activity-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.aria-activity-metric{padding:13px}.aria-activity-details{flex-direction:column;gap:5px}}
 </style></head><body><header><div class="wrap navrow"><a class="brand" href="./" aria-label="ARIA home"><span class="brandicon" aria-hidden="true">A</span><span class="brandtext">ARIA<small>SHREEDHA CONSULTING · HRTECHIFY</small></span></a><nav class="navlinks" aria-label="Main navigation"><a href="#what">The idea</a><a href="technology-explained.html">NoTechie? Learn here</a><a href="#example">Sample output</a><a href="#about">About</a><a class="start" href="guided-tour.html">Try ARIA →</a></nav></div></header>
 <main><div class="wrap"><section class="hero"><div><span class="eyebrow">A personal learning experiment</span><h1>AI agents are joining the team.<br><span class="gradient">Who's keeping track?</span></h1><p class="intro">What can organisational design teach us about assigning responsibility, coordinating work and maintaining accountability as AI agents become more capable? ARIA is an early experiment exploring those questions.</p><div class="actions"><a class="btn primary" href="guided-tour.html">✨ Try an example — no login</a><a class="btn secondary" href="#example">See what you'll get</a><a class="btn secondary" href="#activity">View interaction dashboard</a></div><div class="tiny">Live AI when available · No login · No private token · Anonymous aggregate usage alert to the product owner</div><div class="aria-owner-mini" role="note"><span aria-hidden="true">🔔</span><p><strong>Transparent by design:</strong> When you submit an ARIA experiment, the product owner receives a periodic anonymous usage notification—not your identity, answers or IP address. <a href="https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/PUBLIC-AI-PILOT.md" target="_blank" rel="noopener noreferrer">How usage and privacy work</a>.</p></div></div>
 <div class="orbit" aria-label="Illustration of different AI agents organised around ARIA"><svg viewBox="0 0 520 455" role="img" aria-labelledby="orbit-title"><title id="orbit-title">Conceptual ARIA agent network showing roles, coordination, quality review and oversight</title><circle class="ring ring-outer" cx="260" cy="225" r="180"/><circle class="ring ring-inner" cx="260" cy="225" r="123"/><path class="connect" d="M260 225L260 65M260 225L445 165M260 225L391 359M260 225L121 359M260 225L79 169"/><g class="aria-signal-dots" aria-hidden="true"><circle r="5" fill="#9efbe4"><animateMotion dur="4.5s" repeatCount="indefinite" path="M260 225L260 65"/></circle><circle r="4" fill="#ffe0a4"><animateMotion dur="5s" begin="-1.2s" repeatCount="indefinite" path="M260 225L445 165"/></circle><circle r="4" fill="#bbadff"><animateMotion dur="4.9s" begin="-2.5s" repeatCount="indefinite" path="M391 359L260 225"/></circle><circle r="4" fill="#9efbe4"><animateMotion dur="5.3s" begin="-1.3s" repeatCount="indefinite" path="M121 359L260 225"/></circle><circle r="4" fill="#ffe0a4"><animateMotion dur="5.7s" begin="-2.7s" repeatCount="indefinite" path="M260 225L79 169"/></circle></g><circle class="agent" cx="260" cy="65" r="52"/><circle class="agent" cx="445" cy="165" r="56"/><circle class="agent" cx="391" cy="359" r="55"/><circle class="agent" cx="121" cy="359" r="55"/><circle class="agent" cx="79" cy="169" r="55"/><circle class="core" cx="260" cy="225" r="77"/><text class="coretext" x="260" y="219">ARIA</text><text class="label" x="260" y="247">Explore · Learn</text><text class="label" x="260" y="60">Assign</text><text class="label" x="260" y="80">work</text><text class="label" x="445" y="161">Check</text><text class="label" x="445" y="183">quality</text><text class="label" x="391" y="354">Track</text><text class="label" x="391" y="376">costs</text><text class="label" x="121" y="354">Human</text><text class="label" x="121" y="376">review</text><text class="label" x="79" y="164">Define</text><text class="label" x="79" y="186">roles</text></svg><div class="orbit-note">A concept illustration — not a live network of agents.</div></div></section>
 <section id="activity" aria-labelledby="aria-activity-heading">
   <div class="aria-activity">
     <div class="aria-activity-head">
-      <div><h2 id="aria-activity-heading">ARIA interaction dashboard</h2><p>Public guided experiment • Anonymous usage • Daily totals (UTC)</p></div>
+      <div><h2 id="aria-activity-heading">ARIA interaction dashboard</h2><p>Public guided experiment • Anonymous usage • Recorded totals and daily activity (UTC)</p></div>
       <span class="aria-activity-status" id="aria-activity-status" data-state="loading" role="status">Loading counters…</span>
     </div>
     <dl class="aria-activity-metrics">
+      <div class="aria-activity-metric"><dt>Accepted requests — total so far</dt><dd id="aria-total-accepted">3</dd><small id="aria-total-source">Minimum verified total · published history through 17 Dec 2026</small></div>
       <div class="aria-activity-metric"><dt>Accepted requests today</dt><dd id="aria-accepted">—</dd><small>Submitted public AI experiments</small></div>
       <div class="aria-activity-metric"><dt>Completed live AI reports today</dt><dd id="aria-reports">—</dd><small>Hosted AI responses generated</small></div>
       <div class="aria-activity-metric"><dt>External AI agent interactions</dt><dd class="aria-activity-unknown">Not tracked</dd><small>Human and external agent callers are not distinguished</small></div>
@@ -99,7 +102,7 @@ footer{border-top:1px solid #ffffff29;margin-top:32px;padding:29px 0 46px;color:
       <span>Last accepted activity: <strong id="aria-last-activity">—</strong></span>
       <span><span id="aria-usage-updated">Updates every 60 seconds</span> · <button class="aria-activity-refresh" type="button" id="aria-usage-refresh">Refresh</button></span>
     </div>
-    <p class="aria-activity-note">Counts are requests, not unique visitors. Page views, prepared examples and private tasks are excluded. The daily totals reset at midnight UTC. No identities, prompts or IP addresses are displayed. <a href="https://github.com/hrtechifyed/Shreedha-Consulting/issues/1" target="_blank" rel="noopener noreferrer">View published activity history ↗</a></p>
+    <p class="aria-activity-note">Counts are requests, not unique visitors. The total combines the highest recorded count for each UTC day with the current daily counter, without counting a day twice. Historical monitoring snapshots may miss requests near midnight, so the total is a verified minimum, not an exact lifetime counter. Page views, prepared examples and private tasks are excluded. The daily totals reset at midnight UTC. No identities, prompts or IP addresses are displayed. <a href="https://github.com/hrtechifyed/Shreedha-Consulting/issues/1" target="_blank" rel="noopener noreferrer">View published activity history ↗</a></p>
     <noscript><p class="aria-activity-note">Enable JavaScript to view the current aggregate counters.</p></noscript>
   </div>
 </section>
@@ -150,6 +153,47 @@ footer{border-top:1px solid #ffffff29;margin-top:32px;padding:29px 0 46px;color:
   if(!status||!refresh)return;
   const endpoint='https://shreedha-a2a.hrtechifyed.workers.dev/public/usage';
   let pending=false, lastSuccess=null;
+  // Verified opening snapshot from the published activity issue (17 Dec 2026 UTC).
+  const recordedDays=new Map([['2026-12-17',3]]);
+  let historyCheckedAt=0, historyConnected=false, historyPending=false;
+  const historyEndpoint='https://api.github.com/repos/hrtechifyed/Shreedha-Consulting/issues/1/comments';
+  function recordDay(day,count){
+    if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(day)||!Number.isSafeInteger(count)||count<0)return;
+    recordedDays.set(day,Math.max(recordedDays.get(day)||0,count));
+  }
+  function renderTotal(){
+    const total=[...recordedDays.values()].reduce((sum,value)=>sum+value,0);
+    $('aria-total-accepted').textContent=total.toLocaleString();
+    $('aria-total-source').textContent=historyConnected
+      ?'Verified minimum · published history + daily counter'
+      :'Verified minimum · last available history'+(lastSuccess?' + daily counter':'');
+  }
+  async function refreshHistory(){
+    if(historyPending||Date.now()-historyCheckedAt<300000)return;
+    historyPending=true;historyCheckedAt=Date.now();
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),10000);
+    try{
+      const history=new Map();
+      let finished=false;
+      for(let page=1;page<=20;page++){
+        const response=await fetch(historyEndpoint+'?per_page=100&page='+page,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+        if(!response.ok)throw Error('History unavailable');
+        const comments=await response.json();
+        if(!Array.isArray(comments))throw Error('Invalid history');
+        for(const comment of comments){
+          if(comment?.user?.login!=='github-actions[bot]'||comment.user.id!==41898282||typeof comment.body!=='string'||!comment.body.includes('New ARIA usage detected.'))continue;
+          const match=comment.body.match(/Current ([0-9]{4}-[0-9]{2}-[0-9]{2}) UTC totals: ([0-9]+) accepted requests?;/);
+          if(match){const count=Number(match[2]);if(Number.isSafeInteger(count)&&count>=0)history.set(match[1],Math.max(history.get(match[1])||0,count));}
+        }
+        if(comments.length<100){finished=true;break;}
+      }
+      if(!finished)throw Error('History exceeds fetch limit');
+      history.forEach((count,day)=>recordDay(day,count));
+      historyConnected=true;
+    }catch{historyConnected=false;}
+    finally{clearTimeout(timeout);historyPending=false;renderTotal();}
+  }
   const format=value=>{
     if(typeof value!=='string'||!value)return 'None recorded';
     const d=new Date(value);
@@ -160,6 +204,7 @@ footer{border-top:1px solid #ffffff29;margin-top:32px;padding:29px 0 46px;color:
   async function update(){
     if(pending)return;
     pending=true;refresh.disabled=true;
+    refreshHistory();
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),10000);
     try{
@@ -172,6 +217,8 @@ footer{border-top:1px solid #ffffff29;margin-top:32px;padding:29px 0 46px;color:
       $('aria-usage-day').textContent=data.dateUTC+' UTC';
       $('aria-last-activity').textContent=format(data.lastAcceptedAt);
       lastSuccess=new Date().toISOString();
+      recordDay(data.dateUTC,data.acceptedToday);
+      renderTotal();
       $('aria-usage-updated').textContent='Updated '+format(lastSuccess);
       state('live','Connected · auto-refresh');
     }catch{
