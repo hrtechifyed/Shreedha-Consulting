@@ -1,0 +1,25 @@
+name: Zero-cost quality gate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-and-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: JavaScript syntax checks
+        shell: bash
+        run: |
+          find . -path './node_modules' -prune -o -name '*.js' -type f -print0 | xargs -0 -r -n1 node --check
+      - name: Check public product contract
+        shell: bash
+        run: |
+          test -s README.md
+          test -s ARIA.md
+          test -s wrangler.toml
+          test -s src/index.js
+          grep -q 'workers_dev = true' wrangler.toml
+          grep -q 'No third-party agent calls' ARIA.md
