@@ -1,0 +1,15 @@
+/* ARIA progressive-discovery layer; keeps existing workspace features intact. */
+.aria-start-panel{padding:clamp(20px,3vw,32px);border:1px solid #d9c8e8;background:linear-gradient(135deg,#fff,#f5effa);border-radius:20px;margin:0 0 24px;box-shadow:0 15px 40px #291a3810}
+.aria-start-panel .eyebrow{color:#78449b}.aria-start-panel h2{font-size:clamp(24px,2.6vw,35px);max-width:680px;color:#382149}.aria-start-panel>div>p{max-width:760px;color:#62536e}
+.aria-start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.aria-start-option{display:flex;flex-direction:column;gap:9px;text-align:left;text-decoration:none;color:#30203c;background:#fff;border:1px solid #e0d4e9;border-radius:16px;padding:22px;min-height:195px;cursor:pointer;font:inherit;box-shadow:0 6px 18px #2414330a}
+.aria-start-option:hover,.aria-start-option:focus-visible{border-color:#8650a8;box-shadow:0 12px 25px #603b8a1b;transform:translateY(-2px)}
+.aria-start-option span{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.08em;color:#7b4a9a}
+.aria-start-option strong{font-size:19px;line-height:1.25;color:#2c193b}.aria-start-option small{font-size:13px;color:#665b6c;line-height:1.5;flex:1}.aria-start-option b{font-size:13px;color:#734097}
+.aria-start-explain{margin-top:15px;background:#f7f1fa;border:1px solid #e1d5e9;border-radius:12px;padding:14px 17px}.aria-start-explain summary{font-weight:750;cursor:pointer}.aria-start-explain p{margin-top:12px}
+#home>.landing-section{margin-top:20px}
+#home>.landing-section.aria-collapsed{padding:0;background:#fff;border:1px solid #e0d7e7;border-radius:14px;overflow:hidden}
+#home>.landing-section.aria-collapsed>summary{padding:18px 22px;cursor:pointer;color:#402555;font-weight:750}
+#home>.landing-section.aria-collapsed[open]{padding:0 20px 20px}
+@media(max-width:900px){.aria-start-grid{grid-template-columns:1fr}.aria-start-option{min-height:0}}
+@media(prefers-reduced-motion:reduce){.aria-start-option{transform:none!important}}
