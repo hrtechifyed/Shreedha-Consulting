@@ -7,7 +7,8 @@
     {label:'Watch video',href:'./#film',icon:'▷',key:'video'},
     {label:'Explore',href:'explore.html',icon:'◎',key:'explore.html'},
     {label:'NoTechie',href:'technology-explained.html',icon:'?',key:'technology-explained.html'},
-    {label:'Advanced',href:'workspace.html',icon:'⚙',key:'workspace.html'}
+    {label:'Advanced',href:'workspace.html',icon:'⚙',key:'workspace.html'},
+    {label:'Founder Centre',href:'founder-command-centre.html',icon:'◈',key:'founder-command-centre.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
   const nav=document.createElement('header');
