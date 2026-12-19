@@ -8,7 +8,7 @@
     {label:'How it works',href:'explore.html',icon:'◎',key:'explore.html'},
     {label:'Learn AI',href:'technology-explained.html',icon:'?',key:'technology-explained.html'},
     {label:'Tools',href:'workspace.html',icon:'⚙',key:'workspace.html'},
-    {label:'Founder',href:'founder-command-centre.html',icon:'◈',key:'founder-command-centre.html'}
+    {label:'AI Org',href:'founder-command-centre.html',icon:'◈',key:'founder-command-centre.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
   const nav=document.createElement('header');
