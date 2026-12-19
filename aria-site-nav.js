@@ -28,7 +28,12 @@
     if(path===item.key){a.setAttribute('aria-current','page');a.classList.add('aria-global-active')}
     links.appendChild(a);
   }
+  const contact=document.createElement('details');
+  contact.className='aria-contact-menu';
+  contact.innerHTML='<summary>Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
   nav.appendChild(links);
+  nav.appendChild(contact);
+  document.addEventListener('click',event=>{if(!contact.contains(event.target))contact.open=false});
   const skip=document.createElement('a');
   skip.className='aria-global-skip';
   skip.href='#aria-main-content';
