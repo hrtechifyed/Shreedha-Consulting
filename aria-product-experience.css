@@ -1,0 +1,22 @@
+/* Intentional product journey: focused navigation, progressive reveal and accessible motion. */
+#aria-global-nav .aria-more-menu{flex:0 0 auto}
+#aria-global-nav .aria-more-menu .aria-contact-panel{min-width:220px}
+.aria-footer-hrtechify-logo{display:flex;width:84px;height:84px;align-items:center;justify-content:center;margin:0 auto 12px;border-radius:50%;background:#fff;padding:5px;box-shadow:0 4px 22px #0002}
+.aria-footer-hrtechify-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+body.aria-global-enabled>header:not(#aria-global-nav){display:none!important}
+body.aria-global-enabled .aria-hero-focus{max-width:780px}
+.aria-entrance{opacity:0;transform:translateY(17px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.aria-entrance.is-visible{opacity:1;transform:none}
+.aria-spotlight{border:1px solid #a6eedb70;border-radius:20px;background:linear-gradient(125deg,#152b43,#292044);padding:clamp(18px,3vw,30px);margin:20px 0}
+.aria-spotlight h2{margin:5px 0 10px}
+.aria-spotlight .aria-spotlight-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:19px}
+.aria-spotlight a{display:flex;flex-direction:column;gap:9px;text-decoration:none;border:1px solid #ffffff38;border-radius:14px;padding:17px;background:#ffffff0b;min-width:0;transition:transform .2s,border-color .2s,background .2s}
+.aria-spotlight a:hover,.aria-spotlight a:focus-visible{transform:translateY(-4px);border-color:#93f2da;background:#ffffff19}
+.aria-spotlight a strong{font-size:17px;color:white}.aria-spotlight a small{color:#d5d8eb;line-height:1.5}.aria-spotlight a span{font-size:12px;font-weight:850;color:#93f2da}
+.aria-reveal-note{font-size:13px;color:#c9d5e8;margin:8px 0}
+.aria-spotlight details{margin-top:15px;border:1px solid #ffffff38;border-radius:12px;padding:12px 15px}
+.aria-spotlight summary{cursor:pointer;font-weight:700}
+.aria-spotlight details[open]{animation:aria-pop .28s ease-out}
+@keyframes aria-pop{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:750px){.aria-spotlight .aria-spotlight-cards{grid-template-columns:1fr}.aria-spotlight a{min-height:0}}
+@media(prefers-reduced-motion:reduce){.aria-entrance{opacity:1;transform:none;transition:none}.aria-spotlight a{transition:none}.aria-spotlight details[open]{animation:none}}
