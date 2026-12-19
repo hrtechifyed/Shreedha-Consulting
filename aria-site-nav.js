@@ -4,11 +4,7 @@
   const items=[
     {label:'Home',href:'./',icon:'⌂',key:'index.html'},
     {label:'Try it',href:'guided-tour.html',icon:'✦',key:'guided-tour.html'},
-    {label:'Watch',href:'./#film',icon:'▷',key:'video'},
-    {label:'How it works',href:'explore.html',icon:'◎',key:'explore.html'},
-    {label:'Learn AI',href:'technology-explained.html',icon:'?',key:'technology-explained.html'},
-    {label:'Tools',href:'workspace.html',icon:'⚙',key:'workspace.html'},
-    {label:'AI Org',href:'founder-command-centre.html',icon:'◈',key:'founder-command-centre.html'}
+    {label:'How it works',href:'explore.html',icon:'◎',key:'explore.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
   const nav=document.createElement('header');
@@ -28,12 +24,16 @@
     if(path===item.key){a.setAttribute('aria-current','page');a.classList.add('aria-global-active')}
     links.appendChild(a);
   }
+  const more=document.createElement('details');
+  more.className='aria-contact-menu aria-more-menu';
+  more.innerHTML='<summary>Explore more</summary><div class="aria-contact-panel"><strong>Explore ARIA</strong><a href="./#film">Watch the film</a><a href="technology-explained.html">Learn AI terms</a><a href="workspace.html">Advanced workspace</a><a href="founder-command-centre.html">AI Org</a><a href="case-study.html">Behind the build</a></div>';
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
   contact.innerHTML='<summary>Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
   nav.appendChild(links);
+  nav.appendChild(more);
   nav.appendChild(contact);
-  document.addEventListener('click',event=>{if(!contact.contains(event.target))contact.open=false});
+  document.addEventListener('click',event=>{if(!contact.contains(event.target))contact.open=false;if(!more.contains(event.target))more.open=false});
   const skip=document.createElement('a');
   skip.className='aria-global-skip';
   skip.href='#aria-main-content';
@@ -43,6 +43,9 @@
   if(firstMain&&!firstMain.id)firstMain.id='aria-main-content';
   document.body.classList.add('aria-global-enabled');
   document.body.prepend(nav);
+  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='https://hrtechifyed.github.io/GrowwithHR-Version2/assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);footer.prepend(a)})};
+  brandFooter();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
   const updateHeight=()=>{
     document.documentElement.style.setProperty('--aria-fixed-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');
   };
