@@ -25,3 +25,11 @@ Exported JSON has version:1, profile, agents and audit. Agent fields include id,
 Use Live connections & telemetry inside ARIA. "Connect & probe ARIA" fetches the actual public agent card and /health; registry lookup imports a public A2A package through the registry API if browser CORS allows it. Neither action demonstrates inference or validates claimed quality. The probe is manually triggered and records consecutive failures only when the card was reachable. No polling scheduler or remote enforcement is enabled.
 
 To import measured events, select an agent and upload an aria.task-events.v1 JSON file with events (maximum 1000 per import) containing unique id, ISO timestamp, optional percentage values (accuracy, completion, policy, reliability, grounding, efficiency, collaboration, unsupported, retries, contextUse) and optional violation count. Download the example in ARIA. Each metric needs ten observations before aggregation; missing values remain unknown. Imported events deduplicate by id and the latest 1000 are retained locally. Imported metrics must originate from a measured runtime or evaluation harness; ARIA does not establish their truth. Browser exports include event history. Public probes and imported data do not establish live streaming; an authenticated tenant-specific connector remains necessary.
+
+## Enterprise Human–AI Strategy Simulator
+
+[Compare operating models](https://hrtechifyed.github.io/Shreedha-Consulting/strategy.html) using fictional data. The standalone calculator estimates reusable time, oversight demand and economic value across Operations, Finance and HR. It makes no A2A requests and does not change live agent permissions. See the [research Space](https://huggingface.co/spaces/hrtechifyed/ARIA-Human-AI-Strategy).
+
+## Copyright
+
+© 2026 HRTechify. All rights reserved in original ARIA material. [Copyright, attribution and permissions](COPYRIGHT.md). Third-party rights and applicable licences remain unchanged.

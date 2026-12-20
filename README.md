@@ -12,3 +12,10 @@ Original HR consulting tools are available at [hr.html](hr.html) and [studio.htm
 
 ARIA welcomes small, scoped experiments in agent-role governance, synthetic telemetry evaluation, safe A2A interoperability and human-approved agent workflows. Read the [ARIA case study](https://github.com/hrtechifyed/hrtechifyed/blob/main/CASE-STUDY-ARIA.md), open a focused issue or [contact the founder](https://www.linkedin.com/in/anuragsinha1009/). Never share access tokens or production data. Public discovery does not imply live autonomous external-agent collaboration.
 
+## Enterprise Human–AI Strategy Simulator
+
+[Compare operating models](https://hrtechifyed.github.io/Shreedha-Consulting/strategy.html) using fictional data. The standalone calculator estimates reusable time, oversight demand and economic value across Operations, Finance and HR. It makes no A2A requests and does not change live agent permissions. See the [research Space](https://huggingface.co/spaces/hrtechifyed/ARIA-Human-AI-Strategy).
+
+## Copyright
+
+© 2026 HRTechify. All rights reserved in original ARIA material. [Copyright, attribution and permissions](COPYRIGHT.md). Third-party rights and applicable licences remain unchanged.
