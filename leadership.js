@@ -22,19 +22,19 @@
   });
   // Dual-currency figures are illustrative, not live FX quotations.
   // Preserve INR as the source figure; USD is an approximate explanation.
-  const illustrativeInrPerUsd = 85;
+  const illustrativeInrPerUsd = 92;
   const dualCurrency = [
-    ['₹2.50', '$0.029'],
-    ['₹2.16 crore', '~$254,000'],
-    ['₹1.44 crore', '~$169,400'],
-    ['₹3.60 crore', '~$423,500'],
-    ['₹32 lakh', '~$37,600'],
-    ['₹12 lakh', '~$14,100'],
-    ['₹8 lakh', '~$9,400'],
-    ['₹7 lakh', '~$8,200'],
-    ['₹5 lakh', '~$5,900'],
-    ['₹144 lakh', '~$169,400'],
-    ['₹112 lakh', '~$131,800']
+    ['₹2.50', '$0.027'],
+    ['₹2.16 crore', '~$234,800'],
+    ['₹1.44 crore', '~$156,500'],
+    ['₹3.60 crore', '~$391,300'],
+    ['₹32 lakh', '~$34,800'],
+    ['₹12 lakh', '~$13,000'],
+    ['₹8 lakh', '~$8,700'],
+    ['₹7 lakh', '~$7,600'],
+    ['₹5 lakh', '~$5,400'],
+    ['₹144 lakh', '~$156,500'],
+    ['₹112 lakh', '~$121,700']
   ];
   slides.forEach(slide => {
     const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
