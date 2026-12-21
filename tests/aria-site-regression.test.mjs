@@ -7,7 +7,7 @@ const read=path=>readFileSync(path,'utf8');
 test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
-  assert.match(html,/aria-site-nav\.css\?v=20261221-hud7/,page+' nav css');
+  assert.match(html,/aria-site-nav\.css\?v=20261221-hud8/,page+' nav css');
   assert.match(html,/aria-site-nav\.js\?v=20261221-hud6/,page+' nav js');
   assert.match(html,/aria-cosmic-theme\.css\?v=1/,page+' cosmic css');
   assert.match(html,/aria-cosmic-init\.js\?v=1/,page+' cosmic init');
@@ -80,4 +80,12 @@ test('shared spacing uses page gutters and consistent HUD width',()=>{
  assert.match(css,/--aria-content-max:1280px/);
  assert.match(css,/footer>\.wrap/);
  assert.match(nav,/max-width:1280px!important/);
+});
+
+test('dropdown wrapper itself cannot inherit boxed details styles',()=>{
+ const css=read('aria-site-nav.css');
+ assert.match(css,/> details\.aria-contact-menu,/);
+ assert.match(css,/border:0!important;border-radius:0!important;outline:0!important/);
+ assert.match(css,/background:transparent!important;background-image:none!important/);
+ assert.match(css,/> \.aria-contact-panel\{/);
 });
