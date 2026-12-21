@@ -7,7 +7,7 @@ const read=path=>readFileSync(path,'utf8');
 test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
-  assert.match(html,/aria-site-nav\.css\?v=20261221-hud4/,page+' nav css');
+  assert.match(html,/aria-site-nav\.css\?v=20261221-hud5/,page+' nav css');
   assert.match(html,/aria-site-nav\.js\?v=20261221-hud4/,page+' nav js');
   assert.match(html,/aria-cosmic-theme\.css\?v=1/,page+' cosmic css');
   assert.match(html,/aria-cosmic-init\.js\?v=1/,page+' cosmic init');
@@ -53,4 +53,11 @@ test('one shared navigation and no redundant top-level menus',()=>{
  assert.match(js,/aria-page-/);
  assert.match(css,/aria-page-strategy-html/);
  assert.match(css,/aria-page-workspace-html/);
+});
+
+test('command HUD is uniformly sized and menu links are not boxed',()=>{
+ const css=read('aria-site-nav.css');
+ assert.match(css,/max-width:1280px!important/);
+ assert.match(css,/aria-global-link\{background:transparent!important;border:0!important/);
+ assert.match(css,/aria-global-link::after/);
 });
