@@ -18,3 +18,7 @@
 
 ## Ecosystem release gate
 Before any external agent engagement, confirm rate limits, abuse handling, token scope, expiry, audit log redaction, and user-approved collaboration boundaries. Any outreach or publication requires separate approval. Never imply the synthetic workforce engine has performed live agent discovery.
+
+## Phase 3 (separate future scope)
+
+The offline-only agreement above is preserved. The founder requested preparation of a separate one-shot live test. This does not grant the counterparty's consent or authorize a particular endpoint. See [Phase 3 gate](ARIA-PHASE3-LIVE-INTEROP.md): the approved-target register starts empty, exact operator and founder permissions and a UTC expiry are required, and one consent is consumed before an official manual workflow sends. No external contact if the gate fails. A synthetic mock is not live interoperability evidence.

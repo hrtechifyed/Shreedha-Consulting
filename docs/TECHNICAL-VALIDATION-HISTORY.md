@@ -64,3 +64,9 @@ The reviewer reported an AI-assisted offline review using only the case package,
 ### Separate workforce-intelligence prototype
 
 [Visual workforce intelligence](../workforce-intelligence.html) and [methodology](WORKFORCE-INTELLIGENCE.md) explain the new illustrative capacity and governance model. It uses a separately versioned browser-local decision function and regression tests, leaving Phase 2 v2 inputs, rules and answer commitment untouched. The new model is not independently validated.
+
+## 22 December 2026 (IST) — production security monitor and Phase 3 preparation
+
+- [Previous security monitor failure](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50875217757) stopped at a stale version assertion (it did not check subsequent auth controls). The corrected monitor [passed](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50879126345) on commit 803b56bc6b1e662a47d4a755cf9ab41c1cf04ad0. Live /health reported 0.7.0-workforce-intelligence; card version and bearer requirement matched; unauthenticated root JSON-RPC POST returned HTTP 401. This is a narrow smoke test, not comprehensive penetration testing or authenticated execution.
+- The independent Phase 1 collaboration remains offline-only. A Phase 3 consent invitation was sent via the GitHub discussion notification's reply-by-email address; posting and recipient response not yet confirmed. No live endpoint or approval is recorded.
+- A new manual-only workflow and offline tests prepare one consent-bound JSON-RPC greeting with request/response digest checks, fresh challenge and correlation, no automatic outreach, no retry, no credential, and no raw output publication. The reviewed allowlist is empty; successful live external agent exchanges remain **unverified**. See [Phase 3 methodology](ARIA-PHASE3-LIVE-INTEROP.md) and [public status](../agent-connector.html). Offline tests do not establish live results. No paid services added.

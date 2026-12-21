@@ -128,3 +128,13 @@ test('workforce tab links to new advisory and discloses original blind score',()
  assert.match(page,/private answer key is not published/i);
  assert.match(page,/not a revised score/);
 });
+
+test('phase 3 status is reachable and does not expose arbitrary live send controls',()=>{
+ const nav=read('aria-site-nav.js'),page=read('agent-connector.html'),allowlist=JSON.parse(read('outreach/approved-targets.json')),status=JSON.parse(read('outreach/status.json'));
+ assert.ok(nav.includes('href="agent-connector.html"'));
+ assert.match(page,/outreach\/status\.json/);
+ assert.doesNotMatch(page,/method:\s*['"]POST['"]/);
+ assert.match(page,/not identity verification/i);
+ assert.equal(allowlist.schema,'aria.outreach.allowlist.v1');
+ assert.ok(status.correlated_responses_verified<=status.live_attempts_verified);
+});

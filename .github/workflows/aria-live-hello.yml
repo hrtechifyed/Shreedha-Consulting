@@ -1,0 +1,79 @@
+name: ARIA Phase 3 — one approved live hello
+on:
+  workflow_dispatch:
+    inputs:
+      target_id:
+        description: "Exact approved allowlist target ID; one attempt per consent"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: aria-live-hello
+  cancel-in-progress: false
+jobs:
+  reserve:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      consent: ${{ steps.reserve.outputs.consent }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Review and atomically consume one consent
+        id: reserve
+        env:
+          TARGET_ID: ${{ inputs.target_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          consent=$(node outreach/hello.mjs validate "$TARGET_ID")
+          # Atomic Git ref creation rejects duplicate consent IDs. Do not delete used tags.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/aria-live-consent-$consent" -f "sha=$GITHUB_SHA" >/dev/null
+          printf 'consent=%s\n' "$consent" >> "$GITHUB_OUTPUT"
+  hello:
+    needs: reserve
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && needs.reserve.result == 'success'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Verify own production health and bearer protection before any external request
+        run: |
+          set -euo pipefail
+          API=https://shreedha-a2a.hrtechifyed.workers.dev
+          curl -fsS --max-time 12 "$API/health" -o /tmp/aria-health.json
+          curl -fsS --max-time 12 "$API/.well-known/agent-card.json" -o /tmp/aria-card.json
+          python3 - <<'PY'
+          import json
+          h=json.load(open('/tmp/aria-health.json')); c=json.load(open('/tmp/aria-card.json'))
+          assert h.get('status') == 'ok' and h.get('version') == c.get('version') == '0.7.0-workforce-intelligence'
+          assert c.get('securitySchemes',{}).get('bearerAuth',{}).get('scheme') == 'bearer'
+          assert any('bearerAuth' in s for s in c.get('security',[]))
+          PY
+          status=$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' -X POST "$API/" -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":"phase3-smoke","method":"message/send","params":{}}')
+          test "$status" = 401
+      - name: One synthetic greeting, redact outcome
+        env:
+          TARGET_ID: ${{ inputs.target_id }}
+          RESERVED_CONSENT_ID: ${{ needs.reserve.outputs.consent }}
+        run: |
+          set -euo pipefail
+          node outreach/hello.mjs send "$TARGET_ID"
+          # No raw endpoint response, tokens, prompt, or personal data in the public logs.
+          cat aria-hello-result.json >> "$GITHUB_STEP_SUMMARY"
+          node -e "const x=require('./aria-hello-result.json'); if(x.outcome!=='correlated_response')process.exit(1)"

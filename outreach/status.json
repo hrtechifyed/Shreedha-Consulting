@@ -1,0 +1,10 @@
+{
+  "schema": "aria.outreach.public-status.v1",
+  "phase": "Phase 3 — Live agent interoperability",
+  "status": "awaiting_counterparty_consent",
+  "approved_targets": 0,
+  "live_attempts_verified": 0,
+  "correlated_responses_verified": 0,
+  "last_verified_attempt": null,
+  "notes": "Preparation only. No approved live endpoint or executed external greeting is recorded. Offline reviews and public guide usage are not live outreach."
+}

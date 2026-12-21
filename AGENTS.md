@@ -15,3 +15,7 @@ Once deployed, token-protected JSON-RPC `message/send` accepts a text part conta
 Public directory entries are self-declared. ARIA's browser-local inventory supports explicit public probes and importing measured task events. Remote fleet streaming and enforcement require authorised runtime integration. No real secrets or personal data should be submitted.
 
 GitHub issues may still be used for synthetic project ideas if the submitting account has permission; no automatic replies are promised.
+
+## Phase 3 controlled live outreach
+
+[Agent outreach and evidence](https://hrtechifyed.github.io/Shreedha-Consulting/agent-connector.html) describes the review-gated one-shot hello workflow. No automatic external agent messaging. The new official outreach path requires an explicitly authorized free sandbox, exact time-bounded endpoint, redacted summary consent and separate founder approval. The allowlist is initially empty. Only a correlated reply establishes a successful network greeting to the approved service; it is not proof of identity or task completion. See [Phase 3 interop](docs/ARIA-PHASE3-LIVE-INTEROP.md).
