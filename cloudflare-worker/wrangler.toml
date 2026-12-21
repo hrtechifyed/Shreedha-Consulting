@@ -47,3 +47,15 @@ class_name = "PublicTrialDailyQuota"
 [[migrations]]
 tag = "v1-public-trial-quota"
 new_sqlite_classes = ["PublicTrialDailyQuota"]
+
+# Branch previews only. Keep inference and public trials disabled.
+[previews.vars]
+AI_ENABLED = "false"
+PUBLIC_TRIAL_ENABLED = "false"
+
+[previews.ai]
+binding = "AI"
+
+[[previews.durable_objects.bindings]]
+name = "PUBLIC_TRIAL_DAILY_QUOTA"
+class_name = "PublicTrialDailyQuota"
