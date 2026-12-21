@@ -1,33 +1,52 @@
 name: ARIA visual layout checks
+
 on:
   push:
     paths:
-      - '*.html'
-      - 'aria-layout.css'
-      - 'tests/ui-layout.mjs'
-      - 'tests/receipt-panel.mjs'
-      - 'aria-site-nav.js'
-      - 'aria-site-nav.css'
-      - 'aria-cosmic-theme.css'
-      - 'aria-cosmic-init.js'
-      - '.github/workflows/aria-layout-tests.yml'
+      - "*.html"
+      - "aria-layout.css"
+      - "tests/ui-layout.mjs"
+      - "tests/receipt-panel.mjs"
+      - "tests/governance-lab-browser.mjs"
+      - "data/governance-cases.v1.json"
+      - "governance-lab.js"
+      - "assets/hrtechify-logo.png"
+      - "aria-site-nav.js"
+      - "aria-site-nav.css"
+      - "aria-cosmic-theme.css"
+      - "aria-cosmic-init.js"
+      - ".github/workflows/aria-layout-tests.yml"
+  pull_request:
+    paths:
+      - "*.html"
+      - "tests/ui-layout.mjs"
+      - "tests/receipt-panel.mjs"
+      - "tests/governance-lab-browser.mjs"
+      - "data/governance-cases.v1.json"
+      - "governance-lab.js"
+      - "assets/hrtechify-logo.png"
+      - "aria-site-nav.js"
+      - "aria-site-nav.css"
+      - ".github/workflows/aria-layout-tests.yml"
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   layout:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: "24"
       - name: Install headless browser for visual geometry checks
         run: |
           npm install --no-save playwright
           npx playwright install chromium
-      - name: Verify all ARIA pages at 375px, 768px and 1280px
+      - name: Verify ARIA pages and Governance Lab at 375px, 768px and 1280px
         run: node tests/ui-layout.mjs
       - uses: actions/upload-artifact@v4
         if: failure()
