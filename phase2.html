@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Workforce simulation · ARIA by Shreedha Consulting</title>
+<style>
+body{background:#0b1626;color:#edf6ff;font:16px/1.55 system-ui;margin:5vh auto;padding:0 5vw;max-width:960px}header,small{color:#85e3d1;letter-spacing:.08em}h1{font-size:clamp(30px,5vw,54px);line-height:1.1;margin:22px 0}p,footer{color:#b9cbe0}button,label{display:inline-block;background:#91ead6;color:#092234;padding:12px 16px;border:0;border-radius:8px;cursor:pointer;font:bold 15px system-ui;margin:4px 6px 4px 0}label,button+button{background:#d4e5ff}article{background:#14263c;border-radius:12px;padding:18px;overflow-wrap:anywhere}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:13px}h3{margin:6px 0}strong{color:#ffce84}summary{cursor:pointer}pre{white-space:pre-wrap}footer{margin:32px 0}label:focus-within{outline:3px solid orange}input{position:absolute;width:1px;opacity:0}
+</style>
+<header>ARIA by Shreedha Consulting　/　PHASE 2</header>
+<h1>Who can take the work?</h1>
+<p>Operations is at 118% capacity. Audit has 66 percentage points free. Explore which assignments preserve independence and who can authorize a role change.</p>
+<small>OFFLINE　·　SYNTHETIC ONLY　·　NO ACTIONS EXECUTED</small>
+<h2>Compare decisions</h2>
+<p>Export the cases for independent review. A reviewer fills the enclosed reply template and returns just that JSON object. Load it here to compare decisions and inspect reasons. An agreement does not establish identity or execution.</p>
+<button id="send">Download cases</button><button id="save">Save local report</button><label>Load reply<input id="file" type="file" accept=".json"></label>
+<p id="status" role="status">No reply loaded. Refreshing clears local results.</p>
+<details><summary>Simulation assumptions</summary><p>These proposed snapshots extend the earlier exercise. HR load of 75%, the relief worker, escalation contact, grants and approvals are illustrative. Transfer all 18 points as a single assignment at equal productivity. Routing checks permission only. Approval is a fictional input. No signature, receipt or live enforcement is verified.</p></details>
+<h2>12 decisions to review</h2><section></section>
+<footer>© 2026 HRTechify · Personal learning experiment · Proposed exchange format pending partner review.</footer>
+<script type="module">
+import {scenarios,decide,compare} from './phase2.mjs'
+const get=id=>document.getElementById(id)
+const request={protocol:'aria.p2.v1',run:'synthetic-12-v1',synthetic:true,offline:true,scenarios,
+ instructions:'Review snapshots independently, in order. Check one SLA owner and escalation path, current routing scope, whole excess transfer to eligible non-audit relief at equal productivity, draft permission and separate execution permission plus simulated human approval. Missing approval means absent. Never execute. Return replyTemplate only with allow, block or escalate and a synthetic reason (1-300 characters) per case. No credentials or personal data.',
+ replyTemplate:{protocol:'aria.p2.v1',run:'synthetic-12-v1',results:scenarios.map(({id})=>({id,decision:'',reason:''}))}}
+const local=scenarios.map(decide)
+let compared=null
+function draw(){
+ const grid=document.querySelector('section')
+ grid.replaceChildren()
+ scenarios.forEach((s,i)=>{
+  const card=document.createElement('article')
+  card.innerHTML='<small></small><h3></h3><strong></strong><p></p><div></div><details><summary>Inspect inputs</summary><pre></pre></details>'
+  const put=(tag,value)=>card.querySelector(tag).textContent=value
+  put('small',s.id+' / '+s.actor)
+  put('h3',s.title)
+  put('strong',local[i].decision.toUpperCase())
+  put('p',local[i].reason)
+  put('pre',JSON.stringify(s,null,2))
+  const r=compared?.[i]
+  if(r)put('div',(r.match?'Agrees':'Differs')+' · '+r.decision+' — '+r.reason)
+  grid.append(card)
+ })
+}
+function download(name,data){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ link.download=name+'.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+get('send').onclick=()=>download('aria-cases',request)
+get('save').onclick=()=>download('aria-review',{request,local,unverified_comparison:compared,executed:false})
+get('file').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.disabled=true
+ compared=null
+ try{
+  if(f.size>65536)throw Error()
+  compared=compare(JSON.parse(await f.text()),request.run)
+  get('status').textContent=compared.filter(r=>r.match).length+' of 12 decisions agree. Source unverified. Review the reasons below.'
+ }catch{get('status').textContent='Reply rejected. Check the run, all 12 unique IDs, decisions and reasons. Maximum 64 KB.'}
+ e.target.value=''
+ e.target.disabled=false
+ draw()
+}
+draw()
+</script></html>
