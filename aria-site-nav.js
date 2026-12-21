@@ -29,12 +29,12 @@
   }
   const more=document.createElement('details');
   more.className='aria-contact-menu aria-more-menu';
-  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Explore ARIA</strong><a href="workforce-assessment.html">Workforce assessment</a><a href="workforce-assessment.html#receipt">Check a receipt</a><a href="strategy.html">Enterprise strategy simulator</a><a href="./#film">Watch the film</a><a href="technology-explained.html">Learn AI terms</a><a href="workspace.html">Advanced workspace</a><a href="founder-command-centre.html">AI Org</a><a href="case-study.html">Behind the build</a></div>';
+  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Explore ARIA</strong><a href="governance-lab.html">Governance Lab · 100 cases</a><a href="workforce-assessment.html">Workforce assessment</a><a href="workforce-assessment.html#receipt">Check a receipt</a><a href="strategy.html">Enterprise strategy simulator</a><a href="./#film">Watch the film</a><a href="technology-explained.html">Learn AI terms</a><a href="workspace.html">Advanced workspace</a><a href="founder-command-centre.html">AI Org</a><a href="case-study.html">Behind the build</a></div>';
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
   contact.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">✉</span> Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
   // Highlight the appropriate parent destination on every page.
-  const explorationPages=new Set(['workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html']);
+  const explorationPages=new Set(['workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html','governance-lab.html']);
   if(explorationPages.has(path)){
     more.querySelector('summary').setAttribute('aria-current','page');
     more.classList.add('aria-menu-active');
