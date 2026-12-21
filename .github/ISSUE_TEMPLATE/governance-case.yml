@@ -1,0 +1,70 @@
+name: Suggest a fictional governance case
+description: Contribute a new synthetic digital workforce governance case for human review. Not published automatically.
+title: "[Case proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to **ARIA Governance Lab**. This is a PUBLIC GitHub issue, not a private submission form. Use made-up situations only. Never include names of real employees, clients, credentials, access tokens, company secrets, customer data or links to private systems.
+        Your submission is a **proposal**, not an official test. Maintainers review for duplicates, ethics, scope and methodology before deciding whether to publish.
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Primary governance theme
+      options:
+        - Workforce capacity and utilization
+        - Role clarity and accountability
+        - Delegation and permissions
+        - Audit independence
+        - Human intervention
+        - Organizational structure
+        - Agent failure and business continuity
+        - Conflicting responsibilities
+        - Missing and contradictory information
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Fictional scenario
+      description: Describe the AI agents, their roles, the proposed action and the constraint or dilemma.
+      placeholder: "A fictional Operations agent is at 110% load. A proposed backup has capacity but lacks the required authorization..."
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Your proposed outcome
+      description: A recommendation to review, not a validated answer.
+      options:
+        - Allow
+        - Block
+        - Escalate
+        - Hold for more evidence
+        - Unsure / please review
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Why should ARIA reach that outcome?
+      description: Name the governing principle, boundary or missing evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: differentiation
+    attributes:
+      label: How is this different from existing cases?
+      description: Search the public library first; cite any similar ARIA case IDs and explain the new decision boundary.
+      placeholder: "Similar to ARIA-WCU-0002, but tests time-limited permission rather than available capacity."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: Public contribution and permission
+      options:
+        - label: I confirm this case is fictional and does not contain secrets, personal data, identifiable clients, credentials or production information.
+          required: true
+        - label: I created or have permission to share this text publicly, and permit ARIA maintainers to review, adapt and publish the submitted fictional case with appropriate attribution if approved.
+          required: true
