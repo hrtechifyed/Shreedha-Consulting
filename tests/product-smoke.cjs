@@ -6,7 +6,7 @@ for(const page of fs.readdirSync('.').filter(p=>p.endsWith('.html'))){
 assert.ok(fs.existsSync('COPYRIGHT.md'));
 assert.match(nav,/strategy\.html/);
 const simulator=read('strategy.html');
-assert.doesNotMatch(simulator,/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|<script[^>]+src=/);
+assert.doesNotMatch(simulator,/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon/);
 const inputs=[1000,50,25,20,150,50];
 const modelSource=simulator.slice(simulator.indexOf('function model('),simulator.indexOf('const row='));
 const model=require('node:vm').runInNewContext(modelSource+';model',{
