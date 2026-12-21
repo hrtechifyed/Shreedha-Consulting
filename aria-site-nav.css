@@ -165,3 +165,8 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
 #aria-global-nav .aria-menu-symbol{display:inline-flex;align-items:center;justify-content:center;width:18px;margin-right:4px;color:#8ef3de;font-size:16px;font-weight:400}
 #aria-global-nav .aria-contact-menu:last-of-type .aria-menu-symbol{color:#9df8e0}
 @media(max-width:370px){#aria-global-nav .aria-global-icon{display:inline-flex!important;width:16px;flex-basis:16px}#aria-global-nav .aria-global-icon svg{width:15px;height:15px}#aria-global-nav .aria-menu-symbol{display:none}}
+
+/* Consistent outer breathing room for the floating HUD. */
+#aria-global-nav{padding:clamp(10px,1.5vw,20px) clamp(16px,3.5vw,56px)!important;background:transparent!important;border-bottom:0!important;box-shadow:none!important}
+#aria-global-nav .aria-hud-shell{max-width:1280px!important;min-height:74px;padding:clamp(12px,1.5vw,20px) clamp(18px,2.2vw,30px)!important}
+@media(max-width:600px){#aria-global-nav{padding:8px 10px!important}#aria-global-nav .aria-hud-shell{padding:10px 12px!important;min-height:64px}}
