@@ -52,3 +52,15 @@ body.aria-cosmic #technical-validation>.aria-validation-inner{width:100%!importa
 body.aria-cosmic #technical-validation .section-head{max-width:760px}
 body.aria-cosmic #technical-validation .actions{margin-top:24px}
 @media(max-width:640px){body.aria-cosmic #technical-validation{padding:32px 20px 44px!important}}
+
+/* Shared centered footer identity on every ARIA page. */
+body.aria-cosmic footer{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+body.aria-cosmic footer>.wrap,
+body.aria-cosmic footer>.container,
+body.aria-cosmic footer>.footer-inner{width:min(100%,1160px)!important;margin-inline:auto!important;text-align:center!important}
+body.aria-cosmic footer>.wrap > *,
+body.aria-cosmic footer>.container > *,
+body.aria-cosmic footer>.footer-inner > *{text-align:center!important}
+body.aria-cosmic footer .aria-footer-hrtechify-logo{align-self:center!important;margin:0 auto 22px!important}
+body.aria-cosmic footer .aria-copyright-notice{width:100%!important;text-align:center!important}
+body.aria-cosmic footer :where(p,div,nav){text-align:center}
