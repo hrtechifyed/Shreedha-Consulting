@@ -1,0 +1,41 @@
+name: Governance Lab quality
+
+on:
+  pull_request:
+    paths:
+      - "governance-lab.html"
+      - "governance-lab.js"
+      - "governance-lab.test.mjs"
+      - "data/governance-cases.v1.json"
+      - "GOVERNANCE-LAB.md"
+      - ".github/ISSUE_TEMPLATE/governance-case.yml"
+      - ".github/ISSUE_TEMPLATE/governance-challenge.yml"
+      - ".github/workflows/governance-lab.yml"
+      - "aria-site-nav.js"
+      - "index.html"
+  push:
+    branches: [main]
+    paths:
+      - "governance-lab.html"
+      - "governance-lab.js"
+      - "governance-lab.test.mjs"
+      - "data/governance-cases.v1.json"
+      - "aria-site-nav.js"
+      - "index.html"
+
+permissions:
+  contents: read
+
+jobs:
+  catalogue:
+    name: Case catalogue and interface checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Check browser script syntax
+        run: node --check governance-lab.js
+      - name: Validate 100 cases and submission boundaries
+        run: node --test governance-lab.test.mjs

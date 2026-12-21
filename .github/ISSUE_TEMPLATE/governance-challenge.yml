@@ -1,0 +1,49 @@
+name: Challenge an ARIA case decision
+description: Request review of an existing public case's proposed answer or reasoning; no automatic changes.
+title: "[Case challenge] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Challenge a **provisional** ARIA case. The official catalogue and test baseline do not change merely because an issue is filed. Please use only fictional information. This is a PUBLIC GitHub issue.
+  - type: input
+    id: caseid
+    attributes:
+      label: ARIA case ID
+      placeholder: ARIA-WCU-0001
+      description: The permanent ID shown in the case library; use the format ARIA-XXX-NNNN.
+    validations:
+      required: true
+  - type: dropdown
+    id: decision
+    attributes:
+      label: What outcome would you choose?
+      options:
+        - Allow
+        - Block
+        - Escalate
+        - Hold for evidence
+        - It depends on additional assumptions
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Explain your alternative reasoning
+      description: State the exact fact, assumption, principle or boundary that the current case may have missed.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Relevant public references (optional)
+      description: Public sources or general policy reasoning only. No confidential materials or credentials.
+    validations:
+      required: false
+  - type: checkboxes
+    id: affirmation
+    attributes:
+      label: Public submission
+      options:
+        - label: This challenge is fictional, safe for public view and contains no sensitive personal, client or operational information.
+          required: true
