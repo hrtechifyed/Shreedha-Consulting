@@ -4,7 +4,7 @@ const validId = x => typeof x === 'string' && uuid.test(x) && /[1-9a-f]/.test(x)
 const fields = ['created_at','id','output_hash','provenance_class','receipt_schema_version','tool'];
 const requireRule = (ok, reason) => { if (!ok) throw new Error(reason); };
 
-function parse(text) {
+export function parse(text) {
   requireRule(typeof text === 'string' && text.length <= 131072, 'Expected JSON text up to 128 Ki characters');
   let record;
   try { record = JSON.parse(text); } catch { throw new Error('Invalid JSON'); }

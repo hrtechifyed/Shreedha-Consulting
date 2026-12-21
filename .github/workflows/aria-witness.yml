@@ -1,13 +1,11 @@
 name: ARIA synthetic HTTP witness
 on:
   workflow_dispatch:
-  push:
-    branches: ['aria/first-public-witness']
 permissions:
   contents: read
 jobs:
   witness:
-    if: github.repository == 'hrtechifyed/Shreedha-Consulting' && github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || github.event.created)
+    if: github.repository == 'hrtechifyed/Shreedha-Consulting' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

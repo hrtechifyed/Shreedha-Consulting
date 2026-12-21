@@ -8,6 +8,7 @@ let revision = 0;
 
 function reset() {
   revision++;
+  byId("online").replaceChildren();
   verdict.replaceChildren();
   report.hidden = true;
   report.open = false;
@@ -39,4 +40,40 @@ byId('check').onclick = async () => {
   if (r.observation) line('Reported source — '+r.observation.provenance_class+' · '+r.observation.tool.name+' · '+r.observation.tool.scope+' · '+r.observation.created_at);
   byId('reportText').textContent = JSON.stringify(r,null,2);
   report.hidden = false;
+};
+
+import {exampleId,resolvePublic} from './receipt-public.mjs';
+async function lookup() {
+  reset();
+  const current=revision, panel=byId('online');
+  panel.textContent='Checking public record…';
+  const r=await resolvePublic(expected.value.trim(),receipt.value);
+  if (current!==revision) return;
+  panel.replaceChildren();
+  function append(tag,text) {
+    const el=document.createElement(tag);
+    el.textContent=text;
+    panel.append(el);
+    return el;
+  }
+  append('p','ID — '+r.id_verdict+' · '+r.resolution);
+  append('p','Signature — '+r.signature);
+  append('p','Execution — '+r.execution);
+  if (r.observed) {
+    append('p',r.observed.scenario);
+    append('pre',r.observed.output);
+  }
+  if (r.run) append('a','View witness run on GitHub').href=r.run;
+  const details=append('details','');
+  const title=document.createElement('summary');
+  title.textContent='View public check details';
+  const json=document.createElement('pre');
+  json.textContent=JSON.stringify(r,null,2);
+  details.append(title,json);
+}
+byId('resolve').onclick=lookup;
+byId('witness').onclick=()=>{
+  receipt.value='';
+  expected.value=exampleId;
+  lookup();
 };

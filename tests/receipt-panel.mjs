@@ -6,7 +6,7 @@ export async function testReceiptPanel(browser, widths) {
     const page = await browser.newPage({viewport:{width,height:850}});
     page.setDefaultTimeout(5000);
     const files = ['workforce-assessment.html','receipt-panel.mjs','receipt-check.mjs',
-      'receipt-sample.mjs','cloudflare-worker/src/workforce.mjs'];
+      'receipt-sample.mjs','receipt-public.mjs','cloudflare-worker/src/workforce.mjs'];
     const unexpected = [];
     await page.route('**/*',async route=>{
       const url = new URL(route.request().url());
@@ -41,6 +41,24 @@ export async function testReceiptPanel(browser, widths) {
       assert.match(await page.innerText('#verdict'),/rejected/);
       await page.click('#clearReceipt');
       assert.equal(await page.innerText('#results'),before);
+      const id='4e51a708-7a36-4785-bb98-91f95201e176';
+      const base='https://raw.githubusercontent.com/hrtechifyed/Shreedha-Consulting/3ac24d9a03dc48a7882721442571ebadfca4ac6f/receipts/'+id;
+      await page.context().setOffline(false);
+      for (const suffix of ['.json','.signed.json']) {
+        await page.route(base+suffix,route=>route.fulfill({
+          headers:{'Access-Control-Allow-Origin':'*'},
+          body:readCache.get(suffix),contentType:'application/json'
+        }));
+      }
+      const readCache=new Map();
+      for (const suffix of ['.json','.signed.json'])
+        readCache.set(suffix,await readFile(new URL('../receipts/'+id+suffix,import.meta.url)));
+      await page.click('#witness');
+      await page.locator('#online > p').first().waitFor();
+      assert.match(await page.innerText('#online'),/resolved.*verified against pinned run key.*HTTP 200/s);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.click('#clearReceipt');
+      assert.equal(await page.innerText('#online'),'');
       assert.deepEqual(unexpected,[]);
       console.log('Offline receipt panel passed',width);
     } finally { await page.close(); }

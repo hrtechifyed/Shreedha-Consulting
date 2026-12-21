@@ -14,7 +14,13 @@
 <div class="row"><button id="check" style="background:#006b58;color:white">Check receipt</button><button id="clearReceipt">Clear</button></div>
 <div role="status" id="verdict"></div>
 <details id="report" hidden><summary>View local report</summary><pre id="reportText"></pre></details>
-<p class="hint">The producer supplies the stored status. This local check cannot establish authorship, permission or completed work. No URL or external anchor is checked.</p>
+<p class="hint">The producer supplies the stored status. This local check cannot establish authorship, permission or completed work. Local checks make no network requests. External anchors are unevaluated.</p>
+<hr>
+<h2>Verify a public run</h2>
+<p>Check a signed observation of ARIA’s fictional onboarding exercise. The GitHub runner witnessed the response. It did not verify that any onboarding work happened.</p>
+<p class="hint">Use the expected ID above to look up a published ARIA receipt, or try the signed example. Only registered IDs go to GitHub. Pasted text stays here. The example clears the current inputs.</p>
+<div class="row"><button id="resolve">Look up expected ID</button><button id="witness">Try signed example</button></div>
+<div id="online" role="status" style="overflow-wrap:anywhere"></div>
 </details></section></main>
 <script type="module" src="receipt-panel.mjs"></script>
 <footer><a href="./">ARIA home</a> · <a href="strategy.html">Enterprise strategy simulator</a><p>© 2026 HRTechify. All rights reserved in original ARIA content, design and code. Third-party rights and applicable licences remain unchanged. <a href="https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/COPYRIGHT.md">Copyright and permissions</a></p></footer>

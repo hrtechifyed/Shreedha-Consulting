@@ -1,0 +1,21 @@
+name: Check public ARIA receipt without credentials
+on:
+  push:
+    paths:
+      - 'receipt-public.mjs'
+      - 'scripts/resolve.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node scripts/resolve.mjs
