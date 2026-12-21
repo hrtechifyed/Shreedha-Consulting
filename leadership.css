@@ -37,3 +37,44 @@
 }
 @media(max-width:365px){#leadership .ld-footer{flex-wrap:wrap}#leadership .ld-dots{order:-1;width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#leadership .ld-slide{transition:none}}
+
+/* Visual-first cinematic carousel. All values remain illustrative. */
+#leadership .ld-slide{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(18px,4vw,55px);min-height:420px}
+#leadership .ld-chart{gap:12px}
+#leadership .ld-visual{position:relative;min-height:195px;border:1px solid #ffffff24;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#7de8d319,transparent 65%),linear-gradient(135deg,#ffffff0d,#ffffff04);padding:16px;box-shadow:inset 0 1px #ffffff18}
+#leadership .ld-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffffff0a 50%,transparent 70%);transform:translateX(-120%)}
+#leadership .ld-current .ld-visual::after{animation:ld-sweep 2.5s ease-out .2s both}
+#leadership .ld-visual-top{display:flex;align-items:center;gap:9px;color:#cde6ed;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.09em}
+#leadership .ld-visual-symbol{display:grid;place-items:center;width:30px;height:30px;border:1px solid #9decd862;background:#80f1d81a;border-radius:10px;font-size:17px;color:#9cf4df}
+#leadership .ld-value-orbit{position:relative;height:140px;display:flex;align-items:center;justify-content:center}
+#leadership .ld-orbit-core{display:grid;place-items:center;width:106px;height:106px;border-radius:50%;border:1px solid #a8f7e1;background:radial-gradient(circle,#2c7a75,#173c50);font-size:29px;font-weight:850;color:#fff;box-shadow:0 0 0 12px #80f1d812,0 0 35px #80f1d829}
+#leadership .ld-current .ld-orbit-core{animation:ld-breathe 3.8s ease-in-out infinite}
+#leadership .ld-orbit-satellite{position:absolute;display:grid;gap:2px;background:#1b2c47;border:1px solid #ffffff35;padding:8px 12px;border-radius:11px;box-shadow:0 8px 24px #0005}
+#leadership .ld-orbit-satellite small{font-size:9px;letter-spacing:.1em;color:#bfd2e4}
+#leadership .ld-orbit-satellite strong{font-size:15px;color:#fff}
+#leadership .ld-orbit-satellite-0{left:0;top:24px}#leadership .ld-orbit-satellite-1{right:0;bottom:4px}
+#leadership .ld-time-bars{display:flex;align-items:end;gap:9px;height:118px;padding:15px 14px 0;border-bottom:1px solid #ffffff3b}
+#leadership .ld-time-bars span{flex:1;height:var(--height);max-width:48px;border-radius:8px 8px 0 0;background:linear-gradient(0deg,#338e9b,#9cf4df);transform-origin:bottom;opacity:.9}
+#leadership .ld-current .ld-time-bars span{animation:ld-grow .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--delay)}
+#leadership .ld-visual-caption{color:#bfd2e4;font-size:11px;margin-top:8px}
+#leadership .ld-team-field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+#leadership .ld-team-item{display:grid;justify-items:center;gap:7px;color:#e1ecf6;text-align:center}
+#leadership .ld-team-dot{width:clamp(34px,5vw,51px);height:clamp(34px,5vw,51px);border-radius:50%;border:2px solid #9cf4df;background:radial-gradient(circle,#9cf4df 0 18%,#4fa9a366 20% 45%,#223c55 46%);opacity:calc(.35 + .65 * var(--strength) / 100);box-shadow:0 0 15px #8bf5dc36}
+#leadership .ld-team-item small{font-size:11px}
+#leadership .ld-current .ld-team-dot{animation:ld-breathe 3s ease-in-out infinite}
+#leadership .ld-quality-rings{display:flex;justify-content:space-evenly;gap:12px;margin-top:13px}
+#leadership .ld-ring{width:125px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring-color) var(--pct),#ffffff1b 0);padding:10px}
+#leadership .ld-ring-center{width:100%;height:100%;border-radius:50%;background:#18263e;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5px}
+#leadership .ld-ring strong{font-size:27px;color:#fff}#leadership .ld-ring small{font-size:10px;color:#c9d6e5}
+#leadership .ld-agent-field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+#leadership .ld-agent-node{border:1px solid #ffffff27;border-radius:12px;background:#ffffff0a;display:grid;grid-template-columns:25px 1fr;align-items:center;column-gap:6px;padding:9px;min-width:0}
+#leadership .ld-agent-avatar{grid-row:span 2;display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#8deedb2b;color:#9cf4df;font-size:15px}
+#leadership .ld-agent-node strong{font-size:16px;color:#fff}#leadership .ld-agent-node small{font-size:9px;color:#cbd8e7;overflow-wrap:anywhere}
+#leadership .ld-current .ld-agent-node{animation:ld-arrive .6s ease-out both}
+#leadership .ld-current .ld-agent-node:nth-child(2){animation-delay:.09s}#leadership .ld-current .ld-agent-node:nth-child(3){animation-delay:.18s}#leadership .ld-current .ld-agent-node:nth-child(4){animation-delay:.27s}#leadership .ld-current .ld-agent-node:nth-child(5){animation-delay:.36s}#leadership .ld-current .ld-agent-node:nth-child(6){animation-delay:.45s}
+#leadership .ld-current .ld-bar::before{animation:ld-grow-x 1s cubic-bezier(.2,.7,.2,1) both}
+#leadership .ld-current .ld-stack i{animation:ld-grow-x .8s ease-out both}
+#leadership .ld-currency-note{font-size:11px;text-align:center;margin-top:12px}
+@keyframes ld-sweep{to{transform:translateX(120%)}}@keyframes ld-breathe{50%{box-shadow:0 0 0 15px #80f1d815,0 0 40px #80f1d850}}@keyframes ld-grow{from{transform:scaleY(.05)}}@keyframes ld-grow-x{from{transform:scaleX(.05);transform-origin:left}}@keyframes ld-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){#leadership .ld-slide{grid-template-columns:minmax(0,1fr);min-height:0;gap:16px}#leadership .ld-visual{min-height:175px}#leadership .ld-chart{gap:9px}#leadership .ld-agent-field{gap:5px}#leadership .ld-agent-node{padding:6px;grid-template-columns:18px 1fr}#leadership .ld-agent-avatar{width:18px;height:18px;font-size:11px}#leadership .ld-orbit-satellite{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){#leadership .ld-current .ld-visual::after,#leadership .ld-current .ld-orbit-core,#leadership .ld-current .ld-time-bars span,#leadership .ld-current .ld-team-dot,#leadership .ld-current .ld-agent-node,#leadership .ld-current .ld-bar::before,#leadership .ld-current .ld-stack i{animation:none!important}}
