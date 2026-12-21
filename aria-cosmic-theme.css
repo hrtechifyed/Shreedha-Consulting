@@ -44,3 +44,11 @@ body.aria-cosmic footer .aria-copyright-notice{margin-top:clamp(22px,3vw,38px)!i
 body.aria-cosmic footer .aria-footer-hrtechify-logo{display:flex;justify-content:center;align-items:center;width:max-content;margin:0 auto 22px!important}
 body.aria-cosmic footer .aria-footer-hrtechify-logo img{display:block}
 @media(max-width:640px){:root{--aria-page-gutter:20px}body.aria-cosmic :where(main>section:not(.aria-film-section):not(.aria-full-bleed),main>.section):not(.aria-activity){padding-top:30px!important;padding-bottom:40px!important}body.aria-cosmic footer{padding-top:32px!important}}
+
+/* Technical evidence is a full-width section with a centered inner content column.
+   The section sits outside main>.wrap; it must not start at viewport x=0. */
+body.aria-cosmic #technical-validation{width:100%;max-width:100%;box-sizing:border-box;padding:clamp(40px,5vw,76px) clamp(20px,4vw,64px)!important;margin:0 auto}
+body.aria-cosmic #technical-validation>.aria-validation-inner{width:100%!important;max-width:1160px!important;margin-inline:auto!important;padding:0!important}
+body.aria-cosmic #technical-validation .section-head{max-width:760px}
+body.aria-cosmic #technical-validation .actions{margin-top:24px}
+@media(max-width:640px){body.aria-cosmic #technical-validation{padding:32px 20px 44px!important}}
