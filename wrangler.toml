@@ -8,3 +8,11 @@ AI_ENABLED = "true"
 
 [ai]
 binding = "AI"
+
+# Branch previews only. Keep inference and public trials disabled.
+[previews.vars]
+AI_ENABLED = "false"
+PUBLIC_TRIAL_ENABLED = "false"
+
+[previews.ai]
+binding = "AI"
