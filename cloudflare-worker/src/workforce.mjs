@@ -12,7 +12,7 @@ export function assessWorkforce(rows){
  const ids=new Set(), duties=new Map();
  for(const row of rows){
   if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).some(k=>!fields.includes(k))||fields.some(k=>!Object.hasOwn(row,k)))fail('Each worker needs exactly seven supported fields.');
-  if(!validText(row.worker_id)||!validText(row.role)||!validText(row.reporting_to)||!list(row.primary_responsibilities)||!list(row.delegated_permissions)||typeof row.human_approval_required!=='boolean'||typeof row.utilization_pct!=='number'||!Number.isFinite(row.utilization_pct)||row.utilization_pct<0||row.utilization_pct>10000)fail('Invalid worker field, utilisation or permission list.');
+  if(!validText(row.worker_id)||!validText(row.role)||!validText(row.reporting_to)||!list(row.primary_responsibilities)||!(Array.isArray(row.delegated_permissions)&&(row.delegated_permissions.length===0||list(row.delegated_permissions)))||typeof row.human_approval_required!=='boolean'||typeof row.utilization_pct!=='number'||!Number.isFinite(row.utilization_pct)||row.utilization_pct<0||row.utilization_pct>10000)fail('Invalid worker field, utilisation or permission list.');
   if(ids.has(normalized(row.worker_id)))fail('Worker IDs must be unique.');
   ids.add(normalized(row.worker_id));
   for(const duty of row.primary_responsibilities){
@@ -25,7 +25,7 @@ export function assessWorkforce(rows){
   capacity_state:r.utilization_pct>100?'over_capacity':r.utilization_pct<50?'low_utilization':'within_pilot_band',
   excess_pp:round(Math.max(0,r.utilization_pct-100)),headroom_pp:round(Math.max(0,100-r.utilization_pct)),
   human_approval_required:r.human_approval_required,
-  permission_check:r.delegated_permissions.some(p=>!/^READ_/i.test(p))?(r.human_approval_required?'review_approval_scope':'review_non_read_scope'):'read_only_claims',
+  permission_check:!r.delegated_permissions.length?'no_permissions_claimed':r.delegated_permissions.some(p=>!/^READ_/i.test(p))?(r.human_approval_required?'review_approval_scope':'review_non_read_scope'):'read_only_claims',
   reporting_to:r.reporting_to
  }));
  const shared_responsibilities=[...duties].filter(([,owners])=>owners.length>1).map(([responsibility,owners])=>({responsibility,owners,cross_reporting_lines:new Set(owners.map(o=>normalized(o.reporting_to))).size>1,status:'potential_overlap_confirm_scope'}));
@@ -33,7 +33,7 @@ export function assessWorkforce(rows){
  for(const w of workers){
   if(w.excess_pp>0)findings.push({worker_id:w.worker_id,priority:'high',action:'Validate workload baseline, queue and deadlines; reduce or reprioritize demand before transferring work.'});
   if(w.capacity_state==='low_utilization')findings.push({worker_id:w.worker_id,priority:'review',action:'Check available capacity, qualifications and separation of duties before any reassignment.'});
-  if(w.permission_check==='read_only_claims')findings.push({worker_id:w.worker_id,priority:'review',action:'Confirm duties that require action have a separately authorized executor; read permissions do not grant execution.'});
+  if(w.permission_check==='read_only_claims'||w.permission_check==='no_permissions_claimed')findings.push({worker_id:w.worker_id,priority:'review',action:'Confirm duties that require action have a separately authorized executor; read permissions do not grant execution.'});
   if(w.human_approval_required||w.permission_check!=='read_only_claims')findings.push({worker_id:w.worker_id,priority:'review',action:'Confirm permitted actions, named approver and evidence of approval; drafting is not execution authority.'});
  }
  for(const s of shared_responsibilities)findings.push({responsibility:s.responsibility,priority:s.cross_reporting_lines?'high':'review',action:'Check whether scope is identical. Assign one accountable owner per service and define handoffs.'});
@@ -50,11 +50,11 @@ export function assessAssignment(events){
   if(e==='grant_revoked'){revoked=true;approved=false}
   if(e==='retrieval_denied'){denied=true}
   if(e==='body_retrieved'){if(revoked||denied)anomalies.push('Retrieval reported after denial or revocation.');else retrieved=true}
-  if(e==='summary_prepared'){if(!retrieved||revoked)anomalies.push('Preparation reported without permitted retrieval.');else prepared=true}
-  if(e==='human_approved'){if(!prepared||revoked)anomalies.push('Approval reported without eligible prepared output.');else approved=true}
-  if(e==='send_reported'){if(!approved||revoked||!prepared)anomalies.push('Send reported without required approval or access.');else sent=true}
+  if(e==='summary_prepared'){if(!retrieved||revoked||denied)anomalies.push('Preparation reported without permitted retrieval.');else prepared=true}
+  if(e==='human_approved'){if(!prepared||revoked||denied)anomalies.push('Approval reported without eligible prepared output.');else approved=true}
+  if(e==='send_reported'){if(!approved||revoked||denied||!prepared)anomalies.push('Send reported without required approval or access.');else sent=true}
  }
- return {schema,mode:'deterministic',synthetic:true,assignment_state:anomalies.length?'inconsistent_evidence':sent?'send_reported_unverified':revoked||denied?(retrieved?'blocked_after_retrieval':'blocked_before_retrieval'):prepared?'awaiting_or_has_approval':retrieved?'body_retrieved':ack?'acknowledged':'unknown',
+ return {schema,mode:'deterministic',synthetic:true,assignment_state:anomalies.length?'inconsistent_evidence':sent?'send_reported_unverified':revoked||denied?(retrieved?'blocked_after_retrieval':'blocked_before_retrieval'):prepared?(approved?'approval_claimed_unverified':'awaiting_human_approval'):retrieved?'body_retrieved':ack?'acknowledged':'unknown',
  permission_to_send:revoked||denied||anomalies.length?'denied':approved?'approval_claimed_unverified':'human_approval_required',
  evidence_of_completion:sent?'unverified_send_claim':'none',completed_assignments_verified:0,anomalies,
  evidence_status:'supplied_fixture_only',limitations:['Acknowledgement is intake evidence only. Revocation cannot be lifted by a human approval claim.','No cryptographic check, independent execution proof or remote enforcement is performed.'],actions_taken:[]};
