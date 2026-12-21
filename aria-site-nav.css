@@ -123,3 +123,15 @@ body.aria-global-enabled :where(main,section,[id]){scroll-margin-top:calc(var(--
 @media(max-width:600px){#aria-global-nav{padding:6px!important}#aria-global-nav .aria-hud-shell{padding:9px 10px;gap:8px;border-radius:15px}#aria-global-nav .aria-global-logo{width:30px;height:30px;border-radius:9px}#aria-global-nav .aria-hud-core{font-size:18px}#aria-global-nav .aria-global-brandcopy{font-size:17px}#aria-global-nav .aria-global-brandcopy small{font-size:7px}#aria-global-nav .aria-global-links{width:100%;gap:4px}#aria-global-nav .aria-global-link{min-height:40px;padding:8px 7px;font-size:11px!important}#aria-global-nav .aria-global-label{font-size:11px}#aria-global-nav .aria-global-icon{font-size:14px}#aria-global-nav .aria-contact-menu summary{min-height:34px;font-size:10px;padding:7px 8px}#aria-global-nav .aria-contact-panel{right:0}}
 @media(max-width:390px){#aria-global-nav .aria-global-brandcopy small{display:none}#aria-global-nav .aria-global-brandcopy{font-size:16px}#aria-global-nav .aria-global-link{gap:3px;padding:7px 5px}}
 @media(prefers-reduced-motion:reduce){#aria-global-nav .aria-hud-scan::before,#aria-global-nav .aria-global-logo{animation:none!important}}
+
+/* Single-site navigation contract: hide redundant local site menus,
+   but preserve simulator, assessment and workspace action controls. */
+body.aria-global-enabled.aria-page-index-html > header:not(#aria-global-nav),
+body.aria-global-enabled.aria-page-guided-tour-html > header:not(#aria-global-nav),
+body.aria-global-enabled.aria-page-explore-html > header:not(#aria-global-nav),
+body.aria-global-enabled.aria-page-case-study-html > header:not(#aria-global-nav),
+body.aria-global-enabled.aria-page-technology-explained-html > header:not(#aria-global-nav){display:none!important}
+body.aria-global-enabled.aria-page-workforce-assessment-html > header:not(#aria-global-nav) a[href="./"],
+body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav) nav > a[href="./"]{display:none!important}
+body.aria-global-enabled.aria-page-workspace-html > header.brand-header{border-top:0!important}
+body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){position:relative!important;top:auto!important}
