@@ -24,7 +24,8 @@ export async function testReceiptPanel(browser, widths) {
       const before = await page.innerText('#results');
       assert.ok(before.includes('Evidence: supplied fixture'));
       await page.context().setOffline(true);
-      await page.click('#receipt > details > summary');
+      await page.goto('https://aria.invalid/workforce-assessment.html#receipt');
+      await page.waitForSelector('#loadReceipt');
       await page.click('#loadReceipt');
       await page.click('#check');
       await page.waitForSelector('#verdict p');

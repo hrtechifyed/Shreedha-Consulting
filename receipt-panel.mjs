@@ -5,6 +5,14 @@ const byId = id => document.getElementById(id);
 const receipt = byId('receiptText'), expected = byId('expected');
 const verdict = byId('verdict'), report = byId('report');
 let revision = 0;
+function revealReceipt() {
+  if (location.hash !== '#receipt') return;
+  const panel = byId('receipt');
+  panel.querySelector('details').open = true;
+  panel.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange', revealReceipt);
+revealReceipt();
 
 function reset() {
   revision++;
