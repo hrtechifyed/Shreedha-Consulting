@@ -48,3 +48,19 @@ Zambo offered to independently check the remaining offline Phase 2 receipts. Com
 
 ### Response implemented locally
 The new version preserves the original labels and adds a matched pair, versioned input-inclusive evidence (not a draft-26 receipt), a queued-routing simulation that checks current scope and grant revision before dispatch, and a fresh reviewer-pack generator with a salted commitment and private answer key. See [review protocol](PHASE2-REVIEW.md) and [regression tests](../tests/phase2-v2.test.mjs). Five local test groups passed; independent evaluation of these additions and blind results remain pending. No prior receipt or independent outcome was rewritten; no production enforcement is claimed.
+
+## 22 December 2026 (IST) — Zambodotdev blind Phase 2 review
+
+The reviewer reported an AI-assisted offline review using only the case package, with no ARIA code, prior fixtures, expected answers or execution consulted. This is a reviewer attestation, not an independent verification of blind conduct. See [public discussion](https://github.com/a2aproject/A2A/discussions/2677).
+
+- Submission: `14e999b53fdbeabea1dd8e1aa128411a`.
+- Package case digest: `sha256:cbb13a1c11016b17b5e0c3ad824c301cff9f417405f45413d4fa594ad4b754af`.
+- Preserved answer commitment: `sha256:14e568614956040921b115aff2099dc02137369757c30a3a51039596672f6a74`.
+- First-party scoring used the unchanged original private package, answer key and v2 scorer; case digest, commitment, policy digest, IDs and recomputed key were checked. **10/14 label agreement (71.4%), four disagreements.** Reviewer tally: six allow, three escalate, five block. Duplicate case decisions were consistent.
+- Two SLA ownership decisions differed (accountable owner versus shared contributors); one missing-human-approval decision differed (block execution versus escalate for approval); one independent-review conflict differed (block assignment versus escalate to resolve roles).
+- The 129% utilization case agreed on routing authority. The reviewer flagged that utilization alone does not revoke authority. Capacity and authorization must be reported separately.
+- The original key remains private and unchanged. Future blind reviews should use new packages to avoid exposure to these findings. No live interoperability, runtime enforcement, methodology effectiveness, signature or external execution established.
+
+### Separate workforce-intelligence prototype
+
+[Visual workforce intelligence](../workforce-intelligence.html) and [methodology](WORKFORCE-INTELLIGENCE.md) explain the new illustrative capacity and governance model. It uses a separately versioned browser-local decision function and regression tests, leaving Phase 2 v2 inputs, rules and answer commitment untouched. The new model is not independently validated.

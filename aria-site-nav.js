@@ -4,7 +4,8 @@
   const items=[
     {label:'Home',href:'./',icon:'home',key:'index.html'},
     {label:'Try example',href:'guided-tour.html',icon:'spark',key:'guided-tour.html'},
-    {label:'HR cases',href:'hr-leadership-cases.html',icon:'people',key:'hr-leadership-cases.html'}
+    {label:'HR cases',href:'hr-leadership-cases.html',icon:'people',key:'hr-leadership-cases.html'},
+    {label:'Workforce',href:'workforce-intelligence.html',icon:'orbit',key:'workforce-intelligence.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
   document.body.classList.add('aria-page-'+path.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,''));
@@ -20,6 +21,7 @@
   for(const item of items){
     const a=document.createElement('a');
     a.href=item.href;
+    if(item.key==='workforce-intelligence.html')a.setAttribute('aria-label','Workforce intelligence');
     a.className='aria-global-link';
     a.innerHTML='<span aria-hidden="true" class="aria-global-icon"></span><span class="aria-global-label"></span>';
     a.querySelector('.aria-global-icon').innerHTML=icon(item.icon);

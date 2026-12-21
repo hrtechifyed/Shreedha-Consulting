@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'phase2*.mjs'
+      - 'workforce-intelligence*.mjs'
+      - 'tests/workforce-intelligence.test.mjs'
       - 'cloudflare-worker/src/workforce.mjs'
       - 'tests/phase2-v2.test.mjs'
       - '.github/workflows/phase2-review.yml'
@@ -10,6 +12,8 @@ on:
     branches: [main]
     paths:
       - 'phase2*.mjs'
+      - 'workforce-intelligence*.mjs'
+      - 'tests/workforce-intelligence.test.mjs'
       - 'cloudflare-worker/src/workforce.mjs'
       - 'tests/phase2-v2.test.mjs'
       - '.github/workflows/phase2-review.yml'
@@ -23,4 +27,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - run: node --test tests/phase2-v2.test.mjs
+      - run: node --test tests/phase2-v2.test.mjs tests/workforce-intelligence.test.mjs
