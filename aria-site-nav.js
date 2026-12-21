@@ -7,6 +7,7 @@
     {label:'How it works',href:'explore.html',icon:'◎',key:'explore.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
+  document.body.classList.add('aria-page-'+path.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,''));
   const nav=document.createElement('header');
   nav.id='aria-global-nav';
   nav.setAttribute('role','banner');
@@ -51,6 +52,7 @@
   skip.href='#aria-main-content';
   skip.textContent='Skip to content';
   nav.prepend(skip);
+  // The global HUD is the only site-wide navigation; page-local task controls remain.
   const firstMain=document.querySelector('main');
   if(firstMain&&!firstMain.id)firstMain.id='aria-main-content';
   document.body.classList.add('aria-global-enabled');
