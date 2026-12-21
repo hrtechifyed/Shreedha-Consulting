@@ -7,7 +7,7 @@ const read=path=>readFileSync(path,'utf8');
 test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
-  assert.match(html,/aria-site-nav\.css\?v=20261221-hud6/,page+' nav css');
+  assert.match(html,/aria-site-nav\.css\?v=20261221-hud7/,page+' nav css');
   assert.match(html,/aria-site-nav\.js\?v=20261221-hud6/,page+' nav js');
   assert.match(html,/aria-cosmic-theme\.css\?v=1/,page+' cosmic css');
   assert.match(html,/aria-cosmic-init\.js\?v=1/,page+' cosmic init');
@@ -72,4 +72,12 @@ test('menu has vector icons on the three primary destinations',()=>{
  const js=read('aria-site-nav.js');
  assert.match(js,/const svgPaths=/);
  assert.match(js,/innerHTML=icon\(item.icon\)/);
+});
+
+test('shared spacing uses page gutters and consistent HUD width',()=>{
+ const css=read('aria-cosmic-theme.css'),nav=read('aria-site-nav.css');
+ assert.match(css,/--aria-page-gutter:clamp\(20px,4vw,64px\)/);
+ assert.match(css,/--aria-content-max:1280px/);
+ assert.match(css,/footer>\.wrap/);
+ assert.match(nav,/max-width:1280px!important/);
 });
