@@ -111,3 +111,9 @@ test('transparency separates independent structural checks from implementation, 
  assert.match(history,/not the input utilization/);
  assert.match(history,/7739dfccae36193505fcdac1bcb0ba747f924c5f/);
 });
+
+test('Agent Link open review and pending blind validation remain distinct',()=>{
+ const html=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
+ for(const phrase of ['20599980','12 of 12 decisions agreed','open review, not a blind test','One partial pass','other eleven original evidence receipts','not independent results'])assert.ok(html.includes(phrase),phrase);
+ assert.match(history,/12\/12/);assert.match(history,/Partial pass — audit isolation/);assert.match(history,/independent evaluation of these additions and blind results remain pending/i);
+});

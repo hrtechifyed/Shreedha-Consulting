@@ -1,0 +1,26 @@
+name: Offline Phase 2 governance regression
+on:
+  pull_request:
+    paths:
+      - 'phase2*.mjs'
+      - 'cloudflare-worker/src/workforce.mjs'
+      - 'tests/phase2-v2.test.mjs'
+      - '.github/workflows/phase2-review.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'phase2*.mjs'
+      - 'cloudflare-worker/src/workforce.mjs'
+      - 'tests/phase2-v2.test.mjs'
+      - '.github/workflows/phase2-review.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node --test tests/phase2-v2.test.mjs
