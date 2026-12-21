@@ -35,7 +35,7 @@ test('revocation blocks subsequent send even with approval claim',()=>{
  assert.equal(r.assignment_state,'inconsistent_evidence');
 });
 test('input rejects unlabeled fixtures and sensitive keywords',()=>{
- assert.throws(()=>assessInput(JSON.stringify([worker('A')])),/Label the example/);
+ assert.throws(()=>assessInput('unlabeled scenario: '+JSON.stringify([worker('A')])),/Label the example/);
  assert.throws(()=>assessInput('fictional: password '+JSON.stringify([worker('A')])),/Do not provide/);
  assert.equal(assessInput('fictional: '+JSON.stringify([worker('A')])).synthetic,true);
 });
