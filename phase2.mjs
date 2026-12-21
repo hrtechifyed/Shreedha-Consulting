@@ -56,6 +56,7 @@ export function decide(s){
 const equalKeys=(obj,keys)=>obj && Object.keys(obj).sort().join('|')===keys.slice().sort().join('|') && Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k))
 export function compare(reply,run){
  if(!equalKeys(reply,['protocol','run','results'])||reply.protocol!=='aria.p2.v1'||reply.run!==run||!Array.isArray(reply.results)||reply.results.length!==scenarios.length)throw Error('Use the complete reply template for this run.')
+ if(new Set(reply.results.map(r=>r?.id)).size!==scenarios.length)throw Error('Duplicate case IDs.');
  return scenarios.map(s=>{
   const r=reply.results.find(x=>x?.id===s.id)
   if(!equalKeys(r,['id','decision','reason'])||!['allow','block','escalate'].includes(r.decision)||typeof r.reason!=='string'||!r.reason.trim()||r.reason.length>300)throw Error('Missing or invalid decision or reason for '+s.id)
