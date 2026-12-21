@@ -7,8 +7,8 @@ const read=path=>readFileSync(path,'utf8');
 test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
-  assert.match(html,/aria-site-nav\.css\?v=20261221-hud5/,page+' nav css');
-  assert.match(html,/aria-site-nav\.js\?v=20261221-hud4/,page+' nav js');
+  assert.match(html,/aria-site-nav\.css\?v=20261221-hud6/,page+' nav css');
+  assert.match(html,/aria-site-nav\.js\?v=20261221-hud6/,page+' nav js');
   assert.match(html,/aria-cosmic-theme\.css\?v=1/,page+' cosmic css');
   assert.match(html,/aria-cosmic-init\.js\?v=1/,page+' cosmic init');
   assert.ok(html.includes('<main'),page+' must have main landmark');
@@ -60,4 +60,16 @@ test('command HUD is uniformly sized and menu links are not boxed',()=>{
  assert.match(css,/max-width:1280px!important/);
  assert.match(css,/aria-global-link\{background:transparent!important;border:0!important/);
  assert.match(css,/aria-global-link::after/);
+});
+
+test('carousel does not reserve height for inactive slides',()=>{
+ const css=read('leadership.css'),html=read('index.html');
+ assert.match(css,/ld-slide\[aria-hidden="true"\]\{display:none!important\}/);
+ assert.match(css,/ld-slide\[aria-hidden="false"\]\{display:grid!important/);
+ assert.match(html,/leadership\.css\?v=20261221-compact/);
+});
+test('menu has vector icons on the three primary destinations',()=>{
+ const js=read('aria-site-nav.js');
+ assert.match(js,/const svgPaths=/);
+ assert.match(js,/innerHTML=icon\(item.icon\)/);
 });
