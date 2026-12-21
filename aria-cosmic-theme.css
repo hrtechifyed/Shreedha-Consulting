@@ -64,3 +64,17 @@ body.aria-cosmic footer>.footer-inner > *{text-align:center!important}
 body.aria-cosmic footer .aria-footer-hrtechify-logo{align-self:center!important;margin:0 auto 22px!important}
 body.aria-cosmic footer .aria-copyright-notice{width:100%!important;text-align:center!important}
 body.aria-cosmic footer :where(p,div,nav){text-align:center}
+
+/* Footer v5: five distinct, center-justified rows. */
+body.aria-cosmic footer{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;text-align:center!important}
+body.aria-cosmic footer .aria-footer-stack{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;width:min(100%,960px)!important;margin:0 auto!important;padding:0 12px!important;text-align:center!important}
+body.aria-cosmic footer .aria-footer-stack>strong{display:block!important;color:#f4fcff!important;font-size:clamp(17px,2vw,22px)!important;font-weight:800!important;line-height:1.4!important;letter-spacing:.02em!important}
+body.aria-cosmic footer .aria-footer-stack>p{margin:0!important;color:#a7f5e4!important;font-size:clamp(13px,1.5vw,16px)!important;font-weight:650!important;line-height:1.5!important}
+body.aria-cosmic footer .aria-footer-stack>div{max-width:850px!important;margin:0!important;color:#d3e3ee!important;font-size:13px!important;line-height:2!important;text-align:center!important}
+body.aria-cosmic footer .aria-footer-stack a{color:#a5f8e7!important;text-decoration:underline;text-decoration-color:#a5f8e766;text-underline-offset:3px}
+body.aria-cosmic footer .aria-footer-hrtechify-logo{display:flex!important;justify-content:center!important;align-items:center!important;margin:24px auto 10px!important;align-self:center!important}
+body.aria-cosmic footer .aria-copyright-notice{margin:18px auto 0!important;padding:20px 14px 8px!important;max-width:960px!important;color:#c1d0df!important;line-height:1.7!important;text-align:center!important}
+body.aria-cosmic footer .aria-copyright-notice a{color:#a7f6e4!important}
+body.aria-cosmic :where(a.btn.primary,a.btn.mint,button.btn.primary){background:#83ebd8!important;color:#092432!important;border-color:#83ebd8!important;text-shadow:none!important;font-weight:850!important}
+body.aria-cosmic :where(a.btn.primary,a.btn.mint,button.btn.primary):hover{background:#b4fff0!important;color:#092432!important}
+body.aria-cosmic :where(a.btn.primary,a.btn.mint,button.btn.primary):focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
