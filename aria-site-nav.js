@@ -30,6 +30,16 @@
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
   contact.innerHTML='<summary>Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
+  // Highlight the appropriate parent destination on every page.
+  const explorationPages=new Set(['workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html']);
+  if(explorationPages.has(path)){
+    more.querySelector('summary').setAttribute('aria-current','page');
+    more.classList.add('aria-menu-active');
+  }
+  for(const menu of [more,contact]){
+    menu.addEventListener('toggle',()=>{if(menu.open){for(const other of [more,contact])if(other!==menu)other.open=false;}});
+  }
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){more.open=false;contact.open=false;}});
   nav.appendChild(links);
   nav.appendChild(more);
   nav.appendChild(contact);
