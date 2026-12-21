@@ -6,6 +6,8 @@ on:
       - '*.css'
       - '*.js'
       - 'tests/aria-site-regression.test.mjs'
+      - 'tests/aria-workforce-contract.test.mjs'
+      - 'cloudflare-worker/src/workforce.mjs'
       - '.github/workflows/aria-site-regression.yml'
   pull_request:
   workflow_dispatch:
@@ -20,4 +22,4 @@ jobs:
         with:
           node-version: '24'
       - name: Validate site assets, scripts and design consistency
-        run: node --test tests/aria-site-regression.test.mjs
+        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs
