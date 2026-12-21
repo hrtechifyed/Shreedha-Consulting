@@ -12,6 +12,37 @@ for(const width of widths){
   try{
    await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});
    await page.waitForTimeout(60);
+   if(name==='index.html'){
+     const deck=page.locator('#leadership');
+     await deck.scrollIntoViewIfNeeded({timeout:3000});
+     const toggle=deck.locator('.ld-toggle');
+     if(!(await toggle.innerText()).includes('Play'))throw Error('Reduced motion should start paused');
+     for(let i=0;i<6;i++){
+       const active=deck.locator('.ld-slide[aria-hidden=false]');
+       const fits=await active.evaluate((el,i)=>{
+         const stage=el.parentNode.getBoundingClientRect();
+         return el===el.parentNode.children[i] && [...el.querySelectorAll('*')].every(node=>{
+           const r=node.getBoundingClientRect();
+           return r.left>=stage.left-2 && r.right<=stage.right+2 && r.bottom<=stage.bottom+2;
+         });
+       },i);
+       if(!fits)throw Error('Carousel slide '+i+' clipped or inactive');
+       await deck.locator('.ld-next').click({timeout:2500});
+     }
+     await deck.locator('.ld-prev').click({timeout:2500});
+     if(await deck.locator('.ld-dots button:last-child').getAttribute('aria-current')!=='true')throw Error('Previous failed');
+     if(width===1280){
+       await page.clock.install();
+       await page.emulateMedia({reducedMotion:'no-preference'});
+       await page.waitForFunction(()=>document.querySelector('.ld-toggle').textContent.includes('Pause'),null,{timeout:2500});
+       await page.clock.fastForward(15100);
+       if(await deck.locator('.ld-dots button:first-child').getAttribute('aria-current')!=='true')throw Error('Autoplay failed');
+       await toggle.click({timeout:2500});
+       await page.clock.fastForward(15100);
+       if(await deck.locator('.ld-dots button:first-child').getAttribute('aria-current')!=='true')throw Error('Pause failed');
+       await page.emulateMedia({reducedMotion:'reduce'});
+     }
+   }
    const issue=await page.evaluate(()=>{
     const root=document.documentElement,body=document.body;
     const viewport=window.innerWidth;
