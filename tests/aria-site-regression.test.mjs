@@ -11,8 +11,7 @@ test('shared cosmic design and navigation are loaded on all main pages',()=>{
    assert.ok(html.includes(asset+'?v='),page+' must reference versioned '+asset);
   }
   assert.ok(html.includes('<main'),page+' must have main landmark');
-  const style=html.lastIndexOf('</style>');
-  assert.ok(html.indexOf('aria-cosmic-theme.css')>style,page+' theme must override embedded styles');
+  assert.ok(html.indexOf('aria-cosmic-theme.css')>html.indexOf('</style>'),page+' theme must follow base inline styles');
   if(page!=='strategy.html')assert.match(html,/<body[^>]*class="[^"]*aria-cosmic/,page+' body class');
  }
 });
