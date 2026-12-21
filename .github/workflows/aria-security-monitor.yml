@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/aria-security-monitor.yml']
 permissions:
   contents: read
   issues: write
@@ -20,16 +23,23 @@ jobs:
           python3 - <<'PY'
           import json
           h=json.load(open('health.json'))
-          assert h.get('version') in ('0.5.0-security','0.6.0-public-trial'), f"Unexpected live version: {h.get('version')}"
+          assert h.get('status') == 'ok', 'Worker health not OK'
+          assert h.get('version') == '0.7.0-workforce-intelligence', f"Unexpected live version: {h.get('version')}"
+          print('Expected live release verified:', h['version'])
           PY
           curl -fsS --max-time 12 "$API/.well-known/agent-card.json" -o card.json
           python3 - <<'PY'
           import json
           c=json.load(open('card.json'))
-          assert c.get('securitySchemes',{}).get('bearerAuth'), 'Missing bearer auth declaration'
+          h=json.load(open('health.json'))
+          assert c.get('version') == h['version'], 'Health and card version mismatch'
+          assert c.get('securitySchemes',{}).get('bearerAuth',{}).get('scheme') == 'bearer', 'Missing bearer auth declaration'
+          assert any('bearerAuth' in s for s in c.get('security', [])), 'Bearer security requirement missing'
+          print('Live discovery card and security declaration verified')
           PY
           status=$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' -X POST "$API/" -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":"smoke","method":"message/send","params":{}}')
           test "$status" = "401" || { echo "Unauthenticated POST expected 401, got $status"; exit 1; }
+          echo "Unauthenticated A2A message/send rejected: HTTP $status"
       - name: Open or update GitHub incident issue on failure
         if: failure()
         env:
