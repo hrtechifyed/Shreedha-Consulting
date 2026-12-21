@@ -4,7 +4,7 @@ const chapterNames=['THE OPENING','THE NUMBERS','THE LIVE VIEW','CHOOSE YOUR PAT
 const seen=new Set();
 scenes.forEach((scene,i)=>{
   scene.classList.add('aria-theatre-scene');
-  if(scene!==hero && scene!==spotlight && scene!==document.querySelector('#activity')){
+  if(scene!==hero && scene!==spotlight && scene!==document.querySelector('#activity') && scene.id!=='leadership'){
     const label=document.createElement('div');
     label.className='aria-scene-label';
     label.textContent='ACT '+String(i+1).padStart(2,'0')+' · '+(chapterNames[i]||'EXPLORE');
