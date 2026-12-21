@@ -96,3 +96,18 @@ test('footer identity order and CTA contrast are shared',()=>{
  assert.match(css,/footer \.aria-footer-stack/);
  assert.match(css,/color:#092432!important/);
 });
+
+test('transparency separates independent structural checks from implementation, identity and completion',()=>{
+ const html=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
+ const section=html.slice(html.indexOf('id="transparency"'),html.indexOf('id="about"'));
+ assert.match(section,/What has actually been checked/);
+ for(const id of ['20595988','20589059','20589644','20597435']) {
+   assert.ok(section.includes('#discussioncomment-'+id));
+   assert.ok(history.includes('#discussioncomment-'+id));
+ }
+ for(const wording of ['The check covered the saved decision','does not prove','prototype branch','no independent ID confirmation','full Phase 2 experiment is not complete','not a final certification','PUBLIC-AI-PILOT.md'])assert.ok(section.includes(wording),wording);
+ assert.match(history,/133 output bytes/);
+ assert.match(history,/377 metadata bytes/);
+ assert.match(history,/not the input utilization/);
+ assert.match(history,/7739dfccae36193505fcdac1bcb0ba747f924c5f/);
+});
