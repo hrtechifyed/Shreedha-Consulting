@@ -2,9 +2,9 @@
   'use strict';
   if(document.getElementById('aria-global-nav'))return;
   const items=[
-    {label:'Home',href:'./',icon:'⌂',key:'index.html'},
-    {label:'Try it',href:'guided-tour.html',icon:'✦',key:'guided-tour.html'},
-    {label:'How it works',href:'explore.html',icon:'◎',key:'explore.html'}
+    {label:'Home',href:'./',icon:'home',key:'index.html'},
+    {label:'Try it',href:'guided-tour.html',icon:'spark',key:'guided-tour.html'},
+    {label:'How it works',href:'explore.html',icon:'orbit',key:'explore.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
   document.body.classList.add('aria-page-'+path.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,''));
@@ -15,22 +15,24 @@
   const links=document.createElement('nav');
   links.setAttribute('aria-label','ARIA site navigation');
   links.className='aria-global-links';
+  const svgPaths={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',spark:'<path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>',orbit:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/>'};
+  const icon=name=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svgPaths[name]+'</svg>';
   for(const item of items){
     const a=document.createElement('a');
     a.href=item.href;
     a.className='aria-global-link';
     a.innerHTML='<span aria-hidden="true" class="aria-global-icon"></span><span class="aria-global-label"></span>';
-    a.querySelector('.aria-global-icon').textContent=item.icon;
+    a.querySelector('.aria-global-icon').innerHTML=icon(item.icon);
     a.querySelector('.aria-global-label').textContent=item.label;
     if(path===item.key){a.setAttribute('aria-current','page');a.classList.add('aria-global-active')}
     links.appendChild(a);
   }
   const more=document.createElement('details');
   more.className='aria-contact-menu aria-more-menu';
-  more.innerHTML='<summary>Explore more</summary><div class="aria-contact-panel"><strong>Explore ARIA</strong><a href="workforce-assessment.html">Workforce assessment</a><a href="workforce-assessment.html#receipt">Check a receipt</a><a href="strategy.html">Enterprise strategy simulator</a><a href="./#film">Watch the film</a><a href="technology-explained.html">Learn AI terms</a><a href="workspace.html">Advanced workspace</a><a href="founder-command-centre.html">AI Org</a><a href="case-study.html">Behind the build</a></div>';
+  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Explore ARIA</strong><a href="workforce-assessment.html">Workforce assessment</a><a href="workforce-assessment.html#receipt">Check a receipt</a><a href="strategy.html">Enterprise strategy simulator</a><a href="./#film">Watch the film</a><a href="technology-explained.html">Learn AI terms</a><a href="workspace.html">Advanced workspace</a><a href="founder-command-centre.html">AI Org</a><a href="case-study.html">Behind the build</a></div>';
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
-  contact.innerHTML='<summary>Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
+  contact.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">✉</span> Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
   // Highlight the appropriate parent destination on every page.
   const explorationPages=new Set(['workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html']);
   if(explorationPages.has(path)){
