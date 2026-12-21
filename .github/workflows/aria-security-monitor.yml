@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Verify public discovery and protected task endpoint
+      - name: Verify Worker health and release
         env:
           API: https://shreedha-a2a.hrtechifyed.workers.dev
         run: |
@@ -20,14 +20,27 @@ jobs:
           python3 - <<'PY'
           import json
           h=json.load(open('health.json'))
-          assert h.get('version') in ('0.5.0-security','0.6.0-public-trial'), f"Unexpected live version: {h.get('version')}"
+          assert h.get('status') == 'ok', 'Worker health is not ok'
+          assert h.get('version') in ('0.6.2-usage-monitor',), f"Unexpected live version: {h.get('version')}"
           PY
+      - name: Verify public discovery
+        if: ${{ !cancelled() }}
+        env:
+          API: https://shreedha-a2a.hrtechifyed.workers.dev
+        run: |
+          set -euo pipefail
           curl -fsS --max-time 12 "$API/.well-known/agent-card.json" -o card.json
           python3 - <<'PY'
           import json
           c=json.load(open('card.json'))
-          assert c.get('securitySchemes',{}).get('bearerAuth'), 'Missing bearer auth declaration'
+          assert c.get('securitySchemes',{}).get('bearerAuth',{}).get('scheme') == 'bearer', 'Missing bearer auth declaration'
           PY
+      - name: Verify the protected endpoint rejects requests without a token
+        if: ${{ !cancelled() }}
+        env:
+          API: https://shreedha-a2a.hrtechifyed.workers.dev
+        run: |
+          set -euo pipefail
           status=$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' -X POST "$API/" -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":"smoke","method":"message/send","params":{}}')
           test "$status" = "401" || { echo "Unauthenticated POST expected 401, got $status"; exit 1; }
       - name: Open or update GitHub incident issue on failure
