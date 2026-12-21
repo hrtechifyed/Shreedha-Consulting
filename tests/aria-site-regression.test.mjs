@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const pages=['index.html','guided-tour.html','explore.html','workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html'];
+const read=path=>readFileSync(path,'utf8');
+test('shared cosmic design and navigation are loaded on all main pages',()=>{
+ for(const page of pages){
+  const html=read(page);
+  assert.match(html,/aria-site-nav\.css\?v=20261221-hud3/,page+' nav css');
+  assert.match(html,/aria-site-nav\.js\?v=20261221-hud3/,page+' nav js');
+  assert.match(html,/aria-cosmic-theme\.css\?v=1/,page+' cosmic css');
+  assert.match(html,/aria-cosmic-init\.js\?v=1/,page+' cosmic init');
+  assert.ok(html.includes('<main'),page+' must have main landmark');
+  const style=html.lastIndexOf('</style>');
+  assert.ok(html.indexOf('aria-cosmic-theme.css')>style,page+' theme must override embedded styles');
+  if(page!=='strategy.html')assert.match(html,/<body[^>]*class="[^"]*aria-cosmic/,page+' body class');
+ }
+});
+test('shared scripts parse with Node and all local linked assets exist',()=>{
+ for(const file of ['aria-site-nav.js','aria-cosmic-init.js','leadership.js','aria-product-experience.js'])execFileSync(process.execPath,['--check',file]);
+ for(const page of pages){
+  const html=read(page);
+  for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){
+   const url=match[1];
+   if(!/^(?:\.{0,2}\/)?[a-zA-Z0-9][a-zA-Z0-9/_-]*\.(?:js|css)(?:\?[^"]*)?$/.test(url))continue;
+   const path=url.split('?')[0].replace(/^\.\//,'');
+   assert.ok(existsSync(path),page+' references missing '+path);
+  }
+ }
+});
+test('navigation supports mobile, reduced motion and keyboard',()=>{
+ const css=read('aria-site-nav.css'),js=read('aria-site-nav.js');
+ assert.match(css,/@media\(max-width:600px\)/);
+ assert.match(css,/prefers-reduced-motion/);
+ assert.match(js,/Escape/);
+ assert.match(js,/aria-global-skip/);
+ assert.match(js,/aria-hud-shell/);
+});
+test('illustrative carousel data and validation claims stay qualified',()=>{
+ const html=read('index.html'),js=read('leadership.js');
+ assert.match(html,/Illustrative data/);
+ assert.match(js,/illustrativeInrPerUsd = 92/);
+ assert.match(html,/TECHNICAL-VALIDATION-HISTORY\.md/);
+ assert.match(html,/do not amount to independent certification/);
+});
