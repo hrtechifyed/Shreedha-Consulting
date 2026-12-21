@@ -11,7 +11,7 @@
   const nav=document.createElement('header');
   nav.id='aria-global-nav';
   nav.setAttribute('role','banner');
-  nav.innerHTML='<div class="aria-hud-shell"><div class="aria-hud-scan" aria-hidden="true"></div><a class="aria-global-brand" href="./" aria-label="ARIA homepage"><span class="aria-global-logo" aria-hidden="true"><span class="aria-hud-core">A</span></span><span class="aria-global-brandcopy">ARIA<small>AI WORKFORCE INTELLIGENCE</small></span></a></div>';
+  nav.innerHTML='<div class="aria-hud-shell"><div class="aria-hud-scan" aria-hidden="true"></div><a class="aria-global-brand" href="./" aria-label="ARIA homepage"><span class="aria-global-logo" aria-hidden="true"><span class="aria-hud-core">A</span></span><span class="aria-global-brandcopy">ARIA<small>by Shreedha Consulting</small></span></a></div>';
   const links=document.createElement('nav');
   links.setAttribute('aria-label','ARIA site navigation');
   links.className='aria-global-links';
@@ -64,9 +64,16 @@
     const content=footer.querySelector(':scope > .wrap, :scope > .container, :scope > .footer-inner')||footer;
     content.classList.add('aria-footer-stack');
     const title=content.querySelector('strong');
-    if(title&&/ARIA|Shreedha Consulting/i.test(title.textContent))title.textContent='ARIA · Shreedha Consulting';
+    if(title&&/ARIA|Shreedha Consulting/i.test(title.textContent))title.textContent='ARIA by Shreedha Consulting';
     const tagline=content.querySelector('p');
     if(tagline&&/People|Technology|Growth/i.test(tagline.textContent))tagline.textContent='HRTechify — People • Technology • Growth';
+    // Ensure the same product identity is visible even on pages with legacy footers.
+    if(!title||!/ARIA by Shreedha Consulting/.test(title.textContent)){
+      const identity=document.createElement('strong');
+      identity.className='aria-footer-brand-identity';
+      identity.textContent='ARIA by Shreedha Consulting';
+      content.prepend(identity);
+    }
     const copyright=footer.querySelector('.aria-copyright-notice');
     if(copyright)footer.insertBefore(a,copyright);else footer.append(a);
     // Put helpful links last, with How ARIA works on its own highlighted row.
