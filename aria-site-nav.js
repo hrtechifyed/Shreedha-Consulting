@@ -10,7 +10,7 @@
   const nav=document.createElement('header');
   nav.id='aria-global-nav';
   nav.setAttribute('role','banner');
-  nav.innerHTML='<a class="aria-global-brand" href="./" aria-label="ARIA homepage"><span class="aria-global-logo" aria-hidden="true">A</span><span class="aria-global-brandcopy">ARIA<small>Shreedha Consulting · HRTechify</small></span></a>';
+  nav.innerHTML='<div class="aria-hud-shell"><div class="aria-hud-scan" aria-hidden="true"></div><a class="aria-global-brand" href="./" aria-label="ARIA homepage"><span class="aria-global-logo" aria-hidden="true"><span class="aria-hud-core">A</span></span><span class="aria-global-brandcopy">ARIA<small>AI WORKFORCE INTELLIGENCE</small></span></a></div>';
   const links=document.createElement('nav');
   links.setAttribute('aria-label','ARIA site navigation');
   links.className='aria-global-links';
@@ -40,9 +40,11 @@
     menu.addEventListener('toggle',()=>{if(menu.open){for(const other of [more,contact])if(other!==menu)other.open=false;}});
   }
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){more.open=false;contact.open=false;}});
-  nav.appendChild(links);
-  nav.appendChild(more);
-  nav.appendChild(contact);
+  const hud=nav.querySelector('.aria-hud-shell');
+  hud.appendChild(links);
+  hud.appendChild(more);
+  hud.appendChild(contact);
+  const signal=document.createElement('span');signal.className='aria-hud-signal';signal.textContent='● EXPLORE MODE';signal.setAttribute('aria-label','ARIA demonstration interface');hud.append(signal);
   document.addEventListener('click',event=>{if(!contact.contains(event.target))contact.open=false;if(!more.contains(event.target))more.open=false});
   const skip=document.createElement('a');
   skip.className='aria-global-skip';
@@ -53,6 +55,7 @@
   if(firstMain&&!firstMain.id)firstMain.id='aria-main-content';
   document.body.classList.add('aria-global-enabled');
   document.body.prepend(nav);
+  nav.querySelector('.aria-hud-shell').addEventListener('pointermove',event=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--hud-x',((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%')});
   const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='https://hrtechifyed.github.io/GrowwithHR-Version2/assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);footer.prepend(a)})};
   brandFooter();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
