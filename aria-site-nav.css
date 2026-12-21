@@ -88,3 +88,7 @@ body.aria-global-enabled :where(main,section,[id]){scroll-margin-top:calc(var(--
 @media(max-width:600px){#aria-global-nav{padding:8px 12px;gap:8px;justify-content:space-between}#aria-global-nav .aria-global-brand{margin-right:auto}#aria-global-nav .aria-global-logo{width:32px;height:32px;border-radius:10px;font-size:19px}#aria-global-nav .aria-global-brandcopy{font-size:17px}#aria-global-nav .aria-global-brandcopy small{font-size:8px}#aria-global-nav .aria-global-links{order:3;flex:1 0 100%;justify-content:space-around;padding:3px;border-radius:12px}#aria-global-nav .aria-global-link{flex-direction:row;gap:5px;min-width:0;font-size:12px!important;padding:9px 10px}#aria-global-nav .aria-global-label{font-size:12px}#aria-global-nav .aria-global-icon{font-size:14px}#aria-global-nav .aria-contact-menu summary{padding:9px 10px;font-size:11px}}
 @media(max-width:380px){#aria-global-nav .aria-global-brandcopy small{display:none}#aria-global-nav .aria-global-link{padding:8px 6px;font-size:11px!important}#aria-global-nav .aria-global-label{font-size:11px}#aria-global-nav .aria-contact-menu summary{padding:8px}}
 @media(prefers-reduced-motion:reduce){#aria-global-nav .aria-global-link,#aria-global-nav .aria-contact-menu summary{transition:none!important;transform:none!important}}
+
+/* Override legacy stacked mobile header: one consistent two-row navigation. */
+@media(max-width:1050px){#aria-global-nav{flex-direction:row;align-items:center}}
+#aria-global-nav .aria-more-menu.aria-menu-active>summary{border-color:#bca3ff;background:#bca3ff2b;color:#fff}
