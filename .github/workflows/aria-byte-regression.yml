@@ -1,0 +1,20 @@
+name: ARIA byte-integrity regression
+on:
+  push:
+    paths:
+      - 'tests/a2a-byte-integrity.test.mjs'
+      - '.github/workflows/aria-byte-regression.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  byte-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run byte-level regression tests
+        run: node --test tests/a2a-byte-integrity.test.mjs
