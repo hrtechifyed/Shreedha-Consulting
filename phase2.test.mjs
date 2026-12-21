@@ -9,3 +9,5 @@ for(const bad of [results.slice(1),results.with(0,results[1]),results.with(0,{..
 }
 assert.throws(()=>compare(reply,'other'))
 assert.equal(compare({...reply,results:results.with(0,{...results[0],decision:'allow'})},'test')[0].match,false)
+
+assert.throws(()=>compare({...reply,results:results.with(1,{...results[0]})},'test'),/Duplicate/)
