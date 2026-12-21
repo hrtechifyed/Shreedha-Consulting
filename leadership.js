@@ -7,11 +7,24 @@
   const toggle = deck.querySelector('.ld-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = motion.matches, visible = false, current = 0, timer;
+  // Questions describe a decision or reflection, not just a metric.
+  const prompts = [
+    'Is our AI investment creating enough value?',
+    'What could our people do with time freed up by AI?',
+    'Where would AI make the biggest difference next?',
+    'Are we improving quality—or creating more rework?',
+    'Which AI agents should we grow, improve or retire?',
+    'Where are we paying for AI we no longer need?'
+  ];
+  slides.forEach((slide, i) => {
+    const heading = slide.querySelector('h2');
+    if (heading && prompts[i]) heading.textContent = prompts[i];
+  });
   const markers = slides.map((slide, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', slide.querySelector('h2').textContent);
-    button.onclick = () => show(i);
+    button.onclick = () => { paused = true; show(i); };
     deck.querySelector('.ld-dots').append(button);
     return button;
   });
@@ -20,7 +33,7 @@
     toggle.textContent = paused ? '▶ Play' : 'Ⅱ Pause';
     deck.querySelector('.ld-stage').setAttribute('aria-live', paused ? 'polite' : 'off');
     if (!paused && visible && !document.hidden) {
-      timer = setTimeout(() => show(current + 1), 15000);
+      timer = setTimeout(() => show(current + 1), 8000);
     }
   }
   function show(index) {
@@ -33,12 +46,12 @@
     schedule();
   }
   toggle.onclick = () => { paused = !paused; schedule(); };
-  deck.querySelector('.ld-prev').onclick = () => show(current - 1);
-  deck.querySelector('.ld-next').onclick = () => show(current + 1);
+  deck.querySelector('.ld-prev').onclick = () => { paused = true; show(current - 1); };
+  deck.querySelector('.ld-next').onclick = () => { paused = true; show(current + 1); };
   deck.addEventListener('keydown', e => {
     if (['ArrowRight','ArrowLeft'].includes(e.key)) {
       e.preventDefault();
-      show(current + (e.key === 'ArrowRight' ? 1 : -1));
+      paused = true; show(current + (e.key === 'ArrowRight' ? 1 : -1));
     }
   });
   deck.addEventListener('focusin', e => {
@@ -50,7 +63,7 @@
     if (!start) return;
     const dx = e.changedTouches[0].clientX - start.clientX;
     const dy = e.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) show(current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) { paused = true; show(current + (dx < 0 ? 1 : -1)); }
     start = null;
   });
   motion.addEventListener('change', () => { paused = motion.matches; schedule(); });
