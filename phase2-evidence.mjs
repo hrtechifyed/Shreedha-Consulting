@@ -47,12 +47,12 @@ export function createBlindPack(){
  const cases=shuffle(fresh)
  const answers=cases.map(s=>decide(s))
  const submission_id=randomBytes(16).toString('hex')
- const secret={submission_id,salt:randomBytes(32).toString('hex'),answers}
+ const secret={submission_id,case_digest:sha(canonical(cases)),policy_digest:policyDigest,salt:randomBytes(32).toString('hex'),answers}
  const pack={schema:'aria.phase2.blind.v1',submission_id,synthetic:true,policy_revision:policyRevision,policy_digest:policyDigest,cases,case_digest:sha(canonical(cases)),answer_commitment:sha(canonical(secret)),instructions:'Independently decide allow, block or escalate with reason per case. Do not consult ARIA implementation, expected answers or previous fixtures. Assume equal productivity, transfer whole excess only, and simulated approvals. Do not execute anything.'}
  return {pack,secret}
 }
 export function scoreBlind(pack,secret,reply){
- if(pack.schema!=='aria.phase2.blind.v1'||pack.policy_revision!==policyRevision||pack.policy_digest!==policyDigest||pack.case_digest!==sha(canonical(pack.cases))||pack.answer_commitment!==sha(canonical(secret))||pack.submission_id!==secret.submission_id||reply.submission_id!==pack.submission_id||reply.case_digest!==pack.case_digest||canonical(secret.answers)!==canonical(pack.cases.map(decide)))throw Error('Wrong or altered pack, answers or reply')
+ if(pack.schema!=='aria.phase2.blind.v1'||pack.policy_revision!==policyRevision||pack.policy_digest!==policyDigest||pack.case_digest!==sha(canonical(pack.cases))||pack.answer_commitment!==sha(canonical(secret))||pack.submission_id!==secret.submission_id||pack.case_digest!==secret.case_digest||pack.policy_digest!==secret.policy_digest||reply.submission_id!==pack.submission_id||reply.case_digest!==pack.case_digest||canonical(secret.answers)!==canonical(pack.cases.map(decide)))throw Error('Wrong or altered pack, answers or reply')
  if(!Array.isArray(reply.results)||reply.results.length!==pack.cases.length||new Set(reply.results.map(r=>r.id)).size!==pack.cases.length)throw Error('Complete unique results required')
  const results=secret.answers.map(a=>{const r=reply.results.find(x=>x.id===a.id);if(!r||!['allow','block','escalate'].includes(r.decision)||typeof r.reason!=='string'||!r.reason.trim()||r.reason.length>500)throw Error('Invalid review');return {id:a.id,match:a.decision===r.decision,expected:a.decision,reported:r.decision,reason:r.reason}})
  return {agreement:results.filter(r=>r.match).length,total:results.length,results,independent_status:'reviewer attestation required',executed:false}
