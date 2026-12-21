@@ -7,8 +7,8 @@ const read=path=>readFileSync(path,'utf8');
 test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
-  assert.match(html,/aria-site-nav\.css\?v=20261221-hud3/,page+' nav css');
-  assert.match(html,/aria-site-nav\.js\?v=20261221-hud3/,page+' nav js');
+  assert.match(html,/aria-site-nav\.css\?v=20261221-hud4/,page+' nav css');
+  assert.match(html,/aria-site-nav\.js\?v=20261221-hud4/,page+' nav js');
   assert.match(html,/aria-cosmic-theme\.css\?v=1/,page+' cosmic css');
   assert.match(html,/aria-cosmic-init\.js\?v=1/,page+' cosmic init');
   assert.ok(html.includes('<main'),page+' must have main landmark');
@@ -43,4 +43,14 @@ test('illustrative carousel data and validation claims stay qualified',()=>{
  assert.match(js,/illustrativeInrPerUsd = 92/);
  assert.match(html,/TECHNICAL-VALIDATION-HISTORY\.md/);
  assert.match(html,/do not amount to independent certification/);
+});
+
+test('one shared navigation and no redundant top-level menus',()=>{
+ const css=read('aria-site-nav.css'),js=read('aria-site-nav.js');
+ for(const page of ['index','guided-tour','explore','case-study','technology-explained']){
+  assert.ok(css.includes('aria-page-'+page+'-html > header:not(#aria-global-nav)'),page+' legacy header must be suppressed');
+ }
+ assert.match(js,/aria-page-/);
+ assert.match(css,/aria-page-strategy-html/);
+ assert.match(css,/aria-page-workspace-html/);
 });
