@@ -33,3 +33,20 @@ To import measured events, select an agent and upload an aria.task-events.v1 JSO
 ## Copyright
 
 © 2026 HRTechify. All rights reserved in original ARIA material. [Copyright, attribution and permissions](COPYRIGHT.md). Third-party rights and applicable licences remain unchanged.
+
+## Local receipt check
+
+Open Workforce assessment → Check a receipt → Load unsigned example → Check receipt.
+The example preserves the [original synthetic record](https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20588886).
+Expect a structural pass, 202 bytes, unverified ID and absent anchors. Change a letter in the tool name and run again. Only the metadata digest should fail.
+
+This standalone browser checker implements a subset of [draft-26](https://datatracker.ietf.org/doc/html/draft-zambo-aer1-26).
+It accepts one bare schema 0.4 JSON string up to 131072 UTF-16 code units and 32 nesting levels.
+Execution labels are limited to ZAMBO and ARIA. It also recognizes gateway and agent reports.
+The original producer status is displayed as supplied. Only the recomputation determines the local integrity result.
+Provide an expected lowercase UUID from an independent assignment log to compare IDs. Never copy it from the receipt. The user is responsible for source independence.
+The panel lists declared anchor and anchors entries as unevaluated. It does no online resolution, signature verification, external review or task scoring.
+Reloading clears the in-memory report. The checker sends no receipt data to the Worker.
+
+For automation on Node 22+, import checkReceipt(rawJson, optionalExpectedId) from receipt-check.mjs.
+Run node --test tests/receipt.test.mjs for the frozen example and negative cases. The existing Playwright layout suite exercises the panel at three widths.

@@ -20,3 +20,4 @@ assert.equal(model(1,50).short,true);
 assert.equal(model(2,50).short,false);
 assert.equal(model(2,50).net,1530);
 console.log('PASS: scenario economics, review capacity and page copyright checks');
+require('node:child_process').execFileSync(process.execPath,['--test','tests/receipt.test.mjs'],{stdio:'inherit'});
