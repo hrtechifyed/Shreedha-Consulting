@@ -20,6 +20,38 @@
     const heading = slide.querySelector('h2');
     if (heading && prompts[i]) heading.textContent = prompts[i];
   });
+  // Dual-currency figures are illustrative, not live FX quotations.
+  // Preserve INR as the source figure; USD is an approximate explanation.
+  const illustrativeInrPerUsd = 85;
+  const dualCurrency = [
+    ['₹2.50', '$0.029'],
+    ['₹2.16 crore', '~$254,000'],
+    ['₹1.44 crore', '~$169,400'],
+    ['₹3.60 crore', '~$423,500'],
+    ['₹32 lakh', '~$37,600'],
+    ['₹12 lakh', '~$14,100'],
+    ['₹8 lakh', '~$9,400'],
+    ['₹7 lakh', '~$8,200'],
+    ['₹5 lakh', '~$5,900'],
+    ['₹144 lakh', '~$169,400'],
+    ['₹112 lakh', '~$131,800']
+  ];
+  slides.forEach(slide => {
+    const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      let value = node.nodeValue;
+      for (const [inr, usd] of dualCurrency) {
+        value = value.replaceAll(inr, inr + ' (≈' + usd + ')');
+      }
+      if (value !== node.nodeValue) node.nodeValue = value;
+    });
+  });
+  const currencyNote = document.createElement('p');
+  currencyNote.className = 'ld-note ld-currency-note';
+  currencyNote.textContent = 'Illustrative INR and approximate USD equivalents · assumed ₹' + illustrativeInrPerUsd + ' = $1 · not a live exchange rate.';
+  deck.querySelector('.ld-footer').after(currencyNote);
   const markers = slides.map((slide, i) => {
     const button = document.createElement('button');
     button.type = 'button';
