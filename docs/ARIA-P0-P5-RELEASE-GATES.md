@@ -4,11 +4,11 @@ Updated: 2026-12-21. ARIA is an experimental, synthetic-data-only learning proje
 
 | Phase | Deliverable | Evidence / gate | Status |
 |---|---|---|---|
-| P0 — Reliability | Repair outdated website regression checks, verify current CI, review live desktop/mobile and endpoints | GitHub Actions passing, browser walkthrough on all nine pages, endpoint checks without credentials | **In progress**: regression tests updated; CI queued; live checks not established |
-| P1 — Workforce intelligence | Explainable overlap, capacity, permissions and human oversight | Deterministic contract tests; independent review of thresholds and false positives | **In progress**: contract tests added; methodology not independently validated |
-| P2 — Executive decision experience | One clear synthetic scenario, visual findings, limitations and actionable recommendations | Tested desktop/mobile flow and user comprehension | **Not complete** |
-| P3 — Independent validation | Five external reviewers assess fictional scenarios | Consent-based feedback and documented findings, no private employer data | **Not complete**; cannot be represented as independently validated without real reviewers |
-| P4 — A2A and ecosystem readiness | Validate synthetic interoperability fixtures and safe participation | Independently supplied fixture hashes, no secrets, no binding agent actions | **Not complete**; synthetic byte tests are not interoperability certification |
+| P0 — Reliability | Repair outdated website regression checks, verify current CI, review live desktop/mobile and endpoints | GitHub Actions passing, browser walkthrough on all nine pages, endpoint checks without credentials | **In progress**: site regression and product smoke passed on dashboard commit; visual layout still running; live endpoints not verified |
+| P1 — Workforce intelligence | Explainable overlap, capacity, permissions and human oversight | Deterministic contract tests; independent review of thresholds and false positives | **In progress**: contract tests added and wired into CI; methodology not independently validated |
+| P2 — Executive decision experience | One clear synthetic scenario, visual findings, limitations and actionable recommendations | Tested desktop/mobile flow and user comprehension | **Implemented initial dashboard**; visual and user comprehension verification pending |
+| P3 — Independent validation | Five external reviewers assess fictional scenarios | Consent-based feedback and documented findings, no private employer data | **Protocol ready**; five genuine reviewers and results still required |
+| P4 — A2A and ecosystem readiness | Validate synthetic interoperability fixtures and safe participation | Independently supplied fixture hashes, no secrets, no binding agent actions | **Safety gate documented**; external canonical fixture and independent sign-off still required |
 | P5 — Pilot release | Controlled, publicly documented synthetic-data pilot | P0–P4 gates pass, privacy/limits documented, release note and rollback path | **Blocked on prior gates** |
 
 ## Release rules
@@ -35,3 +35,11 @@ Updated: 2026-12-21. ARIA is an experimental, synthetic-data-only learning proje
 4. Validate engine methodology against independent fictional benchmark cases.
 5. Obtain five external reviewers before labeling P3 complete.
 6. Reassess P4 and P5 only after evidence is available.
+
+## 2026-12-21 implementation evidence
+
+- Product smoke: [passing run](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50771496935).
+- Site regression: [passing run](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50771496925).
+- Visual layout: [run](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50771497059) (was in progress at inspection).
+- [Independent reviewer kit](ARIA-INDEPENDENT-VALIDATION-KIT.md) — not a substitute for five completed reviews.
+- [A2A safety and interoperability gate](ARIA-A2A-SAFETY-GATE.md) — not an external certification.
