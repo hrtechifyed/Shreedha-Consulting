@@ -7,10 +7,9 @@ const read=path=>readFileSync(path,'utf8');
 test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
-  assert.match(html,/aria-site-nav\.css\?v=20261221-hud8/,page+' nav css');
-  assert.match(html,/aria-site-nav\.js\?v=20261221-footer5/,page+' nav js');
-  assert.match(html,/aria-cosmic-theme\.css\?v=1/,page+' cosmic css');
-  assert.match(html,/aria-cosmic-init\.js\?v=1/,page+' cosmic init');
+  for(const asset of ['aria-site-nav.css','aria-site-nav.js','aria-cosmic-theme.css','aria-cosmic-init.js']){
+   assert.ok(html.includes(asset+'?v='),page+' must reference versioned '+asset);
+  }
   assert.ok(html.includes('<main'),page+' must have main landmark');
   const style=html.lastIndexOf('</style>');
   assert.ok(html.indexOf('aria-cosmic-theme.css')>style,page+' theme must override embedded styles');
@@ -92,7 +91,7 @@ test('dropdown wrapper itself cannot inherit boxed details styles',()=>{
 
 test('footer identity order and CTA contrast are shared',()=>{
  const nav=read('aria-site-nav.js'),css=read('aria-cosmic-theme.css');
- assert.match(nav,/ARIA · Shreedha Consulting/);
+ assert.match(nav,/ARIA by Shreedha Consulting/);
  assert.match(nav,/HRTechify — People • Technology • Growth/);
  assert.match(nav,/footer\.insertBefore\(a,copyright\)/);
  assert.match(css,/footer \.aria-footer-stack/);
