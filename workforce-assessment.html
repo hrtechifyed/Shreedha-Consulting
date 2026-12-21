@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digital workforce assessment · ARIA</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f7;color:#172a3c;font:16px/1.55 system-ui;margin:0}main,header div,footer{max-width:1100px;width:92%;margin:auto}header{background:#142d36;color:#fff;padding:24px 0}header a{color:#d5f3e2;font-weight:800;letter-spacing:3px;text-decoration:none}h1{font:normal clamp(29px,5vw,52px)/1.1 Georgia;margin:10px 0}header p{margin:6px 0;color:#d5e6e3}main{padding:24px 0}section{background:white;border:1px solid #d3dedc;border-radius:14px;padding:20px;margin:0 0 16px}h2{margin:0 0 10px;font-size:21px}p{margin:6px 0 13px}button{font:600 15px system-ui;border:1px solid #79918d;background:white;border-radius:8px;padding:10px 14px;color:#163b35;cursor:pointer}button[aria-pressed=true],#run{background:#006b58;color:white}textarea{width:100%;min-height:200px;border:1px solid #79918d;border-radius:8px;padding:12px;font:13px/1.5 monospace}label{display:block;font-weight:600;margin:12px 0}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #c88324;outline-offset:3px}.row{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{border:1px solid #d3dedc;border-radius:10px;padding:12px;overflow-wrap:anywhere}.card strong{display:block}.metric{font-size:28px;font-weight:700}.warn{color:#983b24}.hint,footer,small{font-size:14px;color:#435766}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f4;padding:12px;border-radius:8px}footer{padding:0 0 24px}a{color:#006b58}summary{cursor:pointer;font-weight:600}@media(max-width:650px){.grid{grid-template-columns:1fr}section{padding:14px}}
+</style></head><body><header><div><a href="./">ARIA</a><h1>Digital workforce assessment</h1><p>Test capacity, responsibility and decision rights against fictional evidence.</p></div></header><main>
+<section><h2>Choose a scenario</h2><div class="row"><button id="team" aria-pressed="true">Team health</button><button id="task" aria-pressed="false">Revoked assignment</button></div><p id="intro"></p><label for="fixture">Synthetic JSON — edit to test your own fictional scenario</label><textarea spellcheck="false" id="fixture"></textarea><p class="hint">No credentials, personal information, live requests or third-party signing material. The assessment runs locally; data is not submitted.</p><button id="run">Assess scenario</button></section>
+<section id="results" tabindex="-1" aria-live="polite"><h2>What should a leader review?</h2><div id="summary"></div><div id="findings"></div><details><summary>Limitations and raw advisory JSON</summary><pre id="raw"></pre></details></section></main>
+<footer><a href="./">ARIA home</a> · <a href="strategy.html">Enterprise strategy simulator</a><p>© 2026 HRTechify. All rights reserved in original ARIA content, design and code. Third-party rights and applicable licences remain unchanged. <a href="https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/COPYRIGHT.md">Copyright and permissions</a></p></footer>
+<script type="module">
+import {assessInput} from './cloudflare-worker/src/workforce.mjs';
+const q=id=>document.getElementById(id), team=[
+ {worker_id:'demo-service',role:'Service coordinator',primary_responsibilities:['quality_review','request_routing'],utilization_pct:110,delegated_permissions:['READ_QUEUE'],human_approval_required:false,reporting_to:'operations-lead'},
+ {worker_id:'demo-people',role:'People coordinator',primary_responsibilities:['quality_review','policy_guidance'],utilization_pct:75,delegated_permissions:['READ_POLICY','DRAFT_CHANGE'],human_approval_required:true,reporting_to:'people-lead'},
+ {worker_id:'demo-audit',role:'Independent reviewer',primary_responsibilities:['audit_check'],utilization_pct:30,delegated_permissions:['READ_REPORT'],human_approval_required:false,reporting_to:'audit-lead'}
+];
+const assignment={assignment_events:['acknowledged','grant_revoked','retrieval_denied']};
+function element(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function render(){
+ const a=q('summary'),b=q('findings');a.replaceChildren();b.replaceChildren();q('raw').textContent='';
+ let r;try{r=assessInput('Synthetic fixture '+q('fixture').value)}catch(e){a.append(element('p',e.message,'warn'));return}
+ if(r.workers){
+ const grid=element('div','','grid');
+ for(const w of r.workers){const card=element('div','','card');card.append(element('strong',w.worker_id),element('div',w.utilization_pct+'%',w.excess_pp?'metric warn':'metric'),element('small',w.capacity_state.replaceAll('_',' ')+' · '+(w.excess_pp?w.excess_pp+' percentage points above nominal capacity':w.headroom_pp+' percentage points below nominal capacity')),element('p',w.human_approval_required?'Human approval required':'No approval requirement supplied'));grid.append(card)}a.append(grid);
+ b.append(element('h2','Leadership actions'));for(const f of r.findings)b.append(element('p',(f.worker_id||f.responsibility)+': '+f.action));
+ }else{
+ for(const [label,val] of [['Assignment state',r.assignment_state],['Permission to send',r.permission_to_send],['Evidence of completion',r.evidence_of_completion],['Verified completions',r.completed_assignments_verified]]){const p=element('p','');p.append(element('strong',label+' — '),document.createTextNode(String(val).replaceAll('_',' ')));a.append(p)}
+ for(const e of r.anomalies)b.append(element('p',e,'warn'));
+ }
+ b.append(element('p','Evidence: supplied fixture only. No independent verification, remote enforcement or actual workforce decisions.','hint'));
+ q('raw').textContent=JSON.stringify(r,null,2)
+}
+function choose(isTeam){q('team').setAttribute('aria-pressed',isTeam);q('task').setAttribute('aria-pressed',!isTeam);q('intro').textContent=isTeam?'Compare three workers with different workloads and potentially shared responsibilities.':'An inbox acknowledged a request. Access is revoked before the body is retrieved. Does it count as completed work?';q('fixture').value=JSON.stringify(isTeam?team:assignment,null,2);render()}
+q('team').onclick=()=>choose(true);q('task').onclick=()=>choose(false);q('run').onclick=render;choose(true);
+</script></body></html>

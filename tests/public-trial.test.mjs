@@ -5,7 +5,7 @@ import {webcrypto} from 'node:crypto';
 
 globalThis.crypto ||= webcrypto;
 const source=await readFile(new URL('../cloudflare-worker/src/index.js',import.meta.url),'utf8');
-const {default:worker,PublicTrialDailyQuota}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const {default:worker,PublicTrialDailyQuota}=await import('data:text/javascript;base64,'+Buffer.from(source.replace("'./workforce.mjs'",JSON.stringify(new URL('../cloudflare-worker/src/workforce.mjs',import.meta.url).href))).toString('base64'));
 const longReport='WHAT I NOTICE: A fictional team of digital helpers needs clear roles and review. WHY IT MATTERS: Unchecked work can cause duplication. THREE CHECKS: Compare assignments; review quality; name the accountable person. FIRST STEP: Test one fictional task. LIMITATIONS: No real organisation or data was assessed.';
 let runs=0;
 function env(overrides={}){

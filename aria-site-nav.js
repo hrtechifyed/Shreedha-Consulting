@@ -26,7 +26,7 @@
   }
   const more=document.createElement('details');
   more.className='aria-contact-menu aria-more-menu';
-  more.innerHTML='<summary>Explore more</summary><div class="aria-contact-panel"><strong>Explore ARIA</strong><a href="strategy.html">Enterprise strategy simulator</a><a href="./#film">Watch the film</a><a href="technology-explained.html">Learn AI terms</a><a href="workspace.html">Advanced workspace</a><a href="founder-command-centre.html">AI Org</a><a href="case-study.html">Behind the build</a></div>';
+  more.innerHTML='<summary>Explore more</summary><div class="aria-contact-panel"><strong>Explore ARIA</strong><a href="workforce-assessment.html">Workforce assessment</a><a href="strategy.html">Enterprise strategy simulator</a><a href="./#film">Watch the film</a><a href="technology-explained.html">Learn AI terms</a><a href="workspace.html">Advanced workspace</a><a href="founder-command-centre.html">AI Org</a><a href="case-study.html">Behind the build</a></div>';
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
   contact.innerHTML='<summary>Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';

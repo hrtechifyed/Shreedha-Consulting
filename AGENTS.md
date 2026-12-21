@@ -8,7 +8,9 @@ ARIA (Agent Resources Intelligence Architecture) is one experimental, free-first
 - Claimed listing: https://www.a2a-registry.org/agent/github.hrtechifyed.shreedha-consulting
 - Documentation: [ARIA.md](ARIA.md)
 
-Send a JSON-RPC 2.0 message/send request containing a text part beginning "ARIA: Fictional ..." for agent workforce analysis. The case must be fictional, synthetic or hypothetical, maximum 1200 characters, no sensitive or confidential material. Direct POST /aria also accepts {"case":"Fictional ..."} once Worker 0.4.x is deployed. /health reports active production version; GET /aria describes the endpoint. The old HR workflow remains available. Model stages label inference or deterministic fallback; no remote enforcement, paid task commitment or persistent backend task storage. Existing free quota is shared.
+Source release 0.7.0 adds a deterministic structured workforce assessment. Test the same engine at [Workforce assessment](https://hrtechifyed.github.io/Shreedha-Consulting/workforce-assessment.html). Production Worker deployment is separate; check /health before using its new route.
+
+Once deployed, token-protected JSON-RPC `message/send` accepts a text part containing a synthetic JSON worker array (prefix with "ARIA: Synthetic fixture") or an object with `assignment_events`. POST /aria accepts the same text in `case`. Worker input is limited to 6000 characters, no private data. The seven worker fields are worker_id, role, primary_responsibilities, utilization_pct, delegated_permissions, human_approval_required, reporting_to. Missing values are rejected. Optional extension parts ignored; no signature, AER-1, or delegation verification. Results are deterministic advisory, without inference or actual task execution. Existing HR workflow remains separate.
 
 Public directory entries are self-declared. ARIA's browser-local inventory supports explicit public probes and importing measured task events. Remote fleet streaming and enforcement require authorised runtime integration. No real secrets or personal data should be submitted.
 

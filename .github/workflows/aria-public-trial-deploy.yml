@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '20'
       - name: Run public AI safety tests
-        run: node --test tests/public-trial.test.mjs
+        run: node --test tests/public-trial.test.mjs tests/worker.test.mjs
       - name: Check Cloudflare deployment credentials
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -37,7 +37,7 @@ jobs:
           python3 - <<'PY'
           import json
           r=json.load(open('public_status.json'))
-          assert r.get('build')=='0.6.0-public-trial', r
+          assert r.get('build')=='0.7.0-workforce-intelligence', r
           assert r.get('ready') is True, "Public AI bindings unavailable; confirm Workers AI + limiter + Durable Object"
           PY
           status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 -X POST "$API/" -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":"smoke","method":"message/send","params":{}}')

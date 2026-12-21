@@ -19,3 +19,7 @@ ARIA welcomes small, scoped experiments in agent-role governance, synthetic tele
 ## Copyright
 
 © 2026 HRTechify. All rights reserved in original ARIA material. [Copyright, attribution and permissions](COPYRIGHT.md). Third-party rights and applicable licences remain unchanged.
+
+## Workforce intelligence
+
+Try the [deterministic workforce assessment](https://hrtechifyed.github.io/Shreedha-Consulting/workforce-assessment.html) with fictional records or a revoked assignment. It runs the same candidate engine as Worker source release 0.7.0, with no inference, credentials, or remote enforcement. Worker deployment is independent; check /health for the active version.

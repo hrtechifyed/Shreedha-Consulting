@@ -9,12 +9,12 @@ Open the GitHub Pages root. Synthetic demo and personal workspace are separate b
 Weighted score (0–100): accuracy 25%, completion 20%, policy compliance 20%, reliability 15%, context grounding 10%, efficiency 5%, collaboration 5%. All values are percentages (higher is better), derived from a declared evaluation set; sample at least ten tasks and provide all seven metrics before assigning a band. Bands: >=90 star performer, 75–89 effective, 60–74 needs improvement, below 60 underperforming. Ten is a pilot minimum, not statistically adequate assurance; adapt evaluation to risk and task type.
 Operational strain signals: unsupported claims >=10%, retry rate >=15%, context utilisation >=85%, quality drop >=10 percentage points. These are configurable-in-future pilot thresholds, not universal facts or human burnout. Observed policy violations >0 raise a policy review; three consecutive failed probes raise a potentially defunct alert. Verify evidence before changing real systems. Missing data is unknown, not zero.
 
-## Public service
-GET https://shreedha-a2a.hrtechifyed.workers.dev/aria describes the advisory endpoint.
-POST /aria with JSON {"case":"Fictional agent workforce has rising retries and missing context."}
-Or A2A JSON-RPC message/send at / with text starting "ARIA: Fictional ..." or params.metadata.skillId "agent-resources-intelligence".
-The case must be synthetic, fictional or hypothetical and no longer than 1200 characters. No private inputs. Three sequential roles share the same Workers AI model; per-stage status reports inference or deterministic fallback, including length truncation. No third-party agent calls, persistent service-side storage, commitments, or remote actions. Existing HR /workflow remains.
- 
+## Structured workforce intelligence (source release 0.7.0)
+
+[Open the local assessment](https://hrtechifyed.github.io/Shreedha-Consulting/workforce-assessment.html). This page and the staged Worker use the same deterministic module. Check /health before attempting the new Worker route; GitHub Pages deployment does not deploy Cloudflare.
+
+Supply 1–30 synthetic worker records with exactly seven fields (see AGENTS.md), or an assignment_events object with events in chronological order: acknowledged, grant_revoked, retrieval_denied, body_retrieved, summary_prepared, human_approved, send_reported. Events are claims, not proof. A receipt alone never constitutes task completion. Invalid input fails explicitly, with no generic HR inference fallback. Capacity thresholds are illustrative and no role/permission change is executed. Data is neither sent by the browser assessment nor stored by the engine. Remote signatures and AER-1 remain outside the assessment boundary.
+
 ## Integration boundaries
 This first release provides a local evidence register and advisory service, not live fleet observability. To connect a real fleet, authorised agents/runtimes must emit task outcomes, trace IDs, latency and retry metrics, evaluation results, source checks, security or policy events and periodic probe outcomes. An authenticated ingestion endpoint with tenant isolation, redaction, rate limits, audit and signed runtime control is required before production use. Local states are intentions, not remote enforcement. Free hosting quota applies; no paid services added. The existing registry claim is preserved; sync the GitHub source manifest to refresh the listing.
 
