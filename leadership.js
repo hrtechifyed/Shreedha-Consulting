@@ -52,6 +52,69 @@
   currencyNote.className = 'ld-note ld-currency-note';
   currencyNote.textContent = 'Illustrative INR and approximate USD equivalents · assumed ₹' + illustrativeInrPerUsd + ' = $1 · not a live exchange rate.';
   deck.querySelector('.ld-footer').after(currencyNote);
+  // Visual storytelling uses the existing synthetic slide values, never live telemetry.
+  const sceneTypes=['value','time','teams','quality','agents','savings'];
+  const sceneLabels=['Investment and value','Time returned to people','Teams to prioritise','Quality checkpoint','AI agent decisions','Cost optimisation'];
+  const sceneIcons=['₹','◷','◎','✓','✦','↘'];
+  slides.forEach((slide,i)=>{
+    const chart=slide.querySelector('.ld-chart');
+    if(!chart)return;
+    const visual=document.createElement('div');
+    visual.className='ld-visual ld-visual-'+sceneTypes[i];
+    visual.setAttribute('aria-hidden','true');
+    const top=document.createElement('div');
+    top.className='ld-visual-top';
+    const symbol=document.createElement('span');symbol.className='ld-visual-symbol';symbol.textContent=sceneIcons[i];
+    const label=document.createElement('span');label.className='ld-visual-label';label.textContent=sceneLabels[i];
+    top.append(symbol,label);visual.append(top);
+    if(i===4){
+      const field=document.createElement('div');field.className='ld-agent-field';
+      const decisions=[['Expand',24,'mint'],['Retain',42,'lilac'],['Develop',20,'gold'],['Redeploy',14,'blue'],['Consolidate',12,'orange'],['Retire',8,'rose']];
+      decisions.forEach(([name,count,color])=>{
+        const node=document.createElement('div');node.className='ld-agent-node ld-agent-'+color;
+        const dot=document.createElement('span');dot.className='ld-agent-avatar';dot.textContent='✦';
+        const countEl=document.createElement('strong');countEl.textContent=count;
+        const nameEl=document.createElement('small');nameEl.textContent=name;
+        node.append(dot,countEl,nameEl);field.append(node);
+      });
+      visual.append(field);
+    }else if(i===3){
+      const rings=document.createElement('div');rings.className='ld-quality-rings';
+      [['23%','Human review'],['87%','Right first time']].forEach(([value,name],j)=>{
+        const ring=document.createElement('div');ring.className='ld-ring';
+        ring.style.setProperty('--pct',parseInt(value,10)+'%');
+        ring.style.setProperty('--ring-color',j?'var(--mint)':'var(--gold)');
+        const center=document.createElement('div');center.className='ld-ring-center';
+        const n=document.createElement('strong');n.textContent=value;
+        const t=document.createElement('small');t.textContent=name;
+        center.append(n,t);ring.append(center);rings.append(ring);
+      });visual.append(rings);
+    }else if(i===1){
+      const bars=document.createElement('div');bars.className='ld-time-bars';
+      [44,62,56,73,70,92,80,100].forEach((height,j)=>{const bar=document.createElement('span');bar.style.setProperty('--height',height+'%');bar.style.setProperty('--delay',j*65+'ms');bars.append(bar)});
+      visual.append(bars);
+      const text=document.createElement('div');text.className='ld-visual-caption';text.textContent='Illustrative trend · capacity released';visual.append(text);
+    }else if(i===2){
+      const teams=document.createElement('div');teams.className='ld-team-field';
+      [['Service',100],['Finance',100],['Technology',75],['HR',64.5],['Sales',33.5],['Admin',0]].forEach(([name,score])=>{
+        const item=document.createElement('div');item.className='ld-team-item';
+        const dot=document.createElement('span');dot.className='ld-team-dot';dot.style.setProperty('--strength',score+'%');
+        const nameEl=document.createElement('small');nameEl.textContent=name;
+        item.append(dot,nameEl);teams.append(item);
+      });visual.append(teams);
+    }else{
+      const orbit=document.createElement('div');orbit.className='ld-value-orbit';
+      const core=document.createElement('div');core.className='ld-orbit-core';core.textContent=i===0?'2.5×':'₹32L';
+      const satellites=i===0?[['COST','₹1.44Cr'],['VALUE','₹3.60Cr']]:[['BEFORE','₹144L'],['AFTER','₹112L']];
+      satellites.forEach(([name,value],j)=>{
+        const node=document.createElement('div');node.className='ld-orbit-satellite ld-orbit-satellite-'+j;
+        const a=document.createElement('small');a.textContent=name;
+        const b=document.createElement('strong');b.textContent=value;
+        node.append(a,b);orbit.append(node);
+      });visual.append(orbit);
+    }
+    chart.prepend(visual);
+  });
   const markers = slides.map((slide, i) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -72,6 +135,7 @@
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       slide.inert = i !== current;
+      slide.classList.toggle('ld-current', i === current);
       slide.setAttribute('aria-hidden', String(i !== current));
       markers[i].setAttribute('aria-current', String(i === current));
     });
