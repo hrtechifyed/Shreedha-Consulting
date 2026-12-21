@@ -1,0 +1,20 @@
+name: ARIA synthetic HTTP witness
+on:
+  workflow_dispatch:
+  push:
+    branches: ['aria/first-public-witness']
+permissions:
+  contents: read
+jobs:
+  witness:
+    if: github.repository == 'hrtechifyed/Shreedha-Consulting' && github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || github.event.created)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node scripts/witness.mjs
