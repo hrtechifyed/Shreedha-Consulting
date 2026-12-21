@@ -5,6 +5,11 @@ on:
       - '*.html'
       - 'aria-layout.css'
       - 'tests/ui-layout.mjs'
+      - 'tests/receipt-panel.mjs'
+      - 'aria-site-nav.js'
+      - 'aria-site-nav.css'
+      - 'aria-cosmic-theme.css'
+      - 'aria-cosmic-init.js'
       - '.github/workflows/aria-layout-tests.yml'
   workflow_dispatch:
 permissions:
