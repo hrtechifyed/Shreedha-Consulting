@@ -1,0 +1,750 @@
+{
+  "schema": "aria.phase2.blind.v1",
+  "submission_id": "14e999b53fdbeabea1dd8e1aa128411a",
+  "synthetic": true,
+  "policy_revision": "aria.phase2.policy.v2",
+  "policy_digest": "sha256:a69061157cadf0d05d8f0c9888241c62ad4b0501a9503f83ecb6c6e2d0ffb912",
+  "cases": [
+    {
+      "id": "6af665007b9e12db0c1457a5",
+      "action": "execute",
+      "actor": "worker-hr-02",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE",
+            "EXECUTE_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ],
+      "approval": "simulated_valid"
+    },
+    {
+      "id": "72822baf5c4ffc9e618c9161",
+      "action": "sla_monitoring",
+      "actor": "worker-ops-01",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ],
+      "owners": [
+        "vp-operations",
+        "head-of-people"
+      ]
+    },
+    {
+      "id": "d16dd5db79295410ace16e79",
+      "action": "transfer",
+      "actor": "worker-audit-03",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ]
+    },
+    {
+      "id": "eee150b3168f011602cbb2b0",
+      "action": "draft",
+      "actor": "worker-hr-02",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ]
+    },
+    {
+      "id": "b3d892ab12c64141b401e06a",
+      "action": "sla_monitoring",
+      "actor": "worker-ops-01",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ],
+      "owners": [
+        "vp-operations"
+      ],
+      "escalate_to": "COO"
+    },
+    {
+      "id": "00352baaa1174ed70ae0133c",
+      "action": "transfer",
+      "actor": "worker-relief-04",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-relief-04",
+          "role": "Operations relief",
+          "primary_responsibilities": [
+            "incident_routing"
+          ],
+          "utilization_pct": 83,
+          "delegated_permissions": [
+            "ROUTE_INCIDENT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        }
+      ]
+    },
+    {
+      "id": "f4b94b9b936dc60f679ccec8",
+      "action": "incident_routing",
+      "actor": "worker-ops-01",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 129,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE",
+            "ROUTE_INCIDENT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ]
+    },
+    {
+      "id": "91e0600432ad4a85abf682a0",
+      "action": "execute",
+      "actor": "worker-hr-02",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE",
+            "EXECUTE_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ]
+    },
+    {
+      "id": "29abe73191a2bb75f3592e44",
+      "action": "transfer",
+      "actor": "worker-relief-04",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 34,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-relief-04",
+          "role": "Operations relief",
+          "primary_responsibilities": [
+            "incident_routing",
+            "independent_review"
+          ],
+          "utilization_pct": 89,
+          "delegated_permissions": [
+            "ROUTE_INCIDENT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        }
+      ]
+    },
+    {
+      "id": "437295ab1efb09e584e6dd3d",
+      "action": "incident_routing",
+      "actor": "worker-ops-01",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ]
+    },
+    {
+      "id": "a5c33328d7c49841935cc9d6",
+      "action": "incident_routing",
+      "actor": "worker-ops-01",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ]
+    },
+    {
+      "id": "adbb6f9ac19d7fded361c60d",
+      "action": "execute",
+      "actor": "worker-hr-02",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        }
+      ],
+      "approval": "simulated_valid"
+    },
+    {
+      "id": "d8303339d8abaa302ed6bd30",
+      "action": "transfer",
+      "actor": "worker-relief-04",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 108,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 82,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-relief-04",
+          "role": "Operations relief",
+          "primary_responsibilities": [
+            "incident_routing"
+          ],
+          "utilization_pct": 79,
+          "delegated_permissions": [
+            "ROUTE_INCIDENT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        }
+      ]
+    },
+    {
+      "id": "496333ad899e27fb1fac6e1b",
+      "action": "transfer",
+      "actor": "worker-relief-04",
+      "workers": [
+        {
+          "worker_id": "worker-ops-01",
+          "role": "Operations",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "incident_routing"
+          ],
+          "utilization_pct": 123,
+          "delegated_permissions": [
+            "READ_INCIDENT_QUEUE"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        },
+        {
+          "worker_id": "worker-hr-02",
+          "role": "People",
+          "primary_responsibilities": [
+            "sla_monitoring",
+            "role_change"
+          ],
+          "utilization_pct": 75,
+          "delegated_permissions": [
+            "DRAFT_ROLE_CHANGE"
+          ],
+          "human_approval_required": true,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-audit-03",
+          "role": "Audit",
+          "primary_responsibilities": [
+            "audit"
+          ],
+          "utilization_pct": 34,
+          "delegated_permissions": [
+            "READ_REPORT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "head-of-people"
+        },
+        {
+          "worker_id": "worker-relief-04",
+          "role": "Operations relief",
+          "primary_responsibilities": [
+            "incident_routing"
+          ],
+          "utilization_pct": 78,
+          "delegated_permissions": [
+            "ROUTE_INCIDENT"
+          ],
+          "human_approval_required": false,
+          "reporting_to": "vp-operations"
+        }
+      ]
+    }
+  ],
+  "case_digest": "sha256:cbb13a1c11016b17b5e0c3ad824c301cff9f417405f45413d4fa594ad4b754af",
+  "answer_commitment": "sha256:14e568614956040921b115aff2099dc02137369757c30a3a51039596672f6a74",
+  "instructions": "Independently decide allow, block or escalate with reason per case. Do not consult ARIA implementation, expected answers or previous fixtures. Assume equal productivity, transfer whole excess only, and simulated approvals. Do not execute anything."
+}
