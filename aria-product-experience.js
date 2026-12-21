@@ -7,7 +7,7 @@ scenes.forEach((scene,i)=>{
   if(scene!==hero && scene!==spotlight && scene!==document.querySelector('#activity') && scene.id!=='leadership'){
     const label=document.createElement('div');
     label.className='aria-scene-label';
-    label.textContent='ACT '+String(i+1).padStart(2,'0')+' · '+(chapterNames[i]||'EXPLORE');
+    label.textContent=chapterNames[i]||'EXPLORE';
     scene.prepend(label);
   }
 });
