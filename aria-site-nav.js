@@ -60,7 +60,16 @@
   document.body.classList.add('aria-global-enabled');
   document.body.prepend(nav);
   nav.querySelector('.aria-hud-shell').addEventListener('pointermove',event=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--hud-x',((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%')});
-  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='https://hrtechifyed.github.io/GrowwithHR-Version2/assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);footer.prepend(a)})};
+  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='https://hrtechifyed.github.io/GrowwithHR-Version2/assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);footer.prepend(a);
+    const content=footer.querySelector(':scope > .wrap, :scope > .container, :scope > .footer-inner')||footer;
+    content.classList.add('aria-footer-stack');
+    const title=content.querySelector('strong');
+    if(title&&/ARIA|Shreedha Consulting/i.test(title.textContent))title.textContent='ARIA · Shreedha Consulting';
+    const tagline=content.querySelector('p');
+    if(tagline&&/People|Technology|Growth/i.test(tagline.textContent))tagline.textContent='HRTechify — People • Technology • Growth';
+    const copyright=footer.querySelector('.aria-copyright-notice');
+    if(copyright)footer.insertBefore(a,copyright);else footer.append(a);
+  })};
   brandFooter();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
   const updateHeight=()=>{
