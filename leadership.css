@@ -114,3 +114,8 @@
 #leadership .ld-currency-note{font-size:10px;margin:7px 0 0;line-height:1.4}
 @media(max-width:700px){#leadership{padding:16px!important}#leadership .ld-slide{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-content:start!important}#leadership .ld-stage{margin:10px 0!important}#leadership h2{font-size:25px!important}#leadership .ld-big{font-size:43px!important}#leadership .ld-visual{padding:10px 12px!important}#leadership .ld-value-orbit{height:112px}#leadership .ld-agent-field{grid-template-columns:repeat(3,minmax(0,1fr))}#leadership .ld-chart{gap:6px!important}}
 @media(max-width:380px){#leadership .ld-header{font-size:10px}#leadership .ld-orbit-satellite{padding:5px}#leadership .ld-orbit-satellite strong{font-size:12px}}
+
+/* Only the active slide contributes to layout height; hidden slides previously
+   stretched the stage to the tallest slide, leaving large blank regions. */
+#leadership .ld-slide[aria-hidden="true"]{display:none!important}
+#leadership .ld-slide[aria-hidden="false"]{display:grid!important;opacity:1!important;visibility:visible!important;transform:none!important}
