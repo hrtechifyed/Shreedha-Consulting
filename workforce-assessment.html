@@ -37,6 +37,19 @@ function render(){
  const a=q('summary'),b=q('findings');a.replaceChildren();b.replaceChildren();q('raw').textContent='';
  let r;try{r=assessInput('Synthetic fixture '+q('fixture').value)}catch(e){a.append(element('p',e.message,'warn'));return}
  if(r.workers){
+ const dashboard=element('div','','grid');dashboard.setAttribute('aria-label','Executive decision overview');
+ const over=r.workers.filter(w=>w.capacity_state==='over_capacity').length;
+ const scope=r.workers.filter(w=>w.permission_check==='review_non_read_scope'||w.permission_check==='review_approval_scope').length;
+ for(const [label,value,explanation] of [
+  ['Fictional agents',r.workers.length,'Supplied fixture; not a live agent count'],
+  ['Over capacity',over,'Illustrative >100% utilization threshold'],
+  ['Potential overlaps',r.shared_responsibilities.length,'Shared wording; not proven duplicate work'],
+  ['Permissions to review',scope,'Claimed non-read access; no enforcement checked']
+ ]){const card=element('div','','card');card.append(element('strong',label),element('div',String(value),'metric'),element('small',explanation));dashboard.append(card)}
+ a.append(element('h2','Executive decision overview'),element('p','Illustrative indicators only. No verified savings, risk score, or workforce recommendation.','hint'),dashboard);
+ const decision=element('section');decision.append(element('h2','Recommended next decision'));
+ decision.append(element('p',over?'Review workload and service commitments before reallocating work.':r.shared_responsibilities.length?'Clarify ownership and handoffs before changing roles.':'Confirm permission boundaries and validate the supplied evidence before any changes.'));
+ decision.append(element('p','Decision owner: human leader. ARIA has not executed or approved changes.','hint'));a.append(decision);
  const grid=element('div','','grid');
  for(const w of r.workers){const card=element('div','','card');card.append(element('strong',w.worker_id),element('div',w.utilization_pct+'%',w.excess_pp?'metric warn':'metric'),element('small',w.capacity_state.replaceAll('_',' ')+' · '+(w.excess_pp?w.excess_pp+' percentage points above nominal capacity':w.headroom_pp+' percentage points below nominal capacity')),element('p',w.human_approval_required?'Human approval required':'No approval requirement supplied'));grid.append(card)}a.append(grid);
  b.append(element('h2','Leadership actions'));for(const f of r.findings)b.append(element('p',(f.worker_id||f.responsibility)+': '+f.action));
