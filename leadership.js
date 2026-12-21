@@ -128,7 +128,7 @@
     toggle.textContent = paused ? '▶ Play' : 'Ⅱ Pause';
     deck.querySelector('.ld-stage').setAttribute('aria-live', paused ? 'polite' : 'off');
     if (!paused && visible && !document.hidden) {
-      timer = setTimeout(() => show(current + 1), 8000);
+      timer = setTimeout(() => show(current + 1), 4000);
     }
   }
   function show(index) {
