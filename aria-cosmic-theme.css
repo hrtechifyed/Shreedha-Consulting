@@ -1,0 +1,34 @@
+/* ARIA Cosmic Console — shared visual language across public product pages.
+   Presentation only: preserves forms, calculations, links, and existing functionality. */
+:root{--cosmic-bg:#070e1c;--cosmic-panel:#111e34;--cosmic-panel2:#182944;--cosmic-ink:#f0f8ff;--cosmic-muted:#b7cedc;--cosmic-mint:#8cf9df;--cosmic-lilac:#c5b0ff;--cosmic-border:#72e9db55}
+html{background:var(--cosmic-bg);scroll-behavior:smooth}
+body.aria-cosmic{--bg:var(--cosmic-bg);--panel:var(--cosmic-panel);--ink:var(--cosmic-ink);--muted:var(--cosmic-muted);--line:#76b9c83d;--accent:#81ead8;--nav:#0b182a;color:var(--cosmic-ink);background:radial-gradient(ellipse at 88% 4%,#543b8c4a,transparent 37%),radial-gradient(ellipse at 6% 42%,#116a7660,transparent 42%),linear-gradient(180deg,#070e1c,#0b1830 52%,#070e1c)!important;min-height:100vh}
+body.aria-cosmic::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#86f3e908 1px,transparent 1px),linear-gradient(90deg,#86f3e908 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#0008,transparent 85%)}
+body.aria-cosmic :where(main,article){color:var(--cosmic-ink)}
+body.aria-cosmic :where(main h1,main h2,main h3,main h4){color:#f7fbff;text-wrap:balance}
+body.aria-cosmic :where(main p,main li,main label,main small){color:var(--cosmic-muted)}
+body.aria-cosmic :where(main a:not(.btn):not(.button),footer a){color:#9ef9e4}
+body.aria-cosmic :where(main section,main article,main .card,main .panel,main .tile,main .step,main .report-card,main .sample,main .box,main .result,main .feature,main .module){border-color:var(--cosmic-border)}
+body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .report-card,main .sample,main .feature,main .module){background:linear-gradient(145deg,#1b2d46e8,#101d33ed)!important;color:var(--cosmic-ink);border:1px solid var(--cosmic-border);border-radius:clamp(14px,1.7vw,22px);box-shadow:inset 0 1px #ffffff14,0 12px 40px #0003}
+body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature){transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature):hover{border-color:#8dfbe8a6;box-shadow:0 0 24px #62e4d21c,0 18px 48px #0005;transform:translateY(-3px)}
+body.aria-cosmic :where(main .eyebrow,main .kicker,main .tag,main .label){color:var(--cosmic-mint);letter-spacing:.09em}
+body.aria-cosmic :where(main input,main select,main textarea){background:#0c1a2e;color:#f5faff;border:1px solid #7be6db6b;border-radius:10px;min-height:42px}
+body.aria-cosmic :where(main input,main select,main textarea)::placeholder{color:#a5b8ca}
+body.aria-cosmic :where(main input,main select,main textarea):focus-visible{outline:2px solid var(--cosmic-mint);outline-offset:2px}
+body.aria-cosmic :where(main button,main .btn,main a.button){border-radius:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+body.aria-cosmic :where(main button,main .btn,main a.button):hover{box-shadow:0 0 18px #83f2db25}
+body.aria-cosmic :where(main button,main a,main summary):focus-visible{outline:3px solid #9ef9e4;outline-offset:3px}
+body.aria-cosmic :where(main table){border-collapse:separate;border-spacing:0;max-width:100%}
+body.aria-cosmic :where(main th){background:#1b3850;color:#f1fffd}
+body.aria-cosmic :where(main td){border-color:#6e9fb344}
+body.aria-cosmic :where(main details){border-color:#8be6db65}
+body.aria-cosmic footer{background:#071326e8;color:#b9d2de;border-top:1px solid #79e9d35c}
+body.aria-cosmic footer :where(p,small){color:#b9d2de}
+body.aria-cosmic .aria-cosmic-intro{display:flex;align-items:center;gap:12px;margin:20px 0 14px;max-width:max-content;padding:8px 13px;border:1px solid #79eddd72;border-radius:9px;background:#12384a8a;color:#adffed;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+body.aria-cosmic .aria-cosmic-intro::before{content:"✧";font-size:18px}
+body.aria-cosmic .aria-cosmic-intro::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,#85f4df,transparent)}
+body.aria-cosmic .aria-cosmic-separator{height:1px;margin:clamp(28px,5vw,60px) 0;background:linear-gradient(90deg,transparent,#88f5e78c,#bfa8ff66,transparent);border:0}
+@media(prefers-reduced-motion:no-preference){body.aria-cosmic .aria-cosmic-intro{animation:aria-cosmic-appear .7s ease-out both}@keyframes aria-cosmic-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
+@media(max-width:650px){body.aria-cosmic .aria-cosmic-intro{font-size:10px;letter-spacing:.06em}body.aria-cosmic :where(main .card,main .panel,main .tile,main .step){border-radius:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature){transition:none!important;transform:none!important}}
