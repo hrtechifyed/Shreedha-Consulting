@@ -157,3 +157,11 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
 @media(max-width:600px){#aria-global-nav{padding:6px!important}#aria-global-nav .aria-hud-shell{padding:8px 10px!important;border-radius:15px!important}#aria-global-nav .aria-global-links{justify-content:space-around!important;gap:4px!important}#aria-global-nav .aria-global-link{flex-direction:row!important;min-width:0!important;padding:7px 4px!important;font-size:12px!important}#aria-global-nav .aria-global-label{font-size:12px!important}#aria-global-nav .aria-contact-menu summary{padding:7px 4px!important;font-size:11px!important}}
 @media(max-width:370px){#aria-global-nav .aria-global-icon{display:none}#aria-global-nav .aria-global-link,#aria-global-nav .aria-global-label{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){#aria-global-nav .aria-global-link::after{transition:none!important}}
+
+/* Deliberate iconography, aligned with unboxed navigation. */
+#aria-global-nav .aria-global-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:#86eddb}
+#aria-global-nav .aria-global-icon svg{display:block;width:18px;height:18px;overflow:visible}
+#aria-global-nav .aria-global-link.aria-global-active .aria-global-icon,#aria-global-nav .aria-global-link:hover .aria-global-icon{color:#b5ffec}
+#aria-global-nav .aria-menu-symbol{display:inline-flex;align-items:center;justify-content:center;width:18px;margin-right:4px;color:#8ef3de;font-size:16px;font-weight:400}
+#aria-global-nav .aria-contact-menu:last-of-type .aria-menu-symbol{color:#9df8e0}
+@media(max-width:370px){#aria-global-nav .aria-global-icon{display:inline-flex!important;width:16px;flex-basis:16px}#aria-global-nav .aria-global-icon svg{width:15px;height:15px}#aria-global-nav .aria-menu-symbol{display:none}}
