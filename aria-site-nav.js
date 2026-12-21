@@ -69,6 +69,21 @@
     if(tagline&&/People|Technology|Growth/i.test(tagline.textContent))tagline.textContent='HRTechify — People • Technology • Growth';
     const copyright=footer.querySelector('.aria-copyright-notice');
     if(copyright)footer.insertBefore(a,copyright);else footer.append(a);
+    // Put helpful links last, with How ARIA works on its own highlighted row.
+    const linkRow=[...content.children].find(el=>el.tagName==='DIV'&&/Personal learning experiment/i.test(el.textContent));
+    if(linkRow){
+      linkRow.classList.add('aria-footer-links');
+      const how=[...linkRow.querySelectorAll('a')].find(el=>/How ARIA works/i.test(el.textContent));
+      const feature=how?document.createElement('div'):null;
+      if(feature){
+        feature.className='aria-footer-how-row';
+        how.classList.add('aria-footer-how-link');
+        how.textContent='✧ Discover how ARIA works';
+        feature.append(how);
+      }
+      footer.append(linkRow);
+      if(feature)footer.append(feature);
+    }
   })};
   brandFooter();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
