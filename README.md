@@ -8,6 +8,10 @@ See [ARIA.md](ARIA.md) for the scoring contract, telemetry schema and integratio
 
 Original HR consulting tools are available at [hr.html](hr.html) and [studio.html](studio.html). All services are free-first, with hosted inference subject to available free quotas.
 
+## HR leadership case library
+
+Explore [92 HR leadership situations across 23 HR topics](https://hrtechifyed.github.io/Shreedha-Consulting/hr-leadership-cases.html) in plain language, from workforce strategy and hiring to pay, employee relations, offboarding and responsible AI. Each fictional case contains a proposed next action, business impact and responsible human role. The original [100 AI agent technical cases](governance-lab.html) and identifiers remain separate and unchanged. No live AI call, login or employee records are needed for the case exercises. HR cases are review proposals, not legal advice, production policy or official automated tests.
+
 ## Collaborate on agent workforce governance
 
 ARIA welcomes small, scoped experiments in agent-role governance, synthetic telemetry evaluation, safe A2A interoperability and human-approved agent workflows. Read the [ARIA case study](https://github.com/hrtechifyed/hrtechifyed/blob/main/CASE-STUDY-ARIA.md), open a focused issue or [contact the founder](https://www.linkedin.com/in/anuragsinha1009/). Never share access tokens or production data. Public discovery does not imply live autonomous external-agent collaboration.

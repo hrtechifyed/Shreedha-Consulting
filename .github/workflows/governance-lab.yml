@@ -7,6 +7,10 @@ on:
       - "governance-lab.js"
       - "governance-lab.test.mjs"
       - "data/governance-cases.v1.json"
+      - "data/hr-leadership-cases.v1.json"
+      - "hr-leadership-cases.html"
+      - "hr-leadership-cases.js"
+      - "tests/hr-leadership-cases.test.mjs"
       - "GOVERNANCE-LAB.md"
       - ".github/ISSUE_TEMPLATE/governance-case.yml"
       - ".github/ISSUE_TEMPLATE/governance-challenge.yml"
@@ -20,6 +24,10 @@ on:
       - "governance-lab.js"
       - "governance-lab.test.mjs"
       - "data/governance-cases.v1.json"
+      - "data/hr-leadership-cases.v1.json"
+      - "hr-leadership-cases.html"
+      - "hr-leadership-cases.js"
+      - "tests/hr-leadership-cases.test.mjs"
       - "aria-site-nav.js"
       - "index.html"
 
@@ -36,6 +44,8 @@ jobs:
         with:
           node-version: "24"
       - name: Check browser script syntax
-        run: node --check governance-lab.js
-      - name: Validate 100 cases and submission boundaries
-        run: node --test governance-lab.test.mjs
+        run: |
+          node --check governance-lab.js
+          node --check hr-leadership-cases.js
+      - name: Validate 192 cases across both libraries and submission boundaries
+        run: node --test governance-lab.test.mjs tests/hr-leadership-cases.test.mjs

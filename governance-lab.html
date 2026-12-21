@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore 100 fictional AI workforce governance challenges, test your judgement, and propose new cases for ARIA by Shreedha Consulting.">
 <title>Governance Lab — ARIA by Shreedha Consulting</title>
-<link rel="stylesheet" href="aria-site-nav.css?v=20261221-hud8">
+<link rel="stylesheet" href="aria-site-nav.css?v=20261221-hr1">
 <style>
 :root{color-scheme:dark;--bg:#0c1427;--panel:#16243c;--line:#48617d;--muted:#c6d7e8;--mint:#9df3dc;--gold:#ffe3a8;--ink:#f7fbff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#302a62 0,transparent 46%),radial-gradient(ellipse at 4% 50%,#124a48 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
@@ -26,26 +26,26 @@ footer{border-top:1px solid #506380;text-align:center;color:#cfdaeb;padding:32px
 @media(max-width:630px){main{padding-top:26px}.metrics{grid-template-columns:repeat(2,1fr)}#case-list{grid-template-columns:1fr}.toolbox{grid-template-columns:1fr}.toolbox label:first-child{grid-column:auto}.hero-actions .btn{width:100%}.detail-top{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
-<script defer src="aria-site-nav.js?v=20261221-brand7"></script>
+<script defer src="aria-site-nav.js?v=20261221-hr1"></script>
 <script defer src="governance-lab.js?v=1"></script>
 </head>
 <body>
 <main id="aria-main-content">
   <section class="hero">
     <div class="eyebrow">ARIA by Shreedha Consulting · Community Governance Lab</div>
-    <h1>When AI agents do the work, who makes the right call?</h1>
-    <p class="lead">Explore fictional workplace dilemmas for AI agents. Decide what you would do, then compare your judgement with ARIA's proposed answer. Help improve the cases by sharing your own ideas.</p>
-    <div class="hero-actions"><a class="btn primary" href="#library">Explore the cases</a><a class="btn secondary" href="https://github.com/hrtechifyed/Shreedha-Consulting/issues/new?template=governance-case.yml" target="_blank" rel="noopener noreferrer">Suggest a case on GitHub ↗</a></div>
+    <h1>Who should decide when AI agents do the work?</h1>
+    <p class="lead">Explore the original 100 AI agent cases. These focus on how digital assistants share work, manage access and remain accountable. For everyday HR situations, start with the dedicated HR leadership collection.</p>
+    <div class="hero-actions"><a class="btn primary" href="hr-leadership-cases.html">Explore 92 HR leadership cases</a><a class="btn secondary" href="#library">Browse AI agent technical cases</a><a class="btn secondary" href="https://github.com/hrtechifyed/Shreedha-Consulting/issues/new?template=governance-case.yml" target="_blank" rel="noopener noreferrer">Suggest a case on GitHub ↗</a></div>
     <div class="notice"><strong>Learning and review, not certification.</strong> All cases use fictional information. The answers are provisional review baselines—not established best practice or independently verified decisions. No real agent permissions or actions are changed. Public contributions are reviewed before publication.</div>
     <div class="metrics" aria-label="Case library overview"><div class="metric"><strong id="count-total">100</strong><span>Fictional cases</span></div><div class="metric"><strong>9</strong><span>Governance themes</span></div><div class="metric"><strong>12</strong><span>Existing Phase 2 fixtures</span></div><div class="metric"><strong>88</strong><span>New review proposals</span></div></div>
   </section>
   <section id="library" class="section" aria-labelledby="library-title">
     <div class="eyebrow">01 / Discover</div><h2 id="library-title">Explore the case library</h2>
-    <p>Choose a category or search a question. Each case has a permanent unique ID and one main theme. Similar-looking cases intentionally test different boundaries, such as 82% versus 83% utilization.</p>
+    <p>Choose a topic or search for a question. Some cases deliberately use similar numbers to show how a small change affects a decision.</p>
     <div class="toolbox">
       <label>Search cases<input id="case-search" type="search" placeholder="e.g. approval, auditor, workload" autocomplete="off"></label>
-      <label>Governance theme<select id="case-category"><option value="">All nine themes</option></select></label>
-      <label>Case origin<select id="case-status"><option value="">All cases</option><option value="existing">Existing Phase 2 fixture</option><option value="new">New proposal</option></select></label>
+      <label>AI agent topic<select id="case-category"><option value="">All topics</option></select></label>
+      <label>Case origin<select id="case-status"><option value="">All cases</option><option value="existing">Existing technical example</option><option value="new">Suggested case</option></select></label>
     </div>
     <div id="status" role="status" aria-live="polite">Loading cases…</div>
     <div id="case-list"></div><div id="empty" hidden>No matches. Try a shorter search or another category.</div>
@@ -55,7 +55,7 @@ footer{border-top:1px solid #506380;text-align:center;color:#cfdaeb;padding:32px
       <h3 id="detail-heading"></h3><p id="detail-category"></p>
       <div class="callout"><strong>Your decision:</strong> If you were responsible for this digital workforce, what should happen?</div>
       <div class="choices" id="decision-choices" role="group" aria-label="Choose your decision">
-        <button type="button" data-choice="allow" aria-pressed="false">Allow</button><button type="button" data-choice="block" aria-pressed="false">Block</button><button type="button" data-choice="escalate" aria-pressed="false">Escalate</button><button type="button" data-choice="hold" aria-pressed="false">Hold for evidence</button>
+        <button type="button" data-choice="allow" aria-pressed="false">Allow</button><button type="button" data-choice="block" aria-pressed="false">Stop</button><button type="button" data-choice="escalate" aria-pressed="false">Ask a leader</button><button type="button" data-choice="hold" aria-pressed="false">Check more information</button>
       </div>
       <div id="feedback" class="feedback" hidden aria-live="polite"></div>
       <div class="actions"><a class="btn secondary" id="challenge-link" href="https://github.com/hrtechifyed/Shreedha-Consulting/issues/new?template=governance-challenge.yml" target="_blank" rel="noopener noreferrer">Challenge this decision on GitHub ↗</a><button type="button" id="copy-case-link">Copy case link</button></div>
