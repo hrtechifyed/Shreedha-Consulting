@@ -7,7 +7,7 @@ export async function testReceiptPanel(browser, widths) {
     page.setDefaultTimeout(5000);
     const files = ['workforce-assessment.html','receipt-panel.mjs','receipt-check.mjs',
       'receipt-sample.mjs','receipt-public.mjs','cloudflare-worker/src/workforce.mjs',
-      'aria-cosmic-theme.css','aria-cosmic-init.js','aria-site-nav.css','aria-site-nav.js'];
+      'aria-cosmic-theme.css','aria-cosmic-init.js','aria-site-nav.css','aria-site-nav.js','assets/hrtechify-logo.png'];
     const unexpected = [];
     await page.route('**/*',async route=>{
       const url = new URL(route.request().url());
@@ -17,7 +17,7 @@ export async function testReceiptPanel(browser, widths) {
         return route.abort();
       }
       return route.fulfill({body:await readFile(new URL('../'+path,import.meta.url)),
-        contentType:path.endsWith('.html')?'text/html; charset=utf-8':path.endsWith('.css')?'text/css':'text/javascript'});
+        contentType:path.endsWith('.png')?'image/png':path.endsWith('.html')?'text/html; charset=utf-8':path.endsWith('.css')?'text/css':'text/javascript'});
     });
     try {
       await page.goto('https://aria.invalid/workforce-assessment.html');

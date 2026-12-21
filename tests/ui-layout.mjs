@@ -86,6 +86,8 @@ for(const width of widths){
 try {
   const {testReceiptPanel} = await import('./receipt-panel.mjs');
   await testReceiptPanel(browser, widths);
+  const {testGovernanceLab} = await import('./governance-lab-browser.mjs');
+  await testGovernanceLab(browser,widths);
 } finally { await browser.close(); }
 if(failed){console.error(failed+' layout check(s) failed');process.exit(1);}
 console.log('All ARIA pages passed horizontal-overflow checks across desktop, tablet and mobile.');
