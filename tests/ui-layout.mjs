@@ -88,6 +88,8 @@ try {
   await testReceiptPanel(browser, widths);
   const {testGovernanceLab} = await import('./governance-lab-browser.mjs');
   await testGovernanceLab(browser,widths);
+  const {testHRLeadership} = await import('./hr-leadership-browser.mjs');
+  await testHRLeadership(browser,widths);
 } finally { await browser.close(); }
 if(failed){console.error(failed+' layout check(s) failed');process.exit(1);}
 console.log('All ARIA pages passed horizontal-overflow checks across desktop, tablet and mobile.');

@@ -10,6 +10,10 @@ The [public Governance Lab](governance-lab.html) displays 100 fictional governan
 
 **Crucial status distinction:** 12 cases correspond to implemented fixtures in [Phase 2 PR #9](https://github.com/hrtechifyed/Shreedha-Consulting/pull/9); they are not independently validated governance judgements. The other 88 cases are *proposed* and not executed by the Phase 2 engine. Every entry has `official_test: false` until separately reviewed and promoted. Do not equate a matching answer with external validation. `Hold` is a proposed fourth review outcome; the Phase 2 decision interface currently supports only Allow, Block and Escalate.
 
+## HR leadership collection
+
+The [HR leadership case library](hr-leadership-cases.html) adds 92 fictional cases across 23 domains to the original separate 100-case technical catalogue. It uses `data/hr-leadership-cases.v1.json`. Stable IDs use `ARIA-HR-<TOPIC>-NNNN` and do not overlap the original IDs. Each case presents a named HR situation, an explicit AI-assisted proposal, suggested next decision (proceed with safeguards / check more information / ask the responsible leader / stop the proposed action), concrete next steps, business impact and a human decision owner. Every entry is `proposed_for_review` with `official_test:false`. The collection is educational, not jurisdiction-specific legal advice, a validated policy engine, a system for scoring employees or an automated execution capability. No real employee records, private information or external AI calls are used. The same review and contributor moderation process applies. Independent methodology review is still required.
+
 ## Stable case identifiers
 
 - Permanent public IDs have format `ARIA-<CATEGORY>-NNNN`, with four digits starting at `0001` for each category.

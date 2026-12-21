@@ -220,3 +220,7 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
   #aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary{font-size:11px!important;min-height:38px!important;padding:6px 3px!important;gap:2px!important}
   #aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary .aria-menu-symbol{font-size:13px!important;margin-right:1px!important}
 }
+
+/* Keep the longer learning/technical menu usable on small screens and short windows. */
+#aria-global-nav .aria-hud-shell > details.aria-contact-menu > .aria-contact-panel{max-height:calc(100dvh - var(--aria-fixed-nav-height,100px) - 24px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:600px){#aria-global-nav .aria-hud-shell > details.aria-more-menu > .aria-contact-panel{position:fixed!important;top:calc(var(--aria-fixed-nav-height,110px) + 3px)!important;right:12px!important;left:12px!important;width:auto!important;max-height:calc(100dvh - var(--aria-fixed-nav-height,110px) - 20px)}}
