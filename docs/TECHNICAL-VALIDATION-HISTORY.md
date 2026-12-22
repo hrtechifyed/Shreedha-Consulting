@@ -88,3 +88,11 @@ The reviewer reported an AI-assisted offline review using only the case package,
 ## 22 December 2026 (IST) — one-shot external public Echo demo
 
 [Run 50949851292](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50949851292) at source commit `eb1b263969be3a973af66617cdc215b747ec6ac2` succeeded. Founder explicitly authorized one public-demo compatibility request to the documented A2A Inspector Echo Agent, which advertises v0.2.5 and temporary task state, separately from Phase 3. ARIA's existing guarded HTTPS transport sent one synthetic greeting containing a random challenge. HTTP 200, JSON-RPC ID matched, task completed, exact echo artifact matched, 396 request bytes and 864 response bytes, elapsed 1.085 seconds. The per-consent tag was atomically consumed; no retries, no credentials sent to demo, no paid services activated. [Redacted result](../outreach/echo-demo-result.json). This establishes external service round-trip compatibility with the public demo, not formal v0.3.0 interoperability, verified agent identity, or autonomous reasoning. Formal Phase 3 counts and allowlist remain unchanged.
+
+## 22 December 2026 — Agent Link open review with the new answer key withheld
+
+For the same Phase 2 submission above, all 14 unique IDs and labels matched the preserved answer key (six allow, seven block, one escalate). The submitted case digest matches the key. I recomputed the answer commitment and checked the policy digest. This comparison used the submitted labels and private key, without independently rebuilding the case array in this round.
+
+The maintainer’s coding assistant disclosed exposure to the earlier 12 cases and answers. It reported using only the new case JSON and a separate Python table, without ARIA execution. Two read-only inputs coincide after removing IDs. Agreement measures consistency with the frozen labels, not 14 distinct tests or proof of policy quality. The blind review remains 10/14.
+
+The [new open challenge](WORKFORCE-INTELLIGENCE.md#open-challenge-for-the-second-prototype) tests a separate simulator revision. Neither earlier score validates this revision. Independent results are pending. No live enforcement, signature check or ledger publication.

@@ -1,5 +1,5 @@
 // © 2026 HRTechify. See COPYRIGHT.md. Offline advisory model; not Phase 2 policy.
-export const policyRevision='aria.workforce.intelligence.prototype.v1';
+export const policyRevision='aria.workforce.intelligence.prototype.v2';
 export const scopes={monitor:'READ_INCIDENT_QUEUE',route:'ROUTE_INCIDENT',draft:'DRAFT_ROLE_CHANGE',execute:'EXECUTE_ROLE_CHANGE'};
 const finite=(v,min=0)=>typeof v==='number'&&Number.isFinite(v)&&v>=min;
 export function utilization(load,capacity,reserve=0){
@@ -9,10 +9,33 @@ export function utilization(load,capacity,reserve=0){
  const band=pct<60?'potentially spare':pct<85?'healthy':pct<=100?'near capacity':pct<=120?'over capacity':'critically over capacity';
  return {effective,pct,band,headroom:Math.max(0,effective-load),excess:Math.max(0,load-effective)};
 }
+// One fictional assignment for one assignee and action. Each grant change
+// advances the revision, including a re-grant of the same permission.
+export function recheckGrant(events){
+ if(!Array.isArray(events)||events.at(-1)!=='dispatch')throw Error('End the history with dispatch.');
+ let revision=0, active=false, queued=null;
+ for(const [i,event] of events.entries()){
+  if(event==='grant'||event==='revoke'){
+   active=event==='grant';
+   revision++;
+  }else if(event==='queue'&&!queued){
+   queued={revision,active};
+  }else if(event==='dispatch'&&queued&&i===events.length-1){
+   const status=!queued.active?'No grant at enqueue':!active?'Revoked while queued':
+    queued.revision!==revision?'Grant changed while queued':'Grant unchanged';
+   return {queued,dispatch:{revision,active},status,valid:queued.active&&active&&queued.revision===revision};
+  }else throw Error('Expected one queue followed by one dispatch and only grant or revoke changes.');
+ }
+}
+function independent(worker){
+ const duties=worker.primary_responsibilities===undefined?[]:worker.primary_responsibilities;
+ if(!Array.isArray(duties)||duties.some(d=>typeof d!=='string'||!d.trim()))throw Error('Use a list of named duties.');
+ return worker.independent&&!duties.some(d=>['audit','independent_review'].includes(d.trim().toLowerCase().replace(/[ -]+/g,'_')));
+}
 const actorGate=(worker,scope)=>{
  if(!worker.authorized)return 'Required '+scope+' delegation is missing.';
  if(!worker.qualified)return 'Capability or named responsibility is missing.';
- if(!worker.independent)return 'This assignment conflicts with independent review.';
+ if(!independent(worker))return 'This assignment conflicts with independent review.';
  return null;
 };
 export function evaluateAssignment(input){
@@ -22,12 +45,28 @@ export function evaluateAssignment(input){
  const current=utilization(source.load,source.capacity,source.reserve),other=utilization(alternate.load,alternate.capacity,alternate.reserve);
  if(mode==='transfer'&&demand>source.load)throw Error('Existing work to transfer cannot exceed the current agent’s committed workload.');
  const proposedSource=utilization(source.load+(mode==='new'?demand:0),source.capacity,source.reserve);
- const proposedAlternate=utilization(alternate.load+demand,alternate.capacity,alternate.reserve);
- const result=(authorization,decision,reason,nextAction,checks)=>({policyRevision,authorization,decision,reason,nextAction,current,other,proposedSource,proposedAlternate,checks,executed:false});
+ const {transferMode='whole',grantEvents}=input;
+ if(!['whole','partial','prohibited'].includes(transferMode))throw Error('Unknown transfer mode.');
+ const grant=grantEvents===undefined?null:recheckGrant(grantEvents);
+ const maySplit=mode==='transfer'&&transferMode==='partial'&&action==='route';
+ const amount=maySplit?Math.min(other.headroom,demand):demand;
+ const proposedAlternate=utilization(alternate.load+amount,alternate.capacity,alternate.reserve);
+ const result=(authorization,decision,reason,nextAction,checks)=>{
+  const moved=decision==='DELEGATE'?amount:0;
+  const transfer={mode:transferMode,moved,remaining:demand-moved,
+   sourceAfter:mode==='transfer'?source.load-moved:source.load,alternateAfter:alternate.load+moved};
+  return {policyRevision,grant,transfer,authorization,decision,reason,nextAction,current,other,proposedSource,proposedAlternate,checks,executed:false};
+ };
  const checks=[];
  const sourceFailure=actorGate(source,scopes[action]),altFailure=actorGate(alternate,scopes[action]);
  const selected=mode==='transfer'?alternate:source;
- checks.push({name:'Selected assignee authority & capability',pass:selected.authorized&&selected.qualified},{name:'Selected assignee independent review',pass:selected.independent});
+ checks.push({name:'Selected assignee authority & capability',pass:selected.authorized&&selected.qualified},{name:'Selected assignee independent review',pass:independent(selected)});
+ if(grant){
+  checks.push({name:grant.status+' (revision '+grant.queued.revision+' → '+grant.dispatch.revision+')',pass:grant.valid});
+  if(!grant.valid)return result('blocked','BLOCK',grant.status+'.','Check current permission and queue a fresh assignment.',checks);
+ }
+ if(mode==='transfer'&&transferMode==='prohibited')return result('blocked','BLOCK','Transfer is prohibited.','Keep the work with its owner and escalate capacity needs.',checks);
+ if(mode==='transfer'&&transferMode==='partial'&&!maySplit)return result('blocked','BLOCK','Only divisible incident routing batches may be split.','Use whole transfer for this action.',checks);
  // Explicitly distinguish prohibition of an assignment from resolution of the business task.
  if(sourceFailure&&mode==='new')return result('blocked','BLOCK',sourceFailure,'Find an eligible actor; do not execute this assignment.',checks);
  if(mode==='transfer'&&altFailure)return result('blocked','BLOCK',altFailure,'Escalate for a different recipient; keep independent duties separate.',[...checks,{name:'Recipient eligible',pass:false}]);
@@ -43,7 +82,12 @@ export function evaluateAssignment(input){
   return result('permitted in model','ALLOW','The current actor meets all gates and has modeled capacity.','Recheck current claims at dispatch.',checks);
  }
  const auth='permitted in model';
- checks.push({name:'Capacity for current assignment',pass:mode==='new'?false:proposedSource.pct<=100},{name:'Comparable work estimates',pass:comparable},{name:'Recipient eligible',pass:!altFailure},{name:'Recipient capacity',pass:proposedAlternate.pct<=100});
+ checks.push({name:'Capacity for current assignment',pass:mode==='new'?false:proposedSource.pct<=100},{name:'Comparable work estimates',pass:comparable},{name:'Recipient eligible',pass:!altFailure},{name:'Recipient capacity',pass:amount>0&&proposedAlternate.pct<=100});
+ if(transferMode==='prohibited')return result(auth,deadlineAllowsQueue?'QUEUE':'ESCALATE','Transfer is prohibited and the selected agent lacks capacity.','Keep ownership and review the deadline.',checks);
+ if(!amount)return result(auth,'BLOCK','No spare capacity for a partial transfer.','Seek another recipient.',checks);
+ if(comparable&&!altFailure&&proposedAlternate.pct<=100&&amount<demand)return result(auth,'DELEGATE',
+  'Propose moving '+amount+' of '+demand+' units. '+(demand-amount)+' remain assigned to the source.',
+  'Confirm transfer authority and recheck both loads. Escalate any remaining overload.',checks);
  if(comparable&&!altFailure&&proposedAlternate.pct<=100)return result(auth,'DELEGATE','The whole task fits an eligible alternate without breaching its modeled capacity.','Propose reassignment; confirm transfer authority and recheck at dispatch.',checks);
  if(mode==='transfer')return result(auth,'BLOCK',!comparable?'Work estimates are not comparable.':proposedAlternate.pct>100?'The whole transfer would exceed recipient capacity.':'The recipient is ineligible.','Do not transfer; seek a qualified alternative or revise the plan.',checks);
  if(!comparable)return result(auth,'ESCALATE','Authority remains active but capacity estimates cannot be compared.','Validate demand and effective capacity before reassigning.',checks);

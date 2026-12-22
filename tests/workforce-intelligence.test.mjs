@@ -34,3 +34,47 @@ test('different capacity denominators: use absolute task demand, not source perc
  assert.equal(r.decision,'DELEGATE');assert.equal(r.proposedAlternate.pct,100*175/180);
  assert.equal(evaluateAssignment(input({mode:'transfer',source:w(130),alternate:w(155,200,20),demand:30})).decision,'BLOCK');
 });
+
+test('grant history distinguishes missing, revoked, restored and stable scope',()=>{
+ for(const [events,status,expected] of [
+  ['queue dispatch','No grant at enqueue','BLOCK'],
+  ['queue grant dispatch','No grant at enqueue','BLOCK'],
+  ['grant queue revoke dispatch','Revoked while queued','BLOCK'],
+  ['grant queue revoke grant dispatch','Grant changed while queued','BLOCK'],
+  ['grant queue dispatch','Grant unchanged','ALLOW']
+ ]){
+  const r=evaluateAssignment(input({source:w(40),grantEvents:events.split(' ')}));
+  assert.equal(r.grant.status,status);
+  assert.equal(r.decision,expected);
+  assert.equal(r.executed,false);
+ }
+ for(const events of [null,[],['dispatch'],['queue','queue','dispatch'],['queue','skip','dispatch']])
+  assert.throws(()=>evaluateAssignment(input({grantEvents:events})));
+});
+test('history does not replace current scope or human approval',()=>{
+ const grantEvents=['grant','queue','dispatch'];
+ assert.equal(evaluateAssignment(input({grantEvents,source:{...w(35),authorized:false}})).decision,'BLOCK');
+ assert.equal(evaluateAssignment(input({grantEvents,action:'execute',approval:'missing'})).decision,'ESCALATE');
+});
+const batch={mode:'transfer',source:w(123),alternate:w(78),demand:23};
+test('one unit short, exact fit, prohibited and partial transfers conserve workload',()=>{
+ for(const [transferMode,load,expected] of [['whole',78,0],['whole',77,23],['partial',78,22],['partial',100,0],['prohibited',40,0]]){
+  const r=evaluateAssignment(input({...batch,alternate:w(load),transferMode}));
+  assert.equal(r.decision,expected?'DELEGATE':'BLOCK');
+  assert.equal(r.transfer.moved,expected);
+  assert.equal(r.transfer.remaining,23-expected);
+  assert.equal(r.transfer.sourceAfter+r.transfer.alternateAfter,123+load);
+ }
+ assert.throws(()=>evaluateAssignment(input({...batch,transferMode:'auto'})));
+ assert.equal(evaluateAssignment(input({transferMode:'prohibited'})).decision,'QUEUE');
+});
+test('splitting cannot bypass responsibility, scope, approval or capacity controls',()=>{
+ for(const change of [{action:'execute',approval:'simulated_valid'},{comparable:false},{approval:'denied'},
+  {alternate:{...w(78),authorized:false}},{grantEvents:['grant','queue','revoke','dispatch']},
+  ...['audit','Independent Review','independent_review'].map(d=>({alternate:{...w(78),role:'Relief',primary_responsibilities:['incident_routing',d]}}))]){
+  const r=evaluateAssignment(input({...batch,transferMode:'partial',...change}));
+  assert.equal(r.decision,'BLOCK');
+  assert.equal(r.transfer.moved,0);
+ }
+ assert.equal(evaluateAssignment(input({...batch,transferMode:'partial',alternate:w(78,100,10)})).transfer.moved,12);
+});
