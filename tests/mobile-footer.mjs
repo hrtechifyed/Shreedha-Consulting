@@ -3,10 +3,13 @@ import { readdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {startSite,localOnly} from './local-site-server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pages = (await readdir(root)).filter(name => name.endsWith('.html')).sort();
 let checked = 0;
+const site=await startSite(root);
+try {
 // Mobile browser mode is important: desktop viewport tests can hide a zoom-out
 // caused by an oversized intrinsic image. WebKit covers the iOS rendering engine.
 for (const engine of [chromium, webkit]) {
@@ -15,14 +18,15 @@ for (const engine of [chromium, webkit]) {
     for (const width of [320, 375, 390, 430]) {
       const page = await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,reducedMotion:'reduce'});
       // This check is exclusively local; never call remote APIs or agents.
-      await page.route(/^https?:\/\//, route => route.abort());
+      await localOnly(page,site.origin);
       try {
         const targets = width === 375 || width === 390 ? pages : ['index.html','guided-tour.html'];
         for (const name of targets) {
-          await page.goto(pathToFileURL(path.join(root,name)).href,{waitUntil:'domcontentloaded',timeout:15000});
+          await page.goto(site.origin+'/'+name,{waitUntil:'domcontentloaded',timeout:15000});
           const logo=page.locator('footer .aria-footer-hrtechify-logo');
           await logo.scrollIntoViewIfNeeded({timeout:5000});
-          await logo.locator('img').evaluate(img=>img.decode());
+          await logo.locator('img').evaluate(img=>{img.loading='eager'});
+          await page.waitForFunction(()=>{const img=document.querySelector('footer .aria-footer-hrtechify-logo img');return img?.complete&&img.naturalWidth>0},null,{timeout:5000});
           const result=await logo.evaluate(el=>{
             const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height}};
             const footer=el.closest('footer'),img=el.querySelector('img');
@@ -44,3 +48,4 @@ for (const engine of [chromium, webkit]) {
   } finally { await browser.close(); }
 }
 console.log('Mobile footer checks passed: '+checked);
+} finally { await site.close(); }

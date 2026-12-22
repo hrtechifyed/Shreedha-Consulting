@@ -5,6 +5,8 @@ on:
       - '*.html'
       - '*.css'
       - '*.js'
+      - 'aria-*.mjs'
+      - 'tests/aria-roi.test.mjs'
       - 'tests/aria-site-regression.test.mjs'
       - 'tests/aria-workforce-contract.test.mjs'
       - 'cloudflare-worker/src/workforce.mjs'
@@ -22,4 +24,4 @@ jobs:
         with:
           node-version: '24'
       - name: Validate site assets, scripts and design consistency
-        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs
+        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs

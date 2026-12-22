@@ -1,0 +1,62 @@
+// Local, user-confirmed seven-field assessment; no network I/O or persistence.
+import {assessInput} from './cloudflare-worker/src/workforce.mjs';
+const $=id=>document.getElementById(id), form=$('agent-form'), list=$('agents'), review=$('case-review'), report=$('executive-report');
+let approvedInput=null,counter=0;
+const example=[
+ {worker_id:'research-01',role:'Research coordinator',primary_responsibilities:['research','quality review'],utilization_pct:110,delegated_permissions:['READ_QUEUE'],human_approval_required:false,reporting_to:'operations lead'},
+ {worker_id:'service-02',role:'Service coordinator',primary_responsibilities:['request routing','quality review'],utilization_pct:75,delegated_permissions:['READ_QUEUE','DRAFT_CHANGE'],human_approval_required:true,reporting_to:'service lead'},
+ {worker_id:'review-03',role:'Independent reviewer',primary_responsibilities:['audit check'],utilization_pct:30,delegated_permissions:['READ_REPORT'],human_approval_required:false,reporting_to:'audit lead'}];
+function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function invalidate(){approvedInput=null;review.hidden=true;report.hidden=true;$('confirm-check').checked=false;$('report-output').replaceChildren();}
+function field(label,name,value,kind='text'){
+ const l=node('label',label),i=kind==='select'?node('select'):node('input');i.name=name;i.required=true;i.autocomplete='off';if(kind==='select'){for(const [v,t] of [['','Choose yes or no'],['yes','Yes'],['no','No']]){const o=node('option',t);o.value=v;i.append(o)}}else{i.type=kind;if(kind==='number'){i.min='0';i.max='10000';i.step='any'}else i.maxLength=160;}i.value=value??'';l.append(i);return l;
+}
+function add(data={}){
+ if(list.children.length>=30){$('case-error').textContent='Maximum 30 agents per assessment.';return}
+ const f=node('fieldset');f.dataset.agent=String(++counter);const legend=node('legend','Agent '+list.children.length+'');f.append(legend);
+ const inputs=node('div',undefined,'worker-fields');
+ inputs.append(field('Anonymized agent ID','worker_id',data.worker_id),field('Role','role',data.role),field('Responsibilities (comma-separated)','primary_responsibilities',data.primary_responsibilities?.join(', ')),field('Utilization (%)','utilization_pct',data.utilization_pct,'number'),field('Delegated permissions (comma-separated, or NONE confirmed)','delegated_permissions',data.delegated_permissions?data.delegated_permissions.join(', ')||'NONE':''),field('Human approval required?','human_approval_required',typeof data.human_approval_required==='boolean'?(data.human_approval_required?'yes':'no'):'','select'),field('Reporting role / accountable leader','reporting_to',data.reporting_to));
+ const remove=node('button','Remove agent','leader-action secondary');remove.type='button';remove.addEventListener('click',()=>{if(list.children.length<=1){$('case-error').textContent='Keep at least one agent.';return}f.remove();renumber();invalidate()});
+ f.append(inputs,remove);list.append(f);renumber();invalidate();
+}
+function renumber(){[...list.children].forEach((f,i)=>{f.querySelector('legend').textContent='Agent '+(i+1)});}
+function reset(rows){list.replaceChildren();counter=0;for(const row of rows)add(row);$('case-error').textContent='';invalidate();}
+function split(s){return s.split(',').map(x=>x.trim());}
+function gather(){
+ if(!form.checkValidity())throw Error('Complete the required fields. Unknown approval or utilization cannot be assumed.');
+ return [...list.querySelectorAll('fieldset')].map(f=>{
+  const val=k=>f.querySelector('[name="'+k+'"]').value.trim();
+  const perm=val('delegated_permissions');
+  if(!perm)throw Error('Enter permissions or NONE if you confirmed no permissions are claimed.');
+  return {worker_id:val('worker_id'),role:val('role'),primary_responsibilities:split(val('primary_responsibilities')),utilization_pct:f.querySelector('[name=utilization_pct]').valueAsNumber,delegated_permissions:perm.toUpperCase()==='NONE'?[]:split(perm),human_approval_required:val('human_approval_required')==='yes',reporting_to:val('reporting_to')};
+ });
+}
+function reviewInputs(e){
+ e.preventDefault();invalidate();$('case-error').textContent='';
+ try{
+  const rows=gather(),json=JSON.stringify(rows);
+  assessInput('Synthetic fixture '+json); // validate against the existing engine, without displaying decisions.
+  approvedInput=json;
+  $('review-cards').replaceChildren();
+  for(const r of rows){const c=node('article',undefined,'leader-card');c.append(node('h3',r.worker_id+' · '+r.role),node('p','Duties: '+r.primary_responsibilities.join(', ')),node('p','Utilization: '+r.utilization_pct+'%'),node('p','Permissions: '+(r.delegated_permissions.join(', ')||'None claimed')),node('p','Human approval: '+(r.human_approval_required?'required':'not required in supplied data')),node('p','Reports to: '+r.reporting_to));$('review-cards').append(c)}
+  $('review-json').textContent=JSON.stringify(rows,null,2);review.hidden=false;$('review-heading').focus();
+ }catch(err){$('case-error').textContent=err.message}
+}
+function render(r){
+ const out=$('report-output');out.replaceChildren();const m=node('div',undefined,'leader-metrics');
+ const over=r.workers.filter(w=>w.capacity_state==='over_capacity').length,low=r.workers.filter(w=>w.capacity_state==='low_utilization').length,within=r.workers.length-over-low;
+ for(const [name,value] of [['Agents supplied',r.workers.length],['Within illustrative band',within],['Over capacity',over],['Low utilization',low],['Shared responsibility groups',r.shared_responsibilities.length],['Permissions needing review',r.workers.filter(w=>w.permission_check!=='read_only_claims'||w.human_approval_required).length]]){
+  const c=node('div',undefined,'leader-card');c.append(node('small',name),node('strong',String(value),'metric'));m.append(c)
+ }
+ out.append(m,node('h3','Capacity by agent'));
+ const cards=node('div',undefined,'leader-grid');
+ for(const w of r.workers){const c=node('div',undefined,'leader-card'),band=node('div',undefined,'leader-bar'),bar=node('span');bar.style.width=Math.min(100,w.utilization_pct)+'%';bar.style.background=w.capacity_state==='over_capacity'?'#d96565':w.capacity_state==='low_utilization'?'#dfab47':'#2c9d84';band.setAttribute('aria-hidden','true');band.append(bar);c.append(node('h3',w.worker_id),node('strong',w.utilization_pct+'%','metric'),band,node('p',w.capacity_state.replaceAll('_',' ')),node('p','Permission check: '+w.permission_check.replaceAll('_',' ')));cards.append(c)}
+ out.append(cards,node('h3','Recommended leadership actions'));
+ const actions=node('ul');for(const f of r.findings)actions.append(node('li',(f.priority==='high'?'High: ':'Review: ')+(f.worker_id||f.responsibility)+' — '+f.action));if(!r.findings.length)actions.append(node('li','No findings under these illustrative checks; independently verify inputs and controls.'));out.append(actions,node('h3','Methodology and limitations'));
+ const limits=node('ul');for(const line of r.limitations)limits.append(node('li',line));out.append(limits,node('p','Evidence: '+r.evidence_status.replaceAll('_',' ')+'. Actions taken: '+r.actions_taken.length+'. Human leadership owns all actual decisions.','leader-note'));
+ report.hidden=false;$('report-heading').focus();
+}
+form.addEventListener('submit',reviewInputs);form.addEventListener('input',invalidate);
+$('add-agent').addEventListener('click',()=>add());$('example').addEventListener('click',()=>reset(example));$('start-fresh').addEventListener('click',()=>{$('challenge').value='';reset([{}])});$('challenge').addEventListener('input',invalidate);
+$('confirm-form').addEventListener('submit',e=>{e.preventDefault();if(!approvedInput||!$('confirm-check').checked)return;try{if(JSON.stringify(gather())!==approvedInput){invalidate();throw Error('Inputs changed; review again.')}render(assessInput('Synthetic fixture '+approvedInput));}catch(err){$('case-error').textContent=err.message}});
+const mode=new URLSearchParams(location.search).get('mode');reset(mode==='example'?example:[{}]);

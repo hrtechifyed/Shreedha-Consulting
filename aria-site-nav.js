@@ -3,9 +3,9 @@
   if(document.getElementById('aria-global-nav'))return;
   const items=[
     {label:'Home',href:'./',icon:'home',key:'index.html'},
-    {label:'Try example',href:'guided-tour.html',icon:'spark',key:'guided-tour.html'},
-    {label:'HR cases',href:'hr-leadership-cases.html',icon:'people',key:'hr-leadership-cases.html'},
-    {label:'Workforce',href:'workforce-intelligence.html',icon:'orbit',key:'workforce-intelligence.html'}
+    {label:'Business Value',href:'business-value.html',icon:'spark',key:'business-value.html'},
+    {label:'Assess Agents',href:'assess-agents.html',icon:'people',key:'assess-agents.html'},
+    {label:'Explore ARIA',href:'aria-explore.html',icon:'orbit',key:'aria-explore.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
   document.body.classList.add('aria-page-'+path.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,''));
@@ -21,7 +21,7 @@
   for(const item of items){
     const a=document.createElement('a');
     a.href=item.href;
-    if(item.key==='workforce-intelligence.html')a.setAttribute('aria-label','Workforce intelligence');
+    
     a.className='aria-global-link';
     a.innerHTML='<span aria-hidden="true" class="aria-global-icon"></span><span class="aria-global-label"></span>';
     a.querySelector('.aria-global-icon').innerHTML=icon(item.icon);
@@ -31,14 +31,14 @@
   }
   const more=document.createElement('details');
   more.className='aria-contact-menu aria-more-menu';
-  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Learn and explore</strong><a href="explore.html">How ARIA works</a><a href="technology-explained.html">AI explained simply</a><a href="strategy.html">Compare people and AI work models</a><a href="workforce-assessment.html">Check an AI team’s work</a><a href="agent-connector.html">Agent outreach &amp; evidence</a><a href="./#film">Watch the introduction</a><strong>For technical users</strong><a href="governance-lab.html">100 AI agent technical cases</a><a href="workforce-assessment.html#receipt">Check a digital receipt</a><a href="founder-command-centre.html">AI agent control room</a><a href="workspace.html">Advanced workspace</a><a href="case-study.html">Behind the build</a></div>';
+  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Learn and explore</strong><a href="collaborate.html">Help validate ARIA</a><a href="workforce-intelligence.html">Workforce intelligence</a><a href="explore.html">How ARIA works</a><a href="technology-explained.html">AI explained simply</a><a href="strategy.html">Compare people and AI work models</a><a href="workforce-assessment.html">Check an AI team’s work</a><a href="agent-connector.html">Agent outreach &amp; evidence</a><a href="./#film">Watch the introduction</a><strong>For technical users</strong><a href="governance-lab.html">100 AI agent technical cases</a><a href="workforce-assessment.html#receipt">Check a digital receipt</a><a href="founder-command-centre.html">AI agent control room</a><a href="workspace.html">Advanced workspace</a><a href="case-study.html">Behind the build</a></div>';
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
   contact.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">✉</span> Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
   // Highlight the appropriate parent destination on every page.
-  const explorationPages=new Set(['explore.html','workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html','governance-lab.html','agent-connector.html']);
+  const explorationPages=new Set(['aria-explore.html','collaborate.html','workforce-intelligence.html','hr-leadership-cases.html','guided-tour.html','explore.html','workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html','governance-lab.html','agent-connector.html']);
   if(explorationPages.has(path)){
-    more.querySelector('summary').setAttribute('aria-current','page');
+    if(path!=='aria-explore.html'){links.querySelector('a[href="aria-explore.html"]')?.classList.add('aria-global-active');}
     more.classList.add('aria-menu-active');
   }
   for(const menu of [more,contact]){

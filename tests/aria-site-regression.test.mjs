@@ -8,7 +8,7 @@ test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
   for(const asset of ['aria-site-nav.css','aria-site-nav.js','aria-cosmic-theme.css','aria-cosmic-init.js']){
-   assert.equal(html.split(asset+'?v=20261222-ui5').length,2,page+' must load the shared '+asset+' once');
+   assert.equal(html.split(asset+'?v=20261222-ui6').length,2,page+' must load the shared '+asset+' once');
   }
   assert.ok(html.includes('<main'),page+' must have main landmark');
   assert.ok(html.indexOf('aria-cosmic-theme.css')>html.indexOf('</style>'),page+' theme must follow base inline styles');
@@ -122,7 +122,7 @@ test('Agent Link open review and pending blind validation remain distinct',()=>{
 
 test('workforce tab links to new advisory and discloses original blind score',()=>{
  const nav=read('aria-site-nav.js'),page=read('workforce-intelligence.html'),home=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
- assert.match(nav,/href:'workforce-intelligence\.html'/);
+ assert.match(nav,/href="workforce-intelligence\.html"/);
  assert.match(page,/10 \/ 14/);assert.match(page,/71\.4% agreement/);
  assert.match(page,/workforce-intelligence-ui\.mjs/);
  assert.match(home,/10 of 14 decisions agreed/);
@@ -139,4 +139,16 @@ test('phase 3 status is reachable and does not expose arbitrary live send contro
  assert.match(page,/not identity verification/i);
  assert.equal(allowlist.schema,'aria.outreach.allowlist.v1');
  assert.ok(status.correlated_responses_verified<=status.live_attempts_verified);
+});
+
+test('leader journey keeps evidence before economics and custom assessment',()=>{
+ const home=read('index.html'),nav=read('aria-site-nav.js'),a=read('assess-agents.html');
+ assert.ok(home.indexOf('id="leader-evidence"')<home.indexOf('id="leader-value"'));
+ assert.ok(home.indexOf('id="leader-value"')<home.indexOf('id="leader-assess"'));
+ for(const page of ['business-value.html','assess-agents.html','aria-explore.html','collaborate.html'])assert.ok(existsSync(page));
+ assert.match(nav,/Business Value/);assert.match(nav,/Assess Agents/);assert.match(nav,/Explore ARIA/);
+ assert.match(home,/Gartner, June 2025 · forecast, not observed/);
+ assert.match(a,/Confirm what ARIA will assess/);assert.match(a,/does not infer facts/);
+ for(const p of ['aria-leader-assessment.mjs','aria-roi-ui.mjs','aria-roi.mjs']){execFileSync(process.execPath,['--check',p]);assert.doesNotMatch(read(p),/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage/)}
+ assert.match(read('collaborate.html'),/Custom cases are exploratory/);
 });

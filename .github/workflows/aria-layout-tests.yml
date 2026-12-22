@@ -7,6 +7,11 @@ on:
       - "aria-layout.css"
       - "tests/ui-layout.mjs"
       - "tests/mobile-footer.mjs"
+      - "tests/leader-journey.mjs"
+      - "tests/local-site-server.mjs"
+      - "aria-leader.css"
+      - "aria-leader-assessment.mjs"
+      - "aria-roi*.mjs"
       - "tests/receipt-panel.mjs"
       - "tests/governance-lab-browser.mjs"
       - "tests/hr-leadership-browser.mjs"
@@ -26,6 +31,11 @@ on:
       - "aria-cosmic-theme.css"
       - "tests/ui-layout.mjs"
       - "tests/mobile-footer.mjs"
+      - "tests/leader-journey.mjs"
+      - "tests/local-site-server.mjs"
+      - "aria-leader.css"
+      - "aria-leader-assessment.mjs"
+      - "aria-roi*.mjs"
       - "tests/receipt-panel.mjs"
       - "tests/governance-lab-browser.mjs"
       - "tests/hr-leadership-browser.mjs"
@@ -78,3 +88,5 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: Verify circular footer logo and mobile viewport
         run: node tests/mobile-footer.mjs
+      - name: Verify local leader journey, custom case and ROI in Chromium and WebKit
+        run: node tests/leader-journey.mjs
