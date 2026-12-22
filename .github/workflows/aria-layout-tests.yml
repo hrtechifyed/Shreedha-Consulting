@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "*.html"
+      - "ARIA3_web_720p.mp4"
       - "aria-layout.css"
       - "tests/ui-layout.mjs"
       - "tests/mobile-footer.mjs"
@@ -28,6 +29,7 @@ on:
   pull_request:
     paths:
       - "*.html"
+      - "ARIA3_web_720p.mp4"
       - "aria-cosmic-theme.css"
       - "tests/ui-layout.mjs"
       - "tests/mobile-footer.mjs"

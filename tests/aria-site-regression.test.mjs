@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
@@ -151,4 +152,16 @@ test('leader journey keeps evidence before economics and custom assessment',()=>
  assert.match(a,/Confirm what ARIA will assess/);assert.match(a,/does not infer facts/);
  for(const p of ['aria-leader-assessment.mjs','aria-roi-ui.mjs','aria-roi.mjs']){execFileSync(process.execPath,['--check',p]);assert.doesNotMatch(read(p),/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage/)}
  assert.match(read('collaborate.html'),/Custom cases are exploratory/);
+});
+
+
+test('intro film is a committed public MP4 with no private Drive fallback',()=>{
+ const html=read('index.html');const clip=readFileSync('ARIA3_web_720p.mp4');
+ assert.match(html,/<video id="aria-film-local"[^>]*controls[^>]*playsinline/);
+ assert.match(html,/<source src="ARIA3_web_720p.mp4" type="video\/mp4">/);
+ assert.doesNotMatch(html,/aria-film-drive|aria-film-source-check|drive\.google\.com\/file\/d\/1zFgtNK/);
+ assert.ok(clip.length>100000 && clip.length<10000000);
+ assert.equal(clip.subarray(4,8).toString(),'ftyp');
+ assert.ok(clip.indexOf(Buffer.from('moov'))<clip.indexOf(Buffer.from('mdat')),'MP4 metadata should precede media for progressive playback');
+ assert.equal(createHash('sha256').update(clip).digest('hex'),'3584623bdf969b8c5eb09a8a4b1c4144e08a2106a0709c0724c62f38987a849f');
 });

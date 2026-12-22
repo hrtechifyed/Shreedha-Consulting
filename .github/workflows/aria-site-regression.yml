@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '*.html'
+      - 'ARIA3_web_720p.mp4'
       - '*.css'
       - '*.js'
       - 'aria-*.mjs'
