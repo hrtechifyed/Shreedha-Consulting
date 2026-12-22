@@ -2,9 +2,9 @@ name: ARIA local reference interoperability
 on:
   push:
     branches: [main]
-    paths: ['outreach/**', 'tests/reference-interop.test.mjs', 'tests/outreach-hello.test.mjs', 'phase2*.mjs', 'cloudflare-worker/src/workforce.mjs', '.github/workflows/aria-reference-interop.yml']
+    paths: ['outreach/**', 'tests/reference-interop.test.mjs', 'tests/outreach-hello.test.mjs', 'phase2*.mjs', 'cloudflare-worker/src/**', '.github/workflows/aria-reference-interop.yml']
   pull_request:
-    paths: ['outreach/**', 'tests/reference-interop.test.mjs', 'tests/outreach-hello.test.mjs', 'phase2*.mjs', 'cloudflare-worker/src/workforce.mjs', '.github/workflows/aria-reference-interop.yml']
+    paths: ['outreach/**', 'tests/reference-interop.test.mjs', 'tests/outreach-hello.test.mjs', 'phase2*.mjs', 'cloudflare-worker/src/**', '.github/workflows/aria-reference-interop.yml']
 permissions:
   contents: read
 jobs:
@@ -29,3 +29,8 @@ jobs:
         env:
           ARIA_REFERENCE_SDK: '1'
         run: node --test tests/reference-interop.test.mjs
+
+      - name: SDK initiates a separate request to ARIA Worker source
+        run: python3 outreach/reference/reverse_sdk.py
+      - name: Worker regression tests
+        run: node --test tests/worker.test.mjs

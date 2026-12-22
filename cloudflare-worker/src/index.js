@@ -318,7 +318,7 @@ if(/\b(password|api key|passport number|aadhaar number|social security number)\b
 if(isWorkforceRequest(input,data?.params?.metadata?.skillId)){
  let advisory;try{advisory=assessInput(input)}catch(e){return reject(id,-32602,e.message)}
  const answer=JSON.stringify(advisory);
- return json({jsonrpc:'2.0',id:id??null,result:{id:crypto.randomUUID(),contextId:msg.contextId||crypto.randomUUID(),status:{state:'completed',timestamp:new Date().toISOString()},artifacts:[{artifactId:crypto.randomUUID(),name:'Synthetic workforce advisory',parts:[{kind:'text',text:answer}]}],metadata:{mode:'deterministic-workforce',build:BUILD,remoteEnforcement:false,persistent:false,freeFirst:true}}});
+ return json({jsonrpc:'2.0',id:id??null,result:{kind:'task',id:crypto.randomUUID(),contextId:msg.contextId||crypto.randomUUID(),status:{state:'completed',timestamp:new Date().toISOString()},artifacts:[{artifactId:crypto.randomUUID(),name:'Synthetic workforce advisory',parts:[{kind:'text',text:answer}]}],metadata:{mode:'deterministic-workforce',build:BUILD,remoteEnforcement:false,persistent:false,freeFirst:true}}});
 }
 let answer=advise(input),mode='deterministic',aiDiagnostic={category:'ai-disabled'};
 if(env?.AI && env?.AI_ENABLED==='true'){
@@ -334,5 +334,6 @@ if(env?.AI && env?.AI_ENABLED==='true'){
  }catch(e){aiDiagnostic=inferenceFailure(e);console.warn('Workers AI inference failed',aiDiagnostic);mode='deterministic-fallback'}
 }
 const taskId=crypto.randomUUID(),messageId=crypto.randomUUID();
-return json({jsonrpc:'2.0',id:id??null,result:{id:taskId,contextId:msg.contextId||crypto.randomUUID(),status:{state:'completed',timestamp:new Date().toISOString()},artifacts:[{artifactId:crypto.randomUUID(),name:'Synthetic HR advisory response',parts:[{kind:'text',text:answer}]}],history:[{role:'agent',messageId,parts:[{kind:'text',text:answer}]}],metadata:{mode,aiDiagnostic,model:MODEL,build:BUILD,persistent:false,freeFirst:true}}});
+return json({jsonrpc:'2.0',id:id??null,result:{kind:'task',id:taskId,contextId:msg.contextId||crypto.randomUUID(),status:{state:'completed',timestamp:new Date().toISOString()},artifacts:[{artifactId:crypto.randomUUID(),name:'Synthetic HR advisory response',parts:[{kind:'text',text:answer}]}],history:[{kind:'message',role:'agent',messageId,parts:[{kind:'text',text:answer}]}],metadata:{mode,aiDiagnostic,model:MODEL,build:BUILD,persistent:false,freeFirst:true}}});
 }};
+
