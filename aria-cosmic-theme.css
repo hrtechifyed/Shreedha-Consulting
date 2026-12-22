@@ -88,3 +88,108 @@ body.aria-cosmic footer .aria-footer-how-link{display:inline-flex!important;alig
 body.aria-cosmic footer .aria-footer-how-link:hover{box-shadow:0 0 28px #6ef6d54d!important;transform:translateY(-2px)!important;color:#fff!important}
 body.aria-cosmic footer .aria-footer-how-link:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
 @media(prefers-reduced-motion:reduce){body.aria-cosmic footer .aria-footer-how-link{transition:none!important}body.aria-cosmic footer .aria-footer-how-link:hover{transform:none!important}}
+
+/* Shared interactive surfaces. Keep component geometry, charts and print layouts local. */
+@media screen {
+  html:root {color-scheme:dark;background:var(--cosmic-bg)}
+  body.aria-cosmic {
+    --cosmic-action-ink:#092432;
+    --cosmic-warning:#ffda96;
+    --cosmic-danger:#ffabb3;
+    --cosmic-inset:#0b192b;
+    --cosmic-control:#19334c;
+    --cosmic-stroke:#668ca3;
+    --mint:var(--cosmic-mint);
+    --cyan:var(--cosmic-mint);
+    --violet:var(--cosmic-lilac);
+    --teal:var(--cosmic-mint);
+    --gold:var(--cosmic-warning);
+    color-scheme:dark;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    accent-color:var(--cosmic-mint);
+  }
+  body.aria-cosmic :where(main,header:not(#aria-global-nav),footer) :is(h1,h2,h3,h4) {
+    font-family:inherit;
+    letter-spacing:-.025em;
+    overflow-wrap:anywhere;
+  }
+  body.aria-cosmic :is(main,header:not(#aria-global-nav)) h1 {
+    color:var(--cosmic-ink);
+    font-weight:750;
+    line-height:1.09;
+  }
+  body.aria-cosmic:not(.aria-page-index-html) :is(main,header:not(#aria-global-nav)) h1 {
+    font-size:clamp(2rem,4.5vw,3.65rem);
+  }
+  body.aria-cosmic :where(main,header:not(#aria-global-nav)) :is(.eyebrow,.kicker,.wi-kicker,.beginner-tag) {
+    color:var(--cosmic-mint);letter-spacing:.1em;font-weight:750;font-size:.78rem;text-transform:uppercase
+  }
+  body.aria-cosmic :where(main,header:not(#aria-global-nav)) :is(.muted,.hint,.sub,.small) {color:var(--cosmic-muted)}
+  body.aria-cosmic :where(main,header:not(#aria-global-nav)) :where(a:not([class])) {
+    color:var(--cosmic-mint);text-underline-offset:.2em
+  }
+  body.aria-cosmic :is(main,dialog) :is(input:not([type=range],[type=radio],[type=checkbox],[type=button],[type=submit]),textarea,select) {
+    box-sizing:border-box;max-width:100%;min-width:0;
+    color:var(--cosmic-ink)!important;background-color:var(--cosmic-inset)!important;
+    border:1px solid var(--cosmic-stroke)!important;border-radius:10px;
+  }
+  body.aria-cosmic :is(main,dialog) input:is([type=radio],[type=checkbox],[type=range]) {
+    min-height:0;accent-color:var(--cosmic-mint);cursor:pointer
+  }
+  body.aria-cosmic :is(main,dialog) input:is([type=checkbox],[type=radio]) {width:1.12rem;height:1.12rem;vertical-align:middle}
+  body.aria-cosmic :is(main,dialog) option {color:var(--cosmic-ink);background:var(--cosmic-panel)}
+  body.aria-cosmic :where(main,footer,dialog,header) :is(button,a,summary,input,textarea,select):focus-visible {
+    outline:3px solid var(--cosmic-mint)!important;outline-offset:4px
+  }
+  body.aria-cosmic :is(main,dialog) :is(.btn,.button,.wi-cta,button.primary,button.secondary,.simple-primary) {
+    border-radius:12px;font-family:inherit;font-weight:700;line-height:1.35
+  }
+  body.aria-cosmic :is(main,dialog) :is(.btn.secondary,.btn.alt,button.secondary,.button.secondary),
+  body.aria-cosmic:is(.aria-page-strategy-html,.aria-page-workforce-assessment-html,.aria-page-studio-html,.aria-page-agent-network-html) main button {
+    background:var(--cosmic-control)!important;color:var(--cosmic-ink)!important;
+    border:1px solid var(--cosmic-stroke)!important;border-radius:12px;min-height:42px;
+  }
+  body.aria-cosmic :is(main,dialog,header:not(#aria-global-nav)) :is(.btn.primary,.btn.mint,.wi-cta,.simple-primary,button.primary,a.primary),
+  body.aria-cosmic:is(.aria-page-strategy-html,.aria-page-workforce-assessment-html) main :is(button[aria-pressed=true],button#run,button#check),
+  body.aria-cosmic:is(.aria-page-operations-html,.aria-page-agent-network-html,.aria-page-agent-access-html,.aria-page-pilot-html,.aria-page-studio-html) main :is(.button,.btn,button):not(.secondary),
+  body.aria-cosmic .aria-advanced-banner .guide-link {
+    color:var(--cosmic-action-ink)!important;background:var(--cosmic-mint)!important;
+    border-color:var(--cosmic-mint)!important;text-shadow:none!important;font-weight:750;
+  }
+  body.aria-cosmic main :is(.btn.primary,.wi-cta,button.primary,.simple-primary) :is(strong,small,span) {color:inherit!important}
+  body.aria-cosmic main :is(.btn,button,.button,.wi-cta):disabled {cursor:not-allowed;opacity:.58}
+  body.aria-cosmic main :is(.btn,.button,.wi-cta,button.primary,button.secondary):hover:not(:disabled) {filter:brightness(1.09)}
+  body.aria-cosmic :is(main,dialog) :is(pre,.output,.local-transcript) {
+    color:var(--cosmic-ink);background-color:var(--cosmic-inset);border-color:var(--cosmic-border);
+    overflow-wrap:anywhere;max-width:100%;box-sizing:border-box
+  }
+  body.aria-cosmic :is(main,dialog) :is(.panel,.card,.case,.dept-card,.agent,.pilot,.report-card,.landing-card,.workflow-tile,.hero-sample,.output-case,.output-detail,.info-strip,.consent-facts,.detail-facts,.consult-shell,.consult-inputbox,.suggestion-card,.local-transcript article),
+  body.aria-cosmic.aria-page-strategy-html main :is(article,aside,details,.roles>div),
+  body.aria-cosmic.aria-page-workforce-assessment-html main>section {
+    color:var(--cosmic-ink)!important;background:linear-gradient(135deg,var(--cosmic-panel2),var(--cosmic-panel))!important;
+    border-color:var(--cosmic-border)!important;border-radius:16px;
+  }
+  body.aria-cosmic.aria-page-workforce-assessment-html main>section {
+    padding:clamp(16px,3vw,32px)!important
+  }
+  body.aria-cosmic:is(.aria-page-operations-html,.aria-page-agent-network-html,.aria-page-agent-access-html,.aria-page-studio-html,.aria-page-strategy-html,.aria-page-workforce-assessment-html)>header:not(#aria-global-nav),
+  body.aria-cosmic :is(.aria-advanced-banner,.beginner-banner) {
+    background:linear-gradient(115deg,#182944,#103943)!important;color:var(--cosmic-ink);border-color:var(--cosmic-border);
+  }
+  body.aria-cosmic:is(.aria-page-workspace-html,.aria-page-operations-html,.aria-page-agent-network-html,.aria-page-studio-html,.aria-page-pilot-html,.aria-page-hr-html) main :is(.notice,.pill,.tag,.status,.aria-start-option,.aria-start-explain,.signal,.sample-reco,.result-note,.metric,.metrics,.role-icon,.composer,.chat-disclaimer,.consult-chip,.cases button) {
+    background:var(--cosmic-control)!important;color:var(--cosmic-ink)!important;border-color:var(--cosmic-border)!important
+  }
+  body.aria-cosmic.aria-page-workspace-html main :is(.landing-card,.landing-section,.workflow-tile,.signal,.sample-reco,.output-case,.output-detail,.aria-start-option) :is(h2,h3,b,strong,span,p) {color:var(--cosmic-ink)}
+  body.aria-cosmic.aria-page-strategy-html main :is(.metrics>div,tr.active,.bar) {background:var(--cosmic-control);color:var(--cosmic-ink)}
+  body.aria-cosmic.aria-page-strategy-html main .lead {background:#403221;color:var(--cosmic-warning)}
+  body.aria-cosmic.aria-page-strategy-html main :is(.positive,output,.tag) {color:var(--cosmic-mint)}
+  body.aria-cosmic.aria-page-strategy-html main .negative,
+  body.aria-cosmic.aria-page-workforce-assessment-html main .warn {color:var(--cosmic-danger)}
+  body.aria-cosmic.aria-page-strategy-html main .modes button[aria-pressed=true] small {color:var(--cosmic-action-ink)}
+  body.aria-cosmic.aria-page-strategy-html main :is(.bar i:first-child,.legend span:first-child::before) {background:var(--cosmic-lilac)}
+  body.aria-cosmic.aria-page-strategy-html main :is(.bar i:nth-child(2),.legend span:nth-child(2)::before) {background:var(--cosmic-warning)}
+  body.aria-cosmic.aria-page-strategy-html main :is(.bar i:nth-child(3),.legend span:nth-child(3)::before) {background:var(--cosmic-mint)}
+  body.aria-cosmic footer {box-sizing:border-box;max-width:100%;width:100%;font:14px/1.6 system-ui,sans-serif}
+  body.aria-cosmic footer :is(.aria-footer-stack,.aria-footer-links,.aria-footer-how-row,.aria-copyright-notice) {box-sizing:border-box;overflow-wrap:anywhere}
+  body.aria-cosmic footer .aria-footer-links a {display:inline-block}
+}

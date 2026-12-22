@@ -3,7 +3,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const names=['index.html','guided-tour.html','technology-explained.html','explore.html','mission-control.html','workspace.html','studio.html','agent-access.html','agent-connector.html','agent-network.html','operations.html','pilot.html','hr.html','workforce-intelligence.html'];
+const names=(await fs.readdir(root)).filter(name=>name.endsWith('.html'));
 const widths=[375,768,1280];const browser=await chromium.launch({headless:true});let failed=0;
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:850},deviceScaleFactor:1,reducedMotion:'reduce'});
@@ -43,6 +43,16 @@ for(const width of widths){
        await page.emulateMedia({reducedMotion:'reduce'});
      }
    }
+   const theme=await page.evaluate(()=>{
+     const footer=document.querySelector('footer');
+     return document.body.classList.contains('aria-cosmic') &&
+       getComputedStyle(document.body).colorScheme==='dark' &&
+       footer?.querySelector('.aria-footer-stack') &&
+       footer.querySelectorAll('.aria-footer-links a').length===7 &&
+       footer.querySelectorAll('.aria-footer-how-link').length===1 &&
+       !!footer.querySelector('a[href$="COPYRIGHT.md"]');
+   });
+   if(!theme)throw Error('Shared theme or footer is missing');
    const issue=await page.evaluate(()=>{
     const root=document.documentElement,body=document.body;
     const viewport=window.innerWidth;

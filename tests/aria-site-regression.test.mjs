@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-const pages=['index.html','guided-tour.html','explore.html','workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html'];
+const pages=readdirSync('.').filter(name=>name.endsWith('.html'));
 const read=path=>readFileSync(path,'utf8');
 test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
   for(const asset of ['aria-site-nav.css','aria-site-nav.js','aria-cosmic-theme.css','aria-cosmic-init.js']){
-   assert.ok(html.includes(asset+'?v='),page+' must reference versioned '+asset);
+   assert.equal(html.split(asset+'?v=20261222-ui4').length,2,page+' must load the shared '+asset+' once');
   }
   assert.ok(html.includes('<main'),page+' must have main landmark');
   assert.ok(html.indexOf('aria-cosmic-theme.css')>html.indexOf('</style>'),page+' theme must follow base inline styles');
-  if(page!=='strategy.html')assert.match(html,/<body[^>]*class="[^"]*aria-cosmic/,page+' body class');
+  assert.match(html,/<body[^>]*class="[^"]*aria-cosmic/,page+' body class');
  }
 });
 test('shared scripts parse with Node and all local linked assets exist',()=>{

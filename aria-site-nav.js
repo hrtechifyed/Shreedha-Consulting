@@ -62,37 +62,51 @@
   document.body.classList.add('aria-global-enabled');
   document.body.prepend(nav);
   nav.querySelector('.aria-hud-shell').addEventListener('pointermove',event=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--hud-x',((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%')});
-  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);footer.prepend(a);
-    const content=footer.querySelector(':scope > .wrap, :scope > .container, :scope > .footer-inner')||footer;
-    content.classList.add('aria-footer-stack');
-    const title=content.querySelector('strong');
-    if(title&&/ARIA|Shreedha Consulting/i.test(title.textContent))title.textContent='ARIA by Shreedha Consulting';
-    const tagline=content.querySelector('p');
-    if(tagline&&/People|Technology|Growth/i.test(tagline.textContent))tagline.textContent='HRTechify — People • Technology • Growth';
-    // Ensure the same product identity is visible even on pages with legacy footers.
-    if(!title||!/ARIA by Shreedha Consulting/.test(title.textContent)){
-      const identity=document.createElement('strong');
-      identity.className='aria-footer-brand-identity';
-      identity.textContent='ARIA by Shreedha Consulting';
-      content.prepend(identity);
+  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);
+    // Preserve page-specific disclosures and original rights text.
+    const copyright=footer.querySelector('.aria-copyright-notice')||footer.querySelector('a[href$="COPYRIGHT.md"]')?.closest('p');
+    if(!copyright)return;
+    copyright.classList.add('aria-copyright-notice');
+    const notes=[...footer.querySelectorAll('.footer-copyright,.footer-inner,.small,a[href*="huggingface.co"],p:not(.aria-copyright-notice)')].filter(el=>
+      !copyright.contains(el)&&(!el.matches('p')||/Fictional examples only/.test(el.textContent)));
+    if(path==='mission-control.html'){
+      const disclosure=document.createElement('p');
+      disclosure.textContent=footer.firstChild.textContent;
+      notes.push(disclosure);
     }
-    const copyright=footer.querySelector('.aria-copyright-notice');
-    if(copyright)footer.insertBefore(a,copyright);else footer.append(a);
-    // Put helpful links last, with How ARIA works on its own highlighted row.
-    const linkRow=[...content.children].find(el=>el.tagName==='DIV'&&/Personal learning experiment/i.test(el.textContent));
-    if(linkRow){
-      linkRow.classList.add('aria-footer-links');
-      const how=[...linkRow.querySelectorAll('a')].find(el=>/How ARIA works/i.test(el.textContent));
-      const feature=how?document.createElement('div'):null;
-      if(feature){
-        feature.className='aria-footer-how-row';
-        how.classList.add('aria-footer-how-link');
-        how.textContent='✧ Discover how ARIA works';
-        feature.append(how);
-      }
-      footer.append(linkRow);
-      if(feature)footer.append(feature);
+    const stack=document.createElement('div');
+    stack.className='aria-footer-stack';
+    const title=document.createElement('strong');
+    title.textContent='ARIA by Shreedha Consulting';
+    const tagline=document.createElement('p');
+    tagline.textContent='HRTechify — People • Technology • Growth';
+    stack.append(title,tagline,...notes);
+    footer.replaceChildren(stack,copyright);
+    footer.insertBefore(a,copyright);
+    const links=document.createElement('div');
+    links.className='aria-footer-links';
+    links.setAttribute('role','navigation');
+    links.setAttribute('aria-label','Explore ARIA');
+    links.append('Personal learning experiment');
+    for(const [label,href] of [
+      ['Home','./'],['NoTechie guide','technology-explained.html'],
+      ['Try a guided example','guided-tour.html'],['Enterprise strategy simulator','strategy.html'],
+      ['HR leadership cases','hr-leadership-cases.html'],['AI agent technical cases','governance-lab.html'],
+      ['Advanced workspace','workspace.html']
+    ]){
+      const link=document.createElement('a');
+      link.href=href;
+      link.textContent=label;
+      links.append(' · ',link);
     }
+    const feature=document.createElement('div');
+    feature.className='aria-footer-how-row';
+    const how=document.createElement('a');
+    how.className='aria-footer-how-link';
+    how.href=path==='index.html'?'#transparency':'index.html#transparency';
+    how.textContent='✧ Discover how ARIA works';
+    feature.append(how);
+    footer.append(links,feature);
   })};
   brandFooter();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
