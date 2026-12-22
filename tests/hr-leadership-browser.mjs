@@ -18,7 +18,7 @@ export async function testHRLeadership(browser,widths){
     await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('92 matching cases'));
     assert.equal(await page.locator('#case-list article').count(),8);
     assert.equal(await page.locator('#topic option').count(),24);
-    assert.equal(await page.locator('#aria-global-nav a[aria-current=page]').innerText(),'HR cases');
+    assert.equal(await page.locator('#aria-global-nav a[aria-current=location]').innerText(),'Explore ARIA');
     await page.locator('#next').click();
     assert.match(await page.locator('#page-info').innerText(),/Page 2/);
     await page.locator('#topic').selectOption('HR-TRW');

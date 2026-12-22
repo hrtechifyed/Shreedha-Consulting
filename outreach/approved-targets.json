@@ -26,6 +26,32 @@
       "expectedResponseKind": "message",
       "expectedResponseRole": "agent",
       "consentCommentUrl": "https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20632356"
+    },
+    {
+      "id": "hekt-nova-phase3-followup",
+      "consentId": "hekt-nova-phase3-followup-20261222",
+      "status": "approved",
+      "operator": "HEKT-NOVA / Geraud d'Aniort (operator-approved, AI-assisted disclosure)",
+      "founder": "Anurag Sinha",
+      "consentUrl": "https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20633031",
+      "founderApprovalUrl": "https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/docs/HEKT-NOVA-PHASE3-CONSENT.md#follow-up-authorization",
+      "protocol": "A2A-0.3.0-JSONRPC",
+      "endpoint": "https://hekt-nova-phase3-sandbox.urbisjuridica.workers.dev/a2a",
+      "discovery": "https://hekt-nova-phase3-sandbox.urbisjuridica.workers.dev/.well-known/agent-card.json",
+      "validFrom": "2026-12-22T13:30:00Z",
+      "validUntil": "2026-12-25T23:59:59Z",
+      "maxAttempts": 1,
+      "maxRequestBytes": 2048,
+      "zeroCost": true,
+      "noAuth": true,
+      "noExternalActions": true,
+      "persistentSideEffects": false,
+      "noCallbacks": true,
+      "noPolling": true,
+      "publishRedacted": true,
+      "expectedResponseKind": "message",
+      "expectedResponseRole": "agent",
+      "consentCommentUrl": "https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20633031"
     }
   ]
 }

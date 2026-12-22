@@ -38,7 +38,7 @@
   // Highlight the appropriate parent destination on every page.
   const explorationPages=new Set(['aria-explore.html','collaborate.html','workforce-intelligence.html','hr-leadership-cases.html','guided-tour.html','explore.html','workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html','governance-lab.html','agent-connector.html']);
   if(explorationPages.has(path)){
-    if(path!=='aria-explore.html'){links.querySelector('a[href="aria-explore.html"]')?.classList.add('aria-global-active');}
+    if(path!=='aria-explore.html'){const parent=links.querySelector('a[href="aria-explore.html"]');parent?.classList.add('aria-global-active');parent?.setAttribute('aria-current','location');}
     more.classList.add('aria-menu-active');
   }
   for(const menu of [more,contact]){

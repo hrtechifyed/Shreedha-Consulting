@@ -12,3 +12,7 @@
 - The existing manual-only GitHub Actions workflow reserves the one-use consent tag before dispatch. Never rerun. Offline generated request is 509 bytes and the target-specific guards enforce the cap and explicit agent-message response. No external sandbox request made as part of preparation.
 
 Status: authorized, awaiting single manual workflow dispatch. P6 requires actual correlated live result and separate independent evidence; P7 remains outside this test.
+
+## Follow-up authorization
+
+[Operator update and explicit new consent](https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20633031), independently retrieved from the original GitHub email notification: the prior parser returned the first word instead of the embedded challenge token; the operator reports correcting it. Founder Anurag Sinha expressly approved one separate follow-up live test via the approval prompt on 22 Dec 2026 IST. New target `hekt-nova-phase3-followup`; new consent `hekt-nova-phase3-followup-20261222`. Same exact HTTPS endpoint, protocol, zero cost, no credentials, max 2048 bytes, time window and all operator constraints. No retries, no alternate calls or relaxed equality checks. Original tag and result preserved. The unchanged reviewed harness will atomically reserve the new consent and send a fresh synthetic challenge once. No follow-up result yet.

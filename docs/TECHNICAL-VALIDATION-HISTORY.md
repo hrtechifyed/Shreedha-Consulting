@@ -126,3 +126,7 @@ A [20-case package](../review/phase2-ownership-v4-20261222.json) is precommitted
 ## 22 December 2026 (IST) — HEKT-NOVA operator diagnosis and separate follow-up consent
 
 The [operator's public report](https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20633031) identifies the initial challenge mismatch as a sandbox parser defect: it selected the first word of the greeting instead of the embedded acknowledgment token. The operator reports deploying a corrected parser and grants one new bounded test within the original UTC window, with permission for a redacted summary. The original GitHub run and failed challenge remain unchanged. This is independent operator-reported diagnosis, not verification of the corrected endpoint. No second request or new live result is recorded by this redesign; fresh founder authorization remains required. P6 remains incomplete and P7 is separate.
+
+### Separate founder-authorized follow-up
+
+Founder approval recorded after the website redesign; one fresh consent ID `hekt-nova-phase3-followup-20261222` now authorizes exactly one follow-up within the original window, same endpoint and unchanged harness. Original result remains immutable. No follow-up dispatch or result claimed in this entry.
