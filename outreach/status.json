@@ -1,12 +1,17 @@
 {
   "schema": "aria.outreach.public-status.v1",
   "phase": "Phase 3 — Live agent interoperability",
-  "status": "mutual_consent_recorded_awaiting_one_shot_dispatch",
+  "status": "one_live_response_received_challenge_unmatched_consent_consumed",
   "approved_targets": 1,
-  "live_attempts_verified": 0,
+  "live_attempts_verified": 1,
   "correlated_responses_verified": 0,
-  "last_verified_attempt": null,
-  "notes": "HEKT-NOVA operator consent and separate founder approval recorded for one synthetic v0.3.0 message/send in the authorized UTC window; no live formal Phase 3 attempt yet. Local SDK reference and separate v0.2.5 demo results retain their prior classifications.",
+  "last_verified_attempt": {
+    "outcome": "response_received_unconfirmed",
+    "finished_at": "2026-12-22T17:12:34.089Z",
+    "evidence_url": "https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/51119541232",
+    "result_path": "outreach/hekt-nova-phase3-result.json"
+  },
+  "notes": "HEKT-NOVA one-shot v0.3.0 response received: HTTP 200, JSON-RPC ID and agent message type matched; the exact challenge did not match. Consent consumed; no retries. P6 remains incomplete; separate independent operator confirmation and a qualifying correlated challenge are absent. No credentials sent or additional spending.",
   "separate_demo": {
     "attempts": 1,
     "correlated_echoes": 1,
