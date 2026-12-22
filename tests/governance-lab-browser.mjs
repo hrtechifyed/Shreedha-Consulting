@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 export async function testGovernanceLab(browser,widths){
   const files=new Set([
     'governance-lab.html','governance-lab.js','aria-site-nav.js',
-    'aria-site-nav.css','data/governance-cases.v1.json','assets/hrtechify-logo.png'
+    'aria-site-nav.css','aria-cosmic-theme.css','aria-cosmic-init.js','data/governance-cases.v1.json','assets/hrtechify-logo.png'
   ]);
   for(const width of widths){
     const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});

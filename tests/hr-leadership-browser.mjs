@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
 export async function testHRLeadership(browser,widths){
- const files=new Set(['hr-leadership-cases.html','hr-leadership-cases.js','aria-site-nav.js','aria-site-nav.css','data/hr-leadership-cases.v1.json','assets/hrtechify-logo.png']);
+ const files=new Set(['hr-leadership-cases.html','hr-leadership-cases.js','aria-site-nav.js','aria-site-nav.css','aria-cosmic-theme.css','aria-cosmic-init.js','data/hr-leadership-cases.v1.json','assets/hrtechify-logo.png']);
  for(const width of widths){
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
   const unexpected=[];
