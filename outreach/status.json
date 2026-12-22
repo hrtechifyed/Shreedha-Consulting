@@ -6,5 +6,11 @@
   "live_attempts_verified": 0,
   "correlated_responses_verified": 0,
   "last_verified_attempt": null,
-  "notes": "HEKT-NOVA indicated willingness pending a sandbox (maintainer-provided reply); no exact endpoint or consent window approved. Local Python reference exchange and 14/14 first-party test groups passed; Official SDK 0.3.22 CI passed 5/5 reference tests, 3 reverse-direction checks, and 12/12 Worker regression groups against local source. No production deployment. Local tests and offline reviews are not live external outreach."
+  "notes": "HEKT-NOVA indicated willingness pending a sandbox (maintainer-provided reply); no exact endpoint or consent window approved. Local Python reference exchange and 14/14 first-party test groups passed; Official SDK 0.3.22 CI passed 5/5 reference tests, 3 reverse-direction checks, and 12/12 Worker regression groups against local source. No production deployment. Local tests and offline reviews are not live external outreach. Separately, one owner-approved v0.2.5 public demo echo succeeded; formal Phase 3 counts exclude this test.",
+  "separate_demo": {
+    "attempts": 1,
+    "correlated_echoes": 1,
+    "protocol": "0.2.5",
+    "evidence_url": "https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50949851292"
+  }
 }
