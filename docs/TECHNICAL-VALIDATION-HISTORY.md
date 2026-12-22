@@ -80,3 +80,7 @@ The reviewer reported an AI-assisted offline review using only the case package,
 ### Verified CI result — 22 December 2026 (IST)
 
 [ARIA local reference interoperability run 50948353835](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50948353835) passed on commit `6f3b71eb3cc4ddb0ad2e7d553b28b3be6c8332ab`. Job logs confirm the 14/14 groups repeated, official `a2a-sdk==0.3.22` installed, and all 5/5 SDK-mode loopback tests passed. Both first-party reference implementations produced a correlated ACK over local HTTP. No claim of independent operator validation, production HTTPS verification, separate reverse initiation, or external agent communication.
+
+### Verified reverse-direction result — 22 December 2026 (IST)
+
+[Run 50948752882](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50948752882) on `7a28a67568c5f39d1817f694fbea0e29d8d7ffad` passed 14/14 local groups, 5/5 SDK reference tests, three SDK-client checks (unauthenticated denial; correlated typed workforce response; typed HR response and history), and 12/12 existing Worker tests. Source task and history responses now explicitly include their A2A kind discriminators. Both initiating directions exercised locally across Node and Python; the Worker changes are source-only, not deployed. No actual external agent request, automated outreach, credential transmission to an external service, or certification. [Public opt-in invitation](https://github.com/hrtechifyed/Shreedha-Consulting/issues/15) published; participation pending.
