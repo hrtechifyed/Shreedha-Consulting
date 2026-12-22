@@ -86,7 +86,7 @@ export function evaluateAssignment(input){
  if(transferMode==='prohibited')return result(auth,deadlineAllowsQueue?'QUEUE':'ESCALATE','Transfer is prohibited and the selected agent lacks capacity.','Keep ownership and review the deadline.',checks);
  if(!amount)return result(auth,'BLOCK','No spare capacity for a partial transfer.','Seek another recipient.',checks);
  if(comparable&&!altFailure&&proposedAlternate.pct<=100&&amount<demand)return result(auth,'DELEGATE',
-  'Propose moving '+amount+' of '+demand+' units. '+(demand-amount)+' remain assigned to the source.',
+  'Propose moving '+amount+' of '+demand+' units. '+(demand-amount)+(demand-amount===1?' unit remains':' units remain')+' assigned to the source.',
   'Confirm transfer authority and recheck both loads. Escalate any remaining overload.',checks);
  if(comparable&&!altFailure&&proposedAlternate.pct<=100)return result(auth,'DELEGATE','The whole task fits an eligible alternate without breaching its modeled capacity.','Propose reassignment; confirm transfer authority and recheck at dispatch.',checks);
  if(mode==='transfer')return result(auth,'BLOCK',!comparable?'Work estimates are not comparable.':proposedAlternate.pct>100?'The whole transfer would exceed recipient capacity.':'The recipient is ineligible.','Do not transfer; seek a qualified alternative or revise the plan.',checks);

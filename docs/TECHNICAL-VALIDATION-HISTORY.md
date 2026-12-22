@@ -91,7 +91,7 @@ The reviewer reported an AI-assisted offline review using only the case package,
 
 ## 22 December 2026 — Agent Link open review with the new answer key withheld
 
-For the same Phase 2 submission above, all 14 unique IDs and labels matched the preserved answer key (six allow, seven block, one escalate). The submitted case digest matches the key. I recomputed the answer commitment and checked the policy digest. This comparison used the submitted labels and private key, without independently rebuilding the case array in this round.
+For the same Phase 2 submission above, all 14 unique IDs and labels matched the preserved answer key (six allow, seven block, one escalate). The submitted case digest matches the key. I recomputed the answer commitment and checked the policy digest. I also verified the [original 14-case package](https://github.com/hrtechifyed/Shreedha-Consulting/blob/6843e4924cb344690b4ed677cdd3ff7f681db9de/review/phase2-blind-review-20261221.json) against the [frozen submission](https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20613768). The sorted compact case array measured 12,160 UTF-8 bytes and reproduced the case digest. Recomputing all original decisions and reasons reproduced the preserved key. There were 13 distinct inputs after excluding IDs.
 
 The maintainer’s coding assistant disclosed exposure to the earlier 12 cases and answers. It reported using only the new case JSON and a separate Python table, without ARIA execution. Two read-only inputs coincide after removing IDs. Agreement measures consistency with the frozen labels, not 14 distinct tests or proof of policy quality. The blind review remains 10/14.
 
