@@ -96,3 +96,9 @@ For the same Phase 2 submission above, all 14 unique IDs and labels matched the 
 The maintainer’s coding assistant disclosed exposure to the earlier 12 cases and answers. It reported using only the new case JSON and a separate Python table, without ARIA execution. Two read-only inputs coincide after removing IDs. Agreement measures consistency with the frozen labels, not 14 distinct tests or proof of policy quality. The blind review remains 10/14.
 
 The [new open challenge](WORKFORCE-INTELLIGENCE.md#open-challenge-for-the-second-prototype) tests a separate simulator revision. Neither earlier score validates this revision. Independent results are pending. No live enforcement, signature check or ledger publication.
+
+## 22 December 2026 • Workforce intelligence v3
+
+The local Node suite includes 120 transfer scenarios covering policy, scope, independence and capacity, plus tests for decision replay, missing evidence, scorecards, backup coverage and economics. The [technical review invitation](https://github.com/hrtechifyed/Shreedha-Consulting/issues/16) concerns the preceding prototype. The [five-user pilot and independent HR review](WORKFORCE-PILOT.md) require separate evidence. No independent v3 result is claimed.
+
+The A2A v0.2.5 demo echo remains separate from the consent-gated v0.3.0 live exercise. No authorized partner target was listed at this revision. Local reference tests cannot establish external interoperability.

@@ -1,0 +1,10 @@
+{
+  "skills":["Routing","Reporting","Reconciliation"],
+  "demand":12,"setup":60000,"realization":65,
+  "workers":[
+    {"id":"Atlas","owner":"Operations","skills":["Routing","Reporting"],"history":[105,115,129],"capacity":100,"reserve":0,"authorized":true,"independent":true,"approved":true,"assigned":120,"completed":105,"reviewed":40,"correct":38,"onTime":95,"handoffs":25,"accepted":23,"benefit":30000,"target":32000,"cost":11000,"budget":10000},
+    {"id":"Brook","owner":"Delivery","skills":["Routing","Reporting"],"history":[81,74,65],"capacity":100,"reserve":10,"authorized":true,"independent":true,"approved":true,"assigned":70,"completed":68,"reviewed":45,"correct":44,"onTime":66,"handoffs":12,"accepted":12,"benefit":22000,"target":20000,"cost":8000,"budget":8500},
+    {"id":"Cedar","owner":"","skills":["Reconciliation","Reporting"],"history":[55,47,42],"capacity":100,"reserve":0,"authorized":true,"independent":false,"approved":true,"assigned":42,"completed":40,"reviewed":0,"correct":0,"onTime":35,"handoffs":8,"accepted":7,"benefit":14000,"target":15000,"cost":6000,"budget":6000},
+    {"id":"Delta","owner":"Finance","skills":["Reporting","Reconciliation"],"history":[60,65,70],"capacity":100,"reserve":5,"authorized":true,"independent":true,"approved":true,"assigned":68,"completed":63,"reviewed":30,"correct":27,"onTime":59,"handoffs":10,"accepted":9,"benefit":18000,"target":20000,"cost":10000,"budget":9500}
+  ]
+}

@@ -78,3 +78,75 @@ test('splitting cannot bypass responsibility, scope, approval or capacity contro
  }
  assert.equal(evaluateAssignment(input({...batch,transferMode:'partial',alternate:w(78,100,10)})).transfer.moved,12);
 });
+
+import {explainAssignment} from '../workforce-intelligence.mjs';
+import {plan} from '../workforce-intelligence-planning.mjs';
+import {readFileSync} from 'node:fs';
+const example=()=>JSON.parse(readFileSync(new URL('../workforce-intelligence-sample.json',import.meta.url)));
+// Cross every capacity boundary with each policy, independent duty and permission state.
+for(const transferMode of ['whole','partial','prohibited']){
+ for(const authorized of [false,true])for(const independent of [false,true]){
+  for(const spare of [0,1,8,12,21,22,23,24,50,100]){
+   test('Routing transfer '+JSON.stringify({transferMode,authorized,independent,spare}),()=>{
+    const alternate={...w(100-spare),authorized,independent};
+    const r=evaluateAssignment(input({...batch,alternate,transferMode}));
+    let expected=0;
+    if(authorized&&independent){
+     if(transferMode==='partial')expected=Math.min(23,spare);
+     if(transferMode==='whole'&&spare>=23)expected=23;
+    }
+    assert.equal(r.decision,expected?'DELEGATE':'BLOCK');
+    assert.equal(r.transfer.moved,expected);
+    assert.equal(r.transfer.remaining,23-expected);
+    assert.equal(r.transfer.sourceAfter+r.transfer.alternateAfter,223-spare);
+    assert.ok(r.transfer.alternateAfter<=100);
+    assert.equal(r.executed,false);
+   });
+  }
+ }
+}
+test('one change cannot conceal a second obstacle, and evidence replays',()=>{
+ const x=input({...batch,alternate:{...w(83),independent:false}});
+ const report=explainAssignment(x);
+ assert.equal(report.alternatives.length,3);
+ assert.ok(report.alternatives.every(a=>a.decision==='BLOCK'));
+ const saved=JSON.parse(JSON.stringify(report));
+ assert.deepEqual(explainAssignment(saved.input),saved);
+ x.alternate.independent=true;
+ assert.equal(report.input.alternate.independent,false);
+ assert.equal(explainAssignment(x).alternatives[0].decision,'DELEGATE');
+});
+test('missing facts do not receive a recommendation',()=>{
+ const r=explainAssignment(input({accountable:null,source:{...w(10),authorized:null}}));
+ assert.equal(r.decision,'INSUFFICIENT EVIDENCE');
+ assert.deepEqual(r.unknown,['source.authorized','accountable']);
+});
+test('scorecard, history, coverage and overlapping skills',()=>{
+ const r=plan(example());
+ assert.equal(r.agents[0].trend,'Sustained overload');
+ assert.equal(r.agents[0].performance.metrics.Quality,95);
+ assert.equal(r.agents[2].performance.total,null);
+ assert.deepEqual(r.unowned,['Cedar']);
+ assert.equal(r.coverage[0].primary,'Brook');
+ assert.deepEqual(r.coverage[1].backups,['Delta']);
+ assert.equal(r.coverage[2].gap,'Single point of failure');
+});
+test('authority and governance override high scores and spare capacity',()=>{
+ for(const change of [{independent:false},{approved:false},{authorized:false},{owner:''},{reserve:24},{reviewed:0,correct:0}]){
+  const x=example();Object.assign(x.workers[1],change);
+  assert.equal(plan(x).coverage[0].primary,null);
+ }
+});
+test('annual costs, break-even, zero denominators and downside',()=>{
+ const x=example(),r=plan(x);
+ assert.equal(r.annualCost,480000);assert.equal(r.annualValue,655200);
+ assert.equal(r.net,175200);assert.equal(r.roi,36.5);
+ x.realization=0;assert.equal(plan(x).roi,-100);
+ x.setup=0;for(const w of x.workers){w.cost=0;w.benefit=0}
+ assert.equal(plan(x).roi,null);assert.equal(plan(x).breakEven,null);
+});
+test('invalid business inputs rejected',()=>{
+ for(const change of [{completed:121},{correct:41},{reserve:100},{id:'Brook'},{history:[]},{approved:'yes'}]){
+  const x=example();Object.assign(x.workers[0],change);assert.throws(()=>plan(x));
+ }
+});

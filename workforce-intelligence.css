@@ -9,3 +9,14 @@
 @media(max-width:580px){.wi-hero h1{font-size:46px}.wi-orbit{width:min(100%,310px)}.wi-node{padding:8px 5px;min-width:76px;font-size:12px}.wi-node small{font-size:9px}.wi-core small{font-size:8px}.wi-formula{grid-template-columns:1fr;gap:10px}.wi-formula>b{font-size:19px}.wi-factors,.wi-maturity{grid-template-columns:repeat(2,minmax(0,1fr))}.wi-workers,.wi-input-pair,.wi-finding-grid,.wi-review-visual{grid-template-columns:1fr}.wi-donut{width:185px}.wi-donut strong{font-size:29px}.wi-donut span{font-size:12px}.wi-ticks{font-size:10px}.wi-legend{gap:7px;font-size:12px}.wi-flow{grid-template-columns:1fr}.wi-flow>div{gap:3px}.wi-outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.wi-track>div{transition:none}}
 body.aria-page-workforce-intelligence-html .aria-cosmic-intro{display:none!important}
+#planning summary,#wi-result summary{cursor:pointer;color:var(--wi-mint);padding:12px 0;font-weight:700}
+#portfolio-data,#decision-log{font:14px/1.5 monospace;background:#071326;color:#d9f4ff;width:100%;max-height:340px;overflow:auto;border:1px solid var(--wi-line);padding:12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#planning input{display:block;width:100%;accent-color:var(--wi-mint)}
+#planning output{color:var(--wi-mint);font-weight:700}
+#portfolio-results{overflow-wrap:anywhere}
+#portfolio-results .wi-finding-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px}
+#portfolio-results article{min-width:0}
+#portfolio-results meter{width:100%;height:16px;display:block}
+#portfolio-results h3{margin-top:12px}
+#wi-result,#decision{min-width:0;overflow-wrap:anywhere}
+#changes p{font-size:14px}

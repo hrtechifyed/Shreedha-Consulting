@@ -1,5 +1,5 @@
 // © 2026 HRTechify. See COPYRIGHT.md. Offline advisory model; not Phase 2 policy.
-export const policyRevision='aria.workforce.intelligence.prototype.v2';
+export const policyRevision='aria.workforce.intelligence.prototype.v3';
 export const scopes={monitor:'READ_INCIDENT_QUEUE',route:'ROUTE_INCIDENT',draft:'DRAFT_ROLE_CHANGE',execute:'EXECUTE_ROLE_CHANGE'};
 const finite=(v,min=0)=>typeof v==='number'&&Number.isFinite(v)&&v>=min;
 export function utilization(load,capacity,reserve=0){
@@ -92,4 +92,47 @@ export function evaluateAssignment(input){
  if(mode==='transfer')return result(auth,'BLOCK',!comparable?'Work estimates are not comparable.':proposedAlternate.pct>100?'The whole transfer would exceed recipient capacity.':'The recipient is ineligible.','Do not transfer; seek a qualified alternative or revise the plan.',checks);
  if(!comparable)return result(auth,'ESCALATE','Authority remains active but capacity estimates cannot be compared.','Validate demand and effective capacity before reassigning.',checks);
  return result(auth,deadlineAllowsQueue?'QUEUE':'ESCALATE','Authority remains active, but neither assignment fits the available modeled capacity.',deadlineAllowsQueue?'Queue only within the service deadline; recheck at dispatch.':'Reprioritize demand or obtain qualified capacity before the deadline.',checks);
+}
+
+// The counterfactual changes one input and runs the same policy again.
+// No change here grants real authority or alters the original evidence.
+export function explainAssignment(input) {
+ const snapshot=structuredClone(input);
+ if(snapshot.grantEvents===undefined)delete snapshot.grantEvents;
+ const unknown=[];
+ for(const role of ['source','alternate']){
+  for(const field of ['authorized','qualified','independent','load','capacity']){
+   if(input[role]?.[field]==null)unknown.push(role+'.'+field);
+  }
+ }
+ for(const field of ['action','demand','approval','accountable','comparable','deadlineAllowsQueue']){
+  if(input[field]==null)unknown.push(field);
+ }
+ if(unknown.length)return {policyRevision,input:snapshot,unknown,decision:'INSUFFICIENT EVIDENCE',executed:false,alternatives:[]};
+ const result=evaluateAssignment(input);
+ const alternatives=[];
+ function tryChange(label,change){
+  const variant=structuredClone(snapshot);
+  change(variant);
+  const next=evaluateAssignment(variant);
+  alternatives.push({label,decision:next.decision,reason:next.reason,moved:next.transfer.moved});
+ }
+ const role=input.mode==='transfer'?'alternate':'source';
+ const worker=input[role];
+ if(result.grant&&!result.grant.valid)tryChange('Fresh queue with an unchanged grant',v=>v.grantEvents=['grant','queue','dispatch']);
+ if(!worker.authorized)tryChange('Required scope confirmed',v=>v[role].authorized=true);
+ if(!worker.qualified)tryChange('Required capability confirmed',v=>v[role].qualified=true);
+ if(!independent(worker))tryChange('Separate reviewer takes over audit duties',v=>{
+  v[role].independent=true;
+  v[role].primary_responsibilities=(worker.primary_responsibilities??[]).filter(d=>independent({independent:true,primary_responsibilities:[d]}));
+ });
+ if(!input.accountable)tryChange('Single owner and escalation contact confirmed',v=>v.accountable=true);
+ if(input.approval==='missing'||(input.action==='execute'&&input.approval==='not_required'))
+  tryChange('Simulated approval received',v=>v.approval='simulated_valid');
+ if(!input.comparable)tryChange('Work estimates confirmed comparable',v=>v.comparable=true);
+ const additional=worker.load+input.demand+(worker.reserve??0)-worker.capacity;
+ if(additional>0)tryChange('Add '+additional+' capacity units to the selected agent',v=>v[role].capacity+=additional);
+ if(input.mode==='transfer'&&input.action==='route'&&input.transferMode!=='prohibited'&&input.demand>result.other.headroom&&result.other.headroom>0)
+  tryChange(input.transferMode==='partial'?'Require a whole transfer':'Confirm a divisible batch',v=>v.transferMode=input.transferMode==='partial'?'whole':'partial');
+ return {policyRevision,input:snapshot,unknown,decision:result.decision,result,alternatives,executed:false};
 }
