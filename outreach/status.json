@@ -1,8 +1,8 @@
 {
   "schema": "aria.outreach.public-status.v1",
   "phase": "Phase 3 — Live agent interoperability",
-  "status": "original_attempt_unmatched_followup_blocked_before_dispatch",
-  "approved_targets": 2,
+  "status": "reconfirmed_one_shot_authorized",
+  "approved_targets": 3,
   "live_attempts_verified": 1,
   "correlated_responses_verified": 0,
   "last_verified_attempt": {
@@ -11,7 +11,7 @@
     "evidence_url": "https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/51119541232",
     "result_path": "outreach/hekt-nova-phase3-result.json"
   },
-  "notes": "Original exchange: HTTP 200, matching RPC ID, challenge unmatched. Operator reported a parser correction. The separately approved follow-up workflow stopped before reservation or external POST because consent evidence links contained fragments rejected by the URL validator; no retry. One live attempt, zero correlated replies; P6 incomplete.",
+  "notes": "Original exchange: HTTP 200, matching RPC ID, challenge unmatched. Operator reported a parser correction. The separately approved follow-up workflow stopped before reservation or external POST because consent evidence links contained fragments rejected by the URL validator; no retry. One live attempt, zero correlated replies; P6 incomplete. Operator reconfirmed one new one-shot request; no new execution result yet.",
   "separate_demo": {
     "attempts": 1,
     "correlated_echoes": 1,
