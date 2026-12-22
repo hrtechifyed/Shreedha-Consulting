@@ -1,0 +1,35 @@
+name: ARIA one-time public Echo demo compatibility
+on:
+  push:
+    branches: [main]
+    paths: ['outreach/echo-demo-once.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: aria-echo-demo-consent-20261222
+  cancel-in-progress: false
+jobs:
+  one-shot:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Atomically consume one-time founder approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node -e "if(Date.now()>=Date.parse('2026-12-22T02:30:00Z'))process.exit(1)"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/aria-demo-echo-consent-20261222" -f "sha=$GITHUB_SHA" >/dev/null
+      - name: Send one synthetic demo greeting
+        env:
+          DEMO_CONSENT_RESERVED: "yes"
+        run: node outreach/echo-demo-once.mjs
