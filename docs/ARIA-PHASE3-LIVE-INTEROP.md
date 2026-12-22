@@ -1,6 +1,6 @@
 # ARIA Phase 3 — controlled live agent communication
 
-Status: **awaiting independent operator consent**. The Phase 1 agreement remains offline-only. An invitation was sent via the existing GitHub discussion's notification reply channel on 22 Dec 2026 IST; public posting and counterparty response must be verified separately. No external agent endpoint was approved or contacted by the new workflow.
+Status: **mutual consent recorded; awaiting one-shot dispatch**. See [HEKT-NOVA consent](HEKT-NOVA-PHASE3-CONSENT.md). The Phase 1 agreement remains offline-only. An invitation was sent via the existing GitHub discussion's notification reply channel on 22 Dec 2026 IST; public posting and counterparty response must be verified separately. The HEKT-NOVA endpoint is now approved, but no formal Phase 3 request has yet been made.
 
 ## The next experiment
 

@@ -22,6 +22,8 @@ export function authorizeTarget(pack,id,now=Date.now()){
  const t=entries[0];
  if(t.status!=='approved'||!validId(t.consentId)||pack.targets.filter(x=>x?.consentId===t.consentId).length!==1||t.protocol!=='A2A-0.3.0-JSONRPC'||t.maxAttempts!==1||t.zeroCost!==true||t.noAuth!==true||t.noExternalActions!==true||t.publishRedacted!==true||typeof t.operator!=='string'||!t.operator.trim()||typeof t.founder!=='string'||!t.founder.trim())throw Error('Missing operator/founder consent, privacy, one-shot and zero-cost gates');
  publicHttps(t.consentUrl);publicHttps(t.founderApprovalUrl);
+ if(t.maxRequestBytes!==undefined&&(!Number.isSafeInteger(t.maxRequestBytes)||t.maxRequestBytes<1||t.maxRequestBytes>2048))throw Error('Invalid approved payload limit');
+ if(t.expectedResponseKind!==undefined&&(t.expectedResponseKind!=='message'||t.expectedResponseRole!=='agent'))throw Error('Invalid approved response type');
  const url=publicHttps(t.endpoint),from=utc(t.validFrom),until=utc(t.validUntil);
  if(until<=from||now<from||now>=until)throw Error('Consent not active');
  return {...t,endpoint:url.href};
@@ -37,7 +39,7 @@ export function makeGreeting(){
  return {challenge,id,messageId,ack,request};
 }
 const parts=x=>Array.isArray(x)?x.filter(p=>p?.kind==='text'&&typeof p.text==='string').map(p=>p.text):[];
-export function assessResponse(status,bytes,greeting){
+export function assessResponse(status,bytes,greeting,expectedKind){
  const base={httpStatus:status,responseDigest:hash(bytes),responseBytes:bytes.length,rpcIdMatched:false,challengeMatched:false};
  if(status<200||status>=300)return {...base,outcome:'http_rejected'};
  let body;try{body=JSON.parse(bytes.toString('utf8'))}catch{return {...base,outcome:'invalid_json_response'}}
@@ -46,6 +48,9 @@ export function assessResponse(status,bytes,greeting){
  if(body.error)return {...base,outcome:'rpc_error'};
  const r=body.result;
  if(!r||typeof r!=='object')return {...base,outcome:'missing_result'};
+ if(expectedKind==='message'&&(r.kind!=='message'||r.role!=='agent'))return {...base,outcome:'unexpected_response_type'};
+ if(r.kind==='message'){base.responseKind='message';base.responseRole=r.role==='agent'?'agent':'other';}
+ else if(r.kind==='task')base.responseKind='task';
  let texts=[];
  // Only explicit agent replies or completed artifacts count; echoed input/history/metadata never do.
  if(r.kind==='message'&&r.role==='agent')texts=parts(r.parts);
@@ -75,11 +80,12 @@ export async function postOnce(endpoint,body){
 }
 export async function runHello(pack,id,transport=postOnce,now=Date.now()){
  const target=authorizeTarget(pack,id,now),hello=makeGreeting(),body=Buffer.from(JSON.stringify(hello.request));
+ if(target.maxRequestBytes!==undefined&&body.length>target.maxRequestBytes)throw Error('Approved payload limit exceeded; no request sent');
  const started=Date.now();
  const record={schema:SCHEMA,targetId:target.id,consentId:target.consentId,startedAt:new Date(started).toISOString(),requestId:hello.id,messageId:hello.messageId,requestDigest:hash(body),requestBytes:body.length,attemptCount:1,launchAttemptStarted:true,identityVerified:false,businessExecutionVerified:false};
  try{
   const response=await transport(target.endpoint,body);
-  Object.assign(record,assessResponse(response.status,response.bytes,hello));
+  Object.assign(record,assessResponse(response.status,response.bytes,hello,target.expectedResponseKind));
  }catch{Object.assign(record,{outcome:'attempt_no_confirmed_http_response',rpcIdMatched:false,challengeMatched:false})}
  return {...record,finishedAt:new Date().toISOString(),elapsedMs:Date.now()-started};
 }

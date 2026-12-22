@@ -1,12 +1,12 @@
 {
   "schema": "aria.outreach.public-status.v1",
   "phase": "Phase 3 — Live agent interoperability",
-  "status": "awaiting_counterparty_consent",
-  "approved_targets": 0,
+  "status": "mutual_consent_recorded_awaiting_one_shot_dispatch",
+  "approved_targets": 1,
   "live_attempts_verified": 0,
   "correlated_responses_verified": 0,
   "last_verified_attempt": null,
-  "notes": "HEKT-NOVA indicated willingness pending a sandbox (maintainer-provided reply); no exact endpoint or consent window approved. Local Python reference exchange and 14/14 first-party test groups passed; Official SDK 0.3.22 CI passed 5/5 reference tests, 3 reverse-direction checks, and 12/12 Worker regression groups against local source. No production deployment. Local tests and offline reviews are not live external outreach. Separately, one owner-approved v0.2.5 public demo echo succeeded; formal Phase 3 counts exclude this test.",
+  "notes": "HEKT-NOVA operator consent and separate founder approval recorded for one synthetic v0.3.0 message/send in the authorized UTC window; no live formal Phase 3 attempt yet. Local SDK reference and separate v0.2.5 demo results retain their prior classifications.",
   "separate_demo": {
     "attempts": 1,
     "correlated_echoes": 1,

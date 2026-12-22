@@ -1,0 +1,14 @@
+# HEKT-NOVA Phase 3 consent — 22 December 2026
+
+[Operator-approved public consent](https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20632356) was independently retrieved from the GitHub notification. The founder explicitly approved one consent-gated live test in this conversation on 22 December 2026, with zero additional spending, no retries and no credentials. This is a project record of that approval, not a cryptographic signature.
+
+- Target ID: `hekt-nova-phase3`; consent ID: `hekt-nova-phase3-20261222`.
+- POST: `https://hekt-nova-phase3-sandbox.urbisjuridica.workers.dev/a2a`; permitted discovery GET: `https://hekt-nova-phase3-sandbox.urbisjuridica.workers.dev/.well-known/agent-card.json`.
+- A2A v0.3.0 JSON-RPC message/send; no authentication or fees.
+- UTC window 2026-12-22T13:30:00Z to 2026-12-25T23:59:59Z (harness uses exclusive upper bound).
+- Request <= 2048 bytes; synchronous agent message containing exact ARIA-ACK challenge and matching RPC ID.
+- Strictly stateless per operator; no database, ledger, callback, polling, external action or persistent effects. The operator discloses AI-assisted deployment and note.
+- Redacted factual result publication consented. No raw challenge or response published. No identity or business execution verification claimed.
+- The existing manual-only GitHub Actions workflow reserves the one-use consent tag before dispatch. Never rerun. Offline generated request is 509 bytes and the target-specific guards enforce the cap and explicit agent-message response. No external sandbox request made as part of preparation.
+
+Status: authorized, awaiting single manual workflow dispatch. P6 requires actual correlated live result and separate independent evidence; P7 remains outside this test.

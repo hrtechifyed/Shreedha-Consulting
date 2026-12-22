@@ -36,3 +36,13 @@ test('one injected fake request, no retry, raw response withheld, no identity or
  calls=0;const failed=await runHello(pack(),t.id,async()=>{calls++;throw Error('network unavailable')},now);assert.equal(calls,1);assert.equal(failed.outcome,'attempt_no_confirmed_http_response');
  await assert.rejects(()=>runHello({schema:'aria.outreach.allowlist.v1',targets:[]},t.id,()=>{throw Error('must not run')},now),/No unique approved target/);
 });
+
+test('partner-specific payload and agent-message bounds fail closed',async()=>{
+ let calls=0;
+ const strict={maxRequestBytes:2048,expectedResponseKind:'message',expectedResponseRole:'agent'};
+ const reply=async(url,b)=>{calls++;assert.ok(b.length<=2048); const p=JSON.parse(b);const ack=p.params.message.parts[0].text.match(/ARIA-ACK:[a-f0-9]{32}/)[0];
+ return {status:200,bytes:Buffer.from(JSON.stringify({jsonrpc:'2.0',id:p.id,result:{kind:'message',role:'agent',parts:[{kind:'text',text:ack}]}}))}};
+ const r=await runHello(pack(strict),t.id,reply,now);assert.equal(calls,1);assert.equal(r.responseKind,'message');assert.equal(r.responseRole,'agent');assert.equal(r.outcome,'correlated_response');
+ await assert.rejects(()=>runHello(pack({...strict,maxRequestBytes:10}),t.id,reply,now),/payload limit exceeded/);assert.equal(calls,1);
+ const g=makeGreeting();assert.equal(assessResponse(200,Buffer.from(JSON.stringify({jsonrpc:'2.0',id:g.id,result:{kind:'task',status:{state:'completed'},artifacts:[{parts:[{kind:'text',text:g.ack}]}]}})),g,'message').outcome,'unexpected_response_type');
+});
