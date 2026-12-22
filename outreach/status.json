@@ -6,5 +6,5 @@
   "live_attempts_verified": 0,
   "correlated_responses_verified": 0,
   "last_verified_attempt": null,
-  "notes": "Preparation only. No approved live endpoint or executed external greeting is recorded. Offline reviews and public guide usage are not live outreach."
+  "notes": "HEKT-NOVA indicated willingness pending a sandbox (maintainer-provided reply); no exact endpoint or consent window approved. Local Python reference exchange and 14/14 first-party test groups passed; SDK CI pending. Local tests and offline reviews are not live external outreach."
 }

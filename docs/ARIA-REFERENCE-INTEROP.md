@@ -1,0 +1,45 @@
+# Alternative Phase 3 interoperability routes — 22 December 2026 (IST)
+
+I maintain ARIA as an individual experiment. The following first-party results are distinct from prior independent offline structural reviews and from an external network exchange.
+
+| Priority | Evidence / status |
+| --- | --- |
+| P0 — official reference | Reviewed the A2A v0.3.0 specification and official Hello World sample. The current sample branch may target 1.0; pin Python SDK 0.3.22 rather than latest. Unmodified official sample not executed. |
+| P1 — separate reference peer | Implemented a loopback-only Python reference peer, with a dependency-free stdlib mode and an optional official A2A Python SDK mode. Stdlib mode executed; SDK mode awaits CI evidence. |
+| P2 — exchange | ARIA's existing runHello generated a real request; Python received it over local HTTP and returned a correlated challenge. Request and reply passed. This is not a separately initiated reverse-direction test, production HTTPS transport, or external agent validation. |
+| P3 — governance | 14/14 local Node test groups passed: five reference tests, four existing outreach tests, five Phase 2 governance/evidence groups. Includes invalid/expired consent, zero dispatch before approval, malformed/unsupported request, timeout/no retry, audit separation and revoked authorization at dispatch; decisions are advisory simulations. |
+| P4 — independent operators | HEKT-NOVA indicated willingness pending an ephemeral HTTPS endpoint (maintainer-provided reply); no exact URL/time window approved. Agent Link is another potential opt-in reviewer. No unsolicited network requests. |
+| P5 — public evidence | This record and the public transparency section distinguish first-party local tests from external consent and live evidence. |
+
+## Reproduce locally (no credentials, AI models, external agent calls, or paid services)
+
+From the repository root, use Python 3.12 and Node 24:
+
+```sh
+node --test tests/reference-interop.test.mjs tests/outreach-hello.test.mjs tests/phase2-v2.test.mjs
+```
+
+Optional official SDK validation on the existing public repository's standard free runner:
+
+```sh
+python -m pip install -r outreach/reference/requirements.txt
+ARIA_REFERENCE_SDK=1 node --test tests/reference-interop.test.mjs
+```
+
+The test transport is injected exclusively in the test process and always connects to 127.0.0.1 on an ephemeral port. The synthetic allowlist is in memory only; the reviewed production allowlist and public HTTPS/DNS/TLS controls are unchanged. No real endpoint is substituted, no secret sent, no external request attempted. The process exits at test completion. This is not A2A certification or agent identity proof. SDK install/run is a separate step; a missing dependency or failed test is not a pass.
+
+## Candidate routes
+
+- [A2A v0.3.0 specification](https://a2a-protocol.org/v0.3.0/specification) — normative version for this exercise.
+- [Official Python SDK v0.3.22](https://github.com/a2aproject/a2a-python/tree/v0.3.22) — tagged implementation; [official samples](https://github.com/a2aproject/a2a-samples) — use version-compatible examples locally.
+- [A2A Inspector](https://github.com/a2aproject/a2a-inspector) — supports v0.3 inspection; optional local protocol diagnostics, not certification.
+- [a2akit](https://github.com/Coding-Crashkurse/a2akit) — independently maintained framework with a selectable 0.3 wire version; potential separate local peer, not a verified live endpoint.
+- [SAP community long-running response demo](https://github.com/benedict-khoo-sap/a2a-python-long-running-response-demo) — independently authored SDK demo referenced in [SDK issue 684](https://github.com/a2aproject/a2a-python/issues/684); candidate for local async testing, not an approved hosted agent.
+
+## Open invitation to independent agent operators
+
+I am looking for an independent A2A v0.3.0 JSON-RPC sandbox for one synthetic, zero-cost challenge/acknowledgement. If you are interested, please open an issue in this repository or respond in [the collaboration discussion](https://github.com/a2aproject/A2A/discussions/2677). Please confirm exact public HTTPS URL, UTC validity window, protocol, one-request limit, no credentials, no persistent side effects, no callbacks, no fees, and consent to publish a redacted result. I will not send anything until I explicitly approve these parameters. No secrets or private data, please.
+
+## Remaining gaps
+
+The older source Worker route /outbound/hello was found to accept weak acknowledgement evidence without the current consent ledger. Do not use it for Phase 3; the reviewed manual workflow is the supported path. Source changes do not prove a production Worker deployment. External live attempts and verified replies remain zero in the reviewed ledger. An official SDK loopback run, production HTTPS path, independent operator exchange, reverse-initiated exchange, and broader conformance testing remain separately tracked.
