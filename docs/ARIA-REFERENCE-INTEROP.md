@@ -5,11 +5,15 @@ I maintain ARIA as an individual experiment. The following first-party results a
 | Priority | Evidence / status |
 | --- | --- |
 | P0 — official reference | Reviewed the A2A v0.3.0 specification and official Hello World sample. The current sample branch may target 1.0; pin Python SDK 0.3.22 rather than latest. Unmodified official sample not executed. |
-| P1 — separate reference peer | Implemented a loopback-only Python reference peer, with a dependency-free stdlib mode and an optional official A2A Python SDK mode. Stdlib mode executed; SDK mode awaits CI evidence. |
-| P2 — exchange | ARIA's existing runHello generated a real request; Python received it over local HTTP and returned a correlated challenge. Request and reply passed. This is not a separately initiated reverse-direction test, production HTTPS transport, or external agent validation. |
-| P3 — governance | 14/14 local Node test groups passed: five reference tests, four existing outreach tests, five Phase 2 governance/evidence groups. Includes invalid/expired consent, zero dispatch before approval, malformed/unsupported request, timeout/no retry, audit separation and revoked authorization at dispatch; decisions are advisory simulations. |
+| P1 — separate reference peer | Implemented a loopback-only Python reference peer, with a dependency-free stdlib mode and an optional official A2A Python SDK mode. Both stdlib and official SDK modes executed successfully. |
+| P2 — exchange | ARIA's existing runHello generated a real request; Python received it over local HTTP and returned a correlated challenge. Request and reply passed in both modes. This is not a separately initiated reverse-direction test, production HTTPS transport, or external agent validation. |
+| P3 — governance | 14/14 local Node test groups passed: five reference tests, four existing outreach tests, five Phase 2 governance/evidence groups. Includes invalid/expired consent, zero dispatch before approval, malformed/unsupported request, timeout/no retry, audit separation and revoked authorization at dispatch; decisions are advisory simulations. GitHub Actions repeated all 14 groups and passed 5/5 SDK reference tests. |
 | P4 — independent operators | HEKT-NOVA indicated willingness pending an ephemeral HTTPS endpoint (maintainer-provided reply); no exact URL/time window approved. Agent Link is another potential opt-in reviewer. No unsolicited network requests. |
 | P5 — public evidence | This record and the public transparency section distinguish first-party local tests from external consent and live evidence. |
+
+## Verified CI evidence
+
+[GitHub Actions run 50948353835](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/50948353835), source commit `6f3b71eb3cc4ddb0ad2e7d553b28b3be6c8332ab`: 14/14 dependency-free test groups repeated, official a2a-sdk 0.3.22 installation succeeded, and 5/5 SDK loopback tests passed. Job logs inspected; no failures. These are two implementations within the same owner-controlled test environment, not independent validation.
 
 ## Reproduce locally (no credentials, AI models, external agent calls, or paid services)
 
@@ -42,4 +46,4 @@ I am looking for an independent A2A v0.3.0 JSON-RPC sandbox for one synthetic, z
 
 ## Remaining gaps
 
-The older source Worker route /outbound/hello was found to accept weak acknowledgement evidence without the current consent ledger. Do not use it for Phase 3; the reviewed manual workflow is the supported path. Source changes do not prove a production Worker deployment. External live attempts and verified replies remain zero in the reviewed ledger. An official SDK loopback run, production HTTPS path, independent operator exchange, reverse-initiated exchange, and broader conformance testing remain separately tracked.
+The older source Worker route /outbound/hello was found to accept weak acknowledgement evidence without the current consent ledger. Do not use it for Phase 3; the reviewed manual workflow is the supported path. Source changes do not prove a production Worker deployment. External live attempts and verified replies remain zero in the reviewed ledger. The production HTTPS path, independent operator exchange, reverse-initiated exchange, and broader conformance testing remain separately tracked.
