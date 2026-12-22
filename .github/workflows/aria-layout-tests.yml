@@ -6,6 +6,7 @@ on:
       - "*.html"
       - "aria-layout.css"
       - "tests/ui-layout.mjs"
+      - "tests/mobile-footer.mjs"
       - "tests/receipt-panel.mjs"
       - "tests/governance-lab-browser.mjs"
       - "tests/hr-leadership-browser.mjs"
@@ -22,7 +23,9 @@ on:
   pull_request:
     paths:
       - "*.html"
+      - "aria-cosmic-theme.css"
       - "tests/ui-layout.mjs"
+      - "tests/mobile-footer.mjs"
       - "tests/receipt-panel.mjs"
       - "tests/governance-lab-browser.mjs"
       - "tests/hr-leadership-browser.mjs"
@@ -60,3 +63,18 @@ jobs:
           name: aria-layout-failure-screenshots
           path: layout-failures/*.png
           if-no-files-found: ignore
+
+  mobile-footer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Install Chromium and WebKit for mobile viewport checks
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Verify circular footer logo and mobile viewport
+        run: node tests/mobile-footer.mjs

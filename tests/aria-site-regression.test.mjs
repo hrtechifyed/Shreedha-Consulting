@@ -8,7 +8,7 @@ test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
   for(const asset of ['aria-site-nav.css','aria-site-nav.js','aria-cosmic-theme.css','aria-cosmic-init.js']){
-   assert.equal(html.split(asset+'?v=20261222-ui4').length,2,page+' must load the shared '+asset+' once');
+   assert.equal(html.split(asset+'?v=20261222-ui5').length,2,page+' must load the shared '+asset+' once');
   }
   assert.ok(html.includes('<main'),page+' must have main landmark');
   assert.ok(html.indexOf('aria-cosmic-theme.css')>html.indexOf('</style>'),page+' theme must follow base inline styles');
@@ -94,6 +94,8 @@ test('footer identity order and CTA contrast are shared',()=>{
  assert.match(nav,/HRTechify — People • Technology • Growth/);
  assert.match(nav,/footer\.insertBefore\(a,copyright\)/);
  assert.match(css,/footer \.aria-footer-stack/);
+ assert.match(css,/aria-footer-hrtechify-logo\{[^}]*width:84px!important;height:84px!important/);
+ assert.doesNotMatch(css,/aria-footer-hrtechify-logo\{[^}]*width:max-content/);
  assert.match(css,/color:#092432!important/);
 });
 
