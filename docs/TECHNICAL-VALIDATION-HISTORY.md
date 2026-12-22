@@ -130,3 +130,8 @@ The [operator's public report](https://github.com/a2aproject/A2A/discussions/267
 ### Separate founder-authorized follow-up
 
 Founder approval recorded after the website redesign; one fresh consent ID `hekt-nova-phase3-followup-20261222` now authorizes exactly one follow-up within the original window, same endpoint and unchanged harness. Original result remains immutable. No follow-up dispatch or result claimed in this entry.
+
+
+## 22 December 2026 (IST) — Follow-up blocked before dispatch
+
+[Workflow run 51127243014](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/51127243014) (commit `8250ef4`) failed at the reserve validation step at 17:46:57 UTC. Both consent evidence links contained URL fragments, which the existing HTTPS validator rejects. The hello job was skipped: zero new agent POSTs, zero new response, no consent reservation, no retry. This is a preflight defect in ARIA's configuration, not a partner failure. The original live attempt and scores remain unchanged. The follow-up record is closed to prevent reuse. Evidence URLs are normalized for validation, with precise anchors retained as documentary fields. No endpoint constraint relaxed. [Redacted preflight record](../outreach/hekt-nova-phase3-followup-preflight.json). P6 and P7 remain incomplete.

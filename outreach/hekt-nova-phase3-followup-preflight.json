@@ -1,0 +1,21 @@
+{
+  "schema": "aria.outreach.preflight.v1",
+  "targetId": "hekt-nova-phase3-followup",
+  "consentId": "hekt-nova-phase3-followup-20261222",
+  "runId": "51127243014",
+  "commit": "8250ef457f5378476b3c9dc46a1f4c50bfd4761d",
+  "checkedAt": "2026-12-22T17:46:57.624918Z",
+  "outcome": "blocked_before_dispatch",
+  "gate": "reserve",
+  "gateJobId": 157888201323,
+  "helloJobId": 157888333800,
+  "helloJobStatus": "skipped",
+  "attemptCount": 0,
+  "externalPostSent": false,
+  "consentReserved": false,
+  "reason": "Consent evidence URL fragments violate the existing strict HTTPS URL validator. The endpoint itself matched the approved target.",
+  "evidenceUrl": "https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/51127243014",
+  "retryAuthorized": false,
+  "identityVerified": false,
+  "businessExecutionVerified": false
+}

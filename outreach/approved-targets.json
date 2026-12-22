@@ -30,11 +30,11 @@
     {
       "id": "hekt-nova-phase3-followup",
       "consentId": "hekt-nova-phase3-followup-20261222",
-      "status": "approved",
+      "status": "closed_preflight",
       "operator": "HEKT-NOVA / Geraud d'Aniort (operator-approved, AI-assisted disclosure)",
       "founder": "Anurag Sinha",
-      "consentUrl": "https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20633031",
-      "founderApprovalUrl": "https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/docs/HEKT-NOVA-PHASE3-CONSENT.md#follow-up-authorization",
+      "consentUrl": "https://github.com/a2aproject/A2A/discussions/2677",
+      "founderApprovalUrl": "https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/docs/HEKT-NOVA-PHASE3-CONSENT.md",
       "protocol": "A2A-0.3.0-JSONRPC",
       "endpoint": "https://hekt-nova-phase3-sandbox.urbisjuridica.workers.dev/a2a",
       "discovery": "https://hekt-nova-phase3-sandbox.urbisjuridica.workers.dev/.well-known/agent-card.json",
@@ -51,7 +51,9 @@
       "publishRedacted": true,
       "expectedResponseKind": "message",
       "expectedResponseRole": "agent",
-      "consentCommentUrl": "https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20633031"
+      "consentCommentUrl": "https://github.com/a2aproject/A2A/discussions/2677#discussioncomment-20633031",
+      "founderApprovalSectionUrl": "https://github.com/hrtechifyed/Shreedha-Consulting/blob/main/docs/HEKT-NOVA-PHASE3-CONSENT.md#follow-up-authorization",
+      "closureReason": "Follow-up workflow blocked before consent reservation or external send; no retries authorized."
     }
   ]
 }

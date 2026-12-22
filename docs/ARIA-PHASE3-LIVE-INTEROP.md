@@ -2,6 +2,8 @@
 
 Status: **one authorized live attempt; response received but challenge unmatched; no retry**. See [HEKT-NOVA consent](HEKT-NOVA-PHASE3-CONSENT.md). The Phase 1 agreement remains offline-only. An invitation was sent via the existing GitHub discussion's notification reply channel on 22 Dec 2026 IST; public posting and counterparty response must be verified separately. The HEKT-NOVA consent was consumed in [run #1](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/51119541232). HTTP 200, JSON-RPC ID and message/agent type matched; exact challenge did not match. The workflow failed closed. See [redacted evidence](../outreach/hekt-nova-phase3-result.json). P6 remains incomplete; no retries under this consent.
 
+Separate founder-approved follow-up: [run 51127243014](https://github.com/hrtechifyed/Shreedha-Consulting/actions/runs/51127243014) stopped at consent preflight before any new POST; see [redacted preflight record](../outreach/hekt-nova-phase3-followup-preflight.json). No retry and no new live result.
+
 ## The next experiment
 
 A single public HTTPS A2A v0.3.0 JSON-RPC message/send to an independently operated, consented sandbox with a unique 128-bit random challenge, a random RPC ID and message ID. Ask for exactly ARIA-ACK: followed by the challenge in an explicit agent response or completed task artifact. This is a connectivity exercise, not a business task, inference-quality evaluation, or cryptographic identity proof. No paid service, credential transmission, confidential data, retry, callback, polling, redirect, external action, or publication of raw response. A correlated response is not independent authorship or completed business work.

@@ -46,3 +46,16 @@ test('partner-specific payload and agent-message bounds fail closed',async()=>{
  await assert.rejects(()=>runHello(pack({...strict,maxRequestBytes:10}),t.id,reply,now),/payload limit exceeded/);assert.equal(calls,1);
  const g=makeGreeting();assert.equal(assessResponse(200,Buffer.from(JSON.stringify({jsonrpc:'2.0',id:g.id,result:{kind:'task',status:{state:'completed'},artifacts:[{parts:[{kind:'text',text:g.ack}]}]}})),g,'message').outcome,'unexpected_response_type');
 });
+
+import {readFileSync} from 'node:fs';
+test('exact consent register preflight: documentary anchors separate from strict endpoint URLs; closed consent cannot send',()=>{
+ const ledger=JSON.parse(readFileSync(new URL('../outreach/approved-targets.json',import.meta.url),'utf8'));
+ for(const row of ledger.targets){
+  const historical=Date.parse(row.validFrom)+1000;
+  const offline={...ledger,targets:ledger.targets.map(x=>x.id===row.id?{...x,status:'approved'}:x)};
+  assert.equal(authorizeTarget(offline,row.id,historical).endpoint,row.endpoint);
+  if(row.status!=='approved')assert.throws(()=>authorizeTarget(ledger,row.id,historical));
+ }
+ assert.throws(()=>authorizeTarget(pack({consentUrl:t.consentUrl+'#comment'}),t.id,now));
+ assert.throws(()=>authorizeTarget(pack({endpoint:t.endpoint+'#fragment'}),t.id,now));
+});
