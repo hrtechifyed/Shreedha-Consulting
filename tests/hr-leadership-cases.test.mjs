@@ -44,3 +44,12 @@ test('discoverability, local data and clearly labelled limits',()=>{
   assert.doesNotMatch(js,/\.innerHTML|localStorage|sessionStorage|WebSocket|sendBeacon/);
   for(const word of ['Suggested decision','Why and what to do next','Why it matters to the business','Who should own the decision'])assert.ok(js.includes(word));
 });
+
+test('v4 ownership overlay leaves historical catalogue intact and differentiates decision, process and action',()=>{
+ const js=read('hr-leadership-cases.js');
+ assert.match(js,/Business Leader \+ HR, jointly/);
+ assert.match(js,/People process owner \(HR only\)/);
+ assert.match(js,/Designate one accountable individual/);
+ assert.match(js,/Original case leads/);
+ for(const category of hr.categories)assert.ok(js.includes(category.code.replace('HR-','')+":'HR "));
+});

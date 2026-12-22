@@ -1,0 +1,653 @@
+{
+  "schema": "aria.phase2.ownership-review.v1",
+  "synthetic": true,
+  "submission_id": "7dd7ff32cb8a1f2075a72217471616dc",
+  "policy_revision": "aria.phase2.ownership-authorization.v4",
+  "policy_digest": "sha256:32e5f9f80615f0783b74825e0b5ed14423865f124deceab84f223431c25cbb0e",
+  "case_digest": "sha256:a4f95a351f5a3a6a4e7ab36db46c0ed8a3504b4371964de8da8e1763de53e838",
+  "answer_commitment": "sha256:275e711062e3eaebd7e7608c80166959144eca59a5ba6902f14eeee5b0b2994f",
+  "cases": [
+    {
+      "id": "a363b139541aaa415cbcc862",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "7414defb43a270a217a0ca5d",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        },
+        {
+          "id": "fictional-support",
+          "role": "operator"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": false,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "0b442f97b11765c501516257",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-business",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "2064bd3a11f4f115b829f14a",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        },
+        {
+          "id": "fictional-support",
+          "role": "operator"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "72704a43e7ebeada17d8e8a9",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": true
+    },
+    {
+      "id": "4b687d124a5952af7d147c03",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": null,
+      "escalation_required": false,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "a92d1be6828edf41aaf1c73b",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": false,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "d993a89192907a4f9bd26a5c",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "denied",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "1be2fefec7f883815f4cd7e3",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": null,
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "c51350866877d6ce11b98a27",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "5f3e165e638ae078273a68f1",
+      "kind": "talent",
+      "action": "Implement fictional development plan",
+      "actor_id": "fictional-business",
+      "action_accountable": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "7e452af02a23969298602d32",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        },
+        {
+          "id": "fictional-support",
+          "role": "operator"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": null,
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "fa0c3b39745fe6d68273f716",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": false,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "8e25c989891d3f207a8eb7c9",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": false,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "b1c38ec68f312f7b985fa9f6",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "missing",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "c65526c196b51a47d5274a21",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        },
+        {
+          "id": "fictional-support",
+          "role": "operator"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": null,
+      "escalation_required": false,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "ef628d5b61ded79f97f2ba1b",
+      "kind": "service",
+      "action": "Monitor current SLA queue",
+      "actor_id": "fictional-ops",
+      "action_accountable": [
+        {
+          "id": "fictional-ops",
+          "role": "service_owner"
+        }
+      ],
+      "decision_coowners": [],
+      "process_owner": null,
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": false,
+      "approval_status": "not_required",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "534e93f016a41c970d8109d1",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "95009b9b3868ef49a14580bf",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-business",
+        "role": "business_leader"
+      },
+      "escalation_contact": {
+        "id": "fictional-governance",
+        "role": "governance"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    },
+    {
+      "id": "e3d7f71b4a97b27eb37aa88e",
+      "kind": "talent",
+      "action": "Implement fictional retention plan",
+      "actor_id": "fictional-hr",
+      "action_accountable": [
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "decision_coowners": [
+        {
+          "id": "fictional-business",
+          "role": "business_leader"
+        },
+        {
+          "id": "fictional-hr",
+          "role": "hr"
+        }
+      ],
+      "process_owner": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_contact": {
+        "id": "fictional-hr",
+        "role": "hr"
+      },
+      "escalation_required": true,
+      "scope_granted": true,
+      "approval_required": true,
+      "approval_status": "simulated_valid",
+      "capacity_fits": true,
+      "independent_review_conflict": false
+    }
+  ],
+  "instructions": "Assess each fictional case independently, using case inputs only and your own decision rules. Assume an action-specific scope, approval, capacity and independence claim is as stated; no actual execution. Return execution_authorization (blocked or permitted_in_model), resolution_pathways as an array of zero or more unique codes from resolution_vocabulary sorted lexically, and reason (max 500 characters). Do not consult implementation, tests or answer key for a blind review; disclose previous exposure and assistance. If you consider rules ambiguous, state your assumption.",
+  "resolution_vocabulary": [
+    "confirm_business_hr_coownership",
+    "assign_hr_process_owner",
+    "assign_single_action_owner",
+    "designate_or_reassign_actor",
+    "identify_escalation_contact",
+    "identify_distinct_escalation_contact",
+    "confirm_delegation",
+    "do_not_proceed",
+    "request_human_approval",
+    "review_capacity",
+    "separate_review_from_execution"
+  ]
+}
