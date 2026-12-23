@@ -232,3 +232,19 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
  #aria-global-nav .aria-global-label{font-size:10.5px!important;line-height:1.2}
  #aria-global-nav .aria-global-icon{width:18px!important;height:18px!important;flex-basis:auto!important}
 }
+
+/* Mobile navigation repair: compact, non-overlapping header and full brand. */
+@media(max-width:700px){
+ #aria-global-nav{padding:6px 9px!important}
+ #aria-global-nav .aria-hud-shell{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:5px 10px!important;padding:10px 12px!important;min-height:0!important;border-radius:18px!important}
+ #aria-global-nav .aria-global-brand{grid-column:1;grid-row:1;min-width:0!important;max-width:100%;margin:0!important}
+ #aria-global-nav .aria-global-brandcopy{font-size:17px!important;white-space:normal!important;line-height:1.1!important}
+ #aria-global-nav .aria-global-brandcopy small{display:block!important;font-size:11px!important;letter-spacing:0!important;line-height:1.3!important;margin-top:3px!important;color:#a9f6e7!important}
+ #aria-global-nav .aria-more-menu{grid-column:2;grid-row:1}
+ #aria-global-nav .aria-contact-menu:not(.aria-more-menu){display:none!important}
+ #aria-global-nav .aria-global-links{grid-column:1/-1;grid-row:2;display:flex!important;justify-content:flex-start!important;gap:3px!important;overflow-x:auto!important;width:100%!important;min-width:0!important;padding:3px!important}
+ #aria-global-nav .aria-global-link{flex:0 0 auto!important;min-width:max-content!important;padding:7px 9px!important}
+ #aria-global-nav .aria-global-label{font-size:11px!important}
+ #aria-global-nav .aria-hud-signal{display:none!important}
+ #aria-global-nav .aria-contact-panel{right:0!important;max-height:65vh;overflow-y:auto}
+}
