@@ -11,11 +11,18 @@ function invalidate(){approvedInput=null;review.hidden=true;report.hidden=true;$
 function field(label,name,value,kind='text'){
  const l=node('label',label),i=kind==='select'?node('select'):node('input');i.name=name;i.required=true;i.autocomplete='off';if(kind==='select'){for(const [v,t] of [['','Choose yes or no'],['yes','Yes'],['no','No']]){const o=node('option',t);o.value=v;i.append(o)}}else{i.type=kind;if(kind==='number'){i.min='0';i.max='10000';i.step='any'}else i.maxLength=160;}i.value=value??'';l.append(i);return l;
 }
+function permissionField(values){
+ const box=node('fieldset',undefined,'aria-permission-group');box.append(node('legend','What is this agent allowed to do?'));
+ const entries=[['READ_QUEUE','View'],['DRAFT_CHANGE','Draft'],['CHANGE','Change'],['SEND','Send'],['NONE','None']];
+ for(const [code,label] of entries){const wrap=node('label',undefined,'aria-permission-choice'),input=node('input');input.type='checkbox';input.name='permission_choice';input.value=code;input.checked=code==='NONE'?values?.length===0:!!values?.includes(code);wrap.append(input,document.createTextNode(' '+label));box.append(wrap);}
+ box.addEventListener('change',event=>{const inputs=[...box.querySelectorAll('input')];if(event.target.value==='NONE'&&event.target.checked)inputs.filter(i=>i.value!=='NONE').forEach(i=>i.checked=false);if(event.target.value!=='NONE'&&event.target.checked)inputs.find(i=>i.value==='NONE').checked=false;});
+ box.append(node('small','Select every action this agent may perform. Choose None if it has no permissions.'));return box;
+}
 function add(data={}){
  if(list.children.length>=30){$('case-error').textContent='Maximum 30 agents per assessment.';return}
  const f=node('fieldset');f.dataset.agent=String(++counter);const legend=node('legend','Agent '+list.children.length+'');f.append(legend);
  const inputs=node('div',undefined,'worker-fields');
- inputs.append(field('Agent nickname (no real names)','worker_id',data.worker_id),field('Role','role',data.role),field('What does this agent do? (separate duties with commas)','primary_responsibilities',data.primary_responsibilities?.join(', ')),field('How busy is this agent? (% of capacity)','utilization_pct',data.utilization_pct,'number'),field('Delegated permissions (comma-separated, or NONE confirmed)','delegated_permissions',data.delegated_permissions?data.delegated_permissions.join(', ')||'NONE':''),field('Must a person approve its work before it acts?','human_approval_required',typeof data.human_approval_required==='boolean'?(data.human_approval_required?'yes':'no'):'','select'),field('Which job role is responsible for it?','reporting_to',data.reporting_to));
+ inputs.append(field('Agent nickname (no real names)','worker_id',data.worker_id),field('Role','role',data.role),field('What does this agent do? (separate duties with commas)','primary_responsibilities',data.primary_responsibilities?.join(', ')),field('How busy is this agent? (% of capacity)','utilization_pct',data.utilization_pct,'number'),permissionField(data.delegated_permissions),field('Must a person approve its work before it acts?','human_approval_required',typeof data.human_approval_required==='boolean'?(data.human_approval_required?'yes':'no'):'','select'),field('Which job role is responsible for it?','reporting_to',data.reporting_to));
  const remove=node('button','Remove agent','leader-action secondary danger');remove.type='button';remove.setAttribute('aria-label','Remove agent '+list.children.length);remove.addEventListener('click',()=>{if(!window.confirm('Remove this agent from your assessment?'))return;if(list.children.length<=1){$('case-error').textContent='Keep at least one agent.';return}f.remove();renumber();invalidate()});
  const actions=node('div',undefined,'aria-agent-actions');actions.append(remove);f.append(inputs,actions);list.append(f);renumber();invalidate();
 }
@@ -26,9 +33,9 @@ function gather(){
  if(!form.checkValidity())throw Error('Complete the required fields. Unknown approval or utilization cannot be assumed.');
  return [...list.querySelectorAll('fieldset')].map(f=>{
   const val=k=>f.querySelector('[name="'+k+'"]').value.trim();
-  const perm=val('delegated_permissions');
-  if(!perm)throw Error('Enter permissions or NONE if you confirmed no permissions are claimed.');
-  return {worker_id:val('worker_id'),role:val('role'),primary_responsibilities:split(val('primary_responsibilities')),utilization_pct:f.querySelector('[name=utilization_pct]').valueAsNumber,delegated_permissions:perm.toUpperCase()==='NONE'?[]:split(perm),human_approval_required:val('human_approval_required')==='yes',reporting_to:val('reporting_to')};
+  const selected=[...f.querySelectorAll('[name=permission_choice]:checked')].map(i=>i.value);
+  if(!selected.length)throw Error('Agent '+f.querySelector('legend').textContent+': select permissions or None.');
+  return {worker_id:val('worker_id'),role:val('role'),primary_responsibilities:split(val('primary_responsibilities')),utilization_pct:f.querySelector('[name=utilization_pct]').valueAsNumber,delegated_permissions:selected.includes('NONE')?[]:selected,human_approval_required:val('human_approval_required')==='yes',reporting_to:val('reporting_to')};
  });
 }
 function reviewInputs(e){
