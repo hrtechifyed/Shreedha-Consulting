@@ -248,3 +248,27 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
  #aria-global-nav .aria-hud-signal{display:none!important}
  #aria-global-nav .aria-contact-panel{right:0!important;max-height:65vh;overflow-y:auto}
 }
+
+/* ARIA 3.0: approved mobile bottom navigation. Desktop HUD unchanged. */
+@media(max-width:700px){
+ body.aria-global-enabled{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+ #aria-global-nav .aria-hud-shell{position:static!important}
+ #aria-global-nav .aria-global-links{
+  position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:2px!important;overflow:visible!important;z-index:2147482001!important;
+  padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px))!important;
+  background:#0d1a2c!important;border-top:1px solid #86d7cc65!important;
+  box-shadow:0 -10px 25px #0008!important;
+ }
+ #aria-global-nav .aria-global-link{
+  min-width:0!important;width:100%!important;min-height:51px!important;
+  display:flex!important;flex-direction:column!important;gap:3px!important;
+  justify-content:center!important;align-items:center!important;
+  padding:6px 2px!important;white-space:normal!important;border-radius:10px!important;
+ }
+ #aria-global-nav .aria-global-label{font-size:10px!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+ #aria-global-nav .aria-global-icon{width:20px!important;height:20px!important}
+ #aria-global-nav .aria-contact-panel{z-index:2147482002!important}
+}
+@media(max-width:360px){#aria-global-nav .aria-global-label{font-size:9px!important}}
