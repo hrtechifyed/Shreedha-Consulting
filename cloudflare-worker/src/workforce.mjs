@@ -33,8 +33,8 @@ export function assessWorkforce(rows){
  for(const w of workers){
   if(w.excess_pp>0)findings.push({worker_id:w.worker_id,priority:'high',action:'Validate workload baseline, queue and deadlines; reduce or reprioritize demand before transferring work.'});
   if(w.capacity_state==='low_utilization')findings.push({worker_id:w.worker_id,priority:'review',action:'Check available capacity, qualifications and separation of duties before any reassignment.'});
-  if(w.permission_check==='read_only_claims'||w.permission_check==='no_permissions_claimed')findings.push({worker_id:w.worker_id,priority:'review',action:'Confirm duties that require action have a separately authorized executor; read permissions do not grant execution.'});
-  if(w.human_approval_required||w.permission_check!=='read_only_claims')findings.push({worker_id:w.worker_id,priority:'review',action:'Confirm permitted actions, named approver and evidence of approval; drafting is not execution authority.'});
+  // Read-only or no-permission declarations are routine context, not an issue by themselves.
+  if(w.permission_check==='review_approval_scope'||w.permission_check==='review_non_read_scope')findings.push({worker_id:w.worker_id,priority:'review',action:'Confirm permitted actions, named approver and evidence of approval; drafting is not execution authority.'});
  }
  for(const s of shared_responsibilities)findings.push({responsibility:s.responsibility,priority:s.cross_reporting_lines?'high':'review',action:'Check whether scope is identical. Assign one accountable owner per service and define handoffs.'});
  return {schema,mode:'deterministic',synthetic:true,workers,shared_responsibilities,findings,
@@ -61,8 +61,8 @@ export function assessAssignment(events){
 }
 export function assessInput(input){
  const body=input.trim();
- if(body.length>6000)fail('Provide a synthetic fixture up to 6000 characters.');
- if(/\b(password|api key|passport number|aadhaar number|social security number)\b/i.test(body))fail('Do not provide credentials or personal data.');
+ if(body.length>32000)fail('Example data is too long (maximum 32,000 characters). Shorten descriptions or split the assessment.');
+ if(/(?:password|api[_ -]?key|secret|access[_ -]?token)\s*[:=]\s*[^\\s,;\"}]{6,}/i.test(body)||/\b\d{4}[ -]?\d{4}[ -]?\d{4}\b/.test(body))fail('Remove actual credentials or personal identifiers from example data.');
  const start=body.search(/[\[{]/);
  if(start<0)fail('Provide a structured fictional worker array or assignment_events object.');
  if(start>0&&!/\b(fictional|synthetic|hypothetical|fixture)\b/i.test(body.slice(0,start)))fail('Label the example as fictional or synthetic.');
