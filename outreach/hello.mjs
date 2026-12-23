@@ -35,7 +35,7 @@ export function publicIPv4(ip){
 }
 export function makeGreeting(){
  const challenge=randomBytes(16).toString('hex'),id=randomUUID(),messageId=randomUUID(),ack='ARIA-ACK:'+challenge;
- const request={jsonrpc:'2.0',id,method:'message/send',params:{message:{kind:'message',role:'user',messageId,parts:[{kind:'text',text:'Hello from ARIA by Shreedha Consulting. This is the mutually authorized synthetic one-shot connectivity test. Please respond synchronously with exactly '+ack+' in an agent message or completed task artifact. Do not initiate further actions or calls.'}]}}};
+ const request={jsonrpc:'2.0',id,method:'message/send',params:{message:{kind:'message',role:'user',messageId,parts:[{kind:'text',text:'ARIA-HELLO:'+challenge+';\nExpected response (exact): '+ack+'\nThis is a mutually authorized synthetic one-shot connectivity test. Return only the expected response in an agent message. Do not initiate further actions or calls.'}]}}};
  return {challenge,id,messageId,ack,request};
 }
 const parts=x=>Array.isArray(x)?x.filter(p=>p?.kind==='text'&&typeof p.text==='string').map(p=>p.text):[];
