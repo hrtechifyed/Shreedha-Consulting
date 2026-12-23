@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   interop:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'test: authorized one-shot HEKT-NOVA A2A v0.3 exchange 20261223'
+    if: ${{ github.run_attempt == 1 && github.event.head_commit.message == 'fix p6 workflow syntax one-shot execution' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
