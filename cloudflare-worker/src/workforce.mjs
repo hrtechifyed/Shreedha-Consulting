@@ -62,7 +62,7 @@ export function assessAssignment(events){
 export function assessInput(input){
  const body=input.trim();
  if(body.length>32000)fail('Example data is too long (maximum 32,000 characters). Shorten descriptions or split the assessment.');
- if(/(?:password|api[_ -]?key|secret|access[_ -]?token)\s*[:=]\s*[^\\s,;\"}]{6,}/i.test(body)||/\b\d{4}[ -]?\d{4}[ -]?\d{4}\b/.test(body))fail('Remove actual credentials or personal identifiers from example data.');
+ if(/(?:password|api[_ -]?key|secret|access[_ -]?token)\s*[:=]\s*[^\s,;\"}]{6,}/i.test(body)||/\b\d{4}[ -]?\d{4}[ -]?\d{4}\b/.test(body))fail('Remove actual credentials or personal identifiers from example data.');
  const start=body.search(/[\[{]/);
  if(start<0)fail('Provide a structured fictional worker array or assignment_events object.');
  if(start>0&&!/\b(fictional|synthetic|hypothetical|fixture)\b/i.test(body.slice(0,start)))fail('Label the example as fictional or synthetic.');
