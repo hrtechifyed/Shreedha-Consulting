@@ -59,3 +59,15 @@ test('exact consent register preflight: documentary anchors separate from strict
  assert.throws(()=>authorizeTarget(pack({consentUrl:t.consentUrl+'#comment'}),t.id,now));
  assert.throws(()=>authorizeTarget(pack({endpoint:t.endpoint+'#fragment'}),t.id,now));
 });
+
+test('offline exact challenge contract is unambiguous and fails closed on transformed acknowledgements',()=>{
+ const g=makeGreeting();
+ const requestText=g.request.params.message.parts[0].text;
+ assert.ok(requestText.startsWith('ARIA-HELLO:'+g.challenge+';\n'));
+ assert.ok(requestText.includes('Expected response (exact): '+g.ack+'\n'));
+ const reply=text=>assessResponse(200,Buffer.from(JSON.stringify({jsonrpc:'2.0',id:g.id,result:{kind:'message',role:'agent',parts:[{kind:'text',text}]}})),g);
+ assert.equal(reply(g.ack).outcome,'correlated_response');
+ for(const altered of [g.ack+';',g.ack+' extra',g.ack.slice(0,-1),g.ack.toUpperCase(),'ARIA-ACK:<challenge>','ARIA-ACK:'+g.challenge+'; extra']){
+  assert.equal(reply(altered).outcome,'response_received_unconfirmed');
+ }
+});
