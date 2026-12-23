@@ -1,0 +1,68 @@
+name: ARIA P6 single-shot HEKT-NOVA interop
+on:
+  push:
+    branches:
+      - test/aria-p6-hekt-nova-single-shot-20261223
+permissions:
+  contents: read
+concurrency:
+  group: aria-p6-hekt-nova-one-shot
+  cancel-in-progress: false
+jobs:
+  interop:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'test: authorized one-shot HEKT-NOVA A2A v0.3 exchange 20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Preflight and single authorized request (no retries)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, uuid, datetime, urllib.request, urllib.error, sys, hashlib
+          from urllib.parse import urlparse
+          start=datetime.datetime(2026,12,22,13,30,tzinfo=datetime.timezone.utc)
+          end=datetime.datetime(2026,12,25,23,59,59,tzinfo=datetime.timezone.utc)
+          now=datetime.datetime.now(datetime.timezone.utc)
+          if not start <= now <= end: sys.exit('FAIL CLOSED: outside authorized UTC window')
+          base='https://hekt-nova-phase3-sandbox.urbisjuridica.workers.dev'
+          endpoint=base+'/a2a'
+          opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+          headers={'User-Agent':'ARIA-Phase3-Interop/1.0','Accept':'application/json'}
+          try:
+            req=urllib.request.Request(base+'/.well-known/agent-card.json',headers=headers,method='GET')
+            with opener.open(req,timeout=12) as response:
+              if response.status!=200: sys.exit('FAIL CLOSED: discovery HTTP status not 200')
+              card=json.load(response)
+            if card.get('protocolVersion')!='0.3.0' or card.get('url')!=endpoint:
+              sys.exit('FAIL CLOSED: discovery card protocol or endpoint mismatch')
+            if datetime.datetime.now(datetime.timezone.utc)>end: sys.exit('FAIL CLOSED: window elapsed')
+          except Exception as e:
+            sys.exit('FAIL CLOSED: discovery unavailable or invalid: '+type(e).__name__)
+          challenge=uuid.uuid4().hex[:20]
+          request_id='aria-p6-'+uuid.uuid4().hex
+          body={'jsonrpc':'2.0','id':request_id,'method':'message/send','params':{'message':{'role':'user','parts':[{'kind':'text','text':'ARIA-HELLO:'+challenge+'; stateless ACK only; no persistent side effects, callbacks, external actions or ledger writes'}],'messageId':str(uuid.uuid4())}}}
+          payload=json.dumps(body,separators=(',',':')).encode('utf-8')
+          if len(payload)>2048: sys.exit('FAIL CLOSED: request exceeds 2048 bytes')
+          req=urllib.request.Request(endpoint,data=payload,headers={**headers,'Content-Type':'application/json'},method='POST')
+          # Exactly one outbound POST. No retries, polling, callbacks, redirects, or credentials.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect)
+          sent_at=datetime.datetime.now(datetime.timezone.utc)
+          try:
+            with client.open(req,timeout=15) as response:
+              status=response.status
+              raw=response.read(16385)
+          except Exception as e:
+            print('POST attempted once; response not verified; error_type='+type(e).__name__)
+            sys.exit(1)
+          if len(raw)>16384: sys.exit('FAIL: oversized response')
+          try: data=json.loads(raw)
+          except Exception: sys.exit('FAIL: non-JSON response')
+          result=data.get('result',{}) if isinstance(data,dict) else {}
+          parts=result.get('parts',[]) if isinstance(result,dict) else []
+          texts=[p.get('text') for p in parts if isinstance(p,dict) and p.get('kind')=='text']
+          verified=(status==200 and data.get('jsonrpc')=='2.0' and data.get('id')==request_id and result.get('kind')=='message' and result.get('role')=='agent' and texts==['ARIA-ACK:'+challenge] and not data.get('error'))
+          print(json.dumps({'test':'ARIA P6 HEKT-NOVA one-shot','sent_utc':sent_at.isoformat(),'http_status':status,'request_bytes':len(payload),'request_sha256':hashlib.sha256(payload).hexdigest(),'jsonrpc_id_correlated':data.get('id')==request_id,'kind_message':result.get('kind')=='message','role_agent':result.get('role')=='agent','exact_ack':texts==['ARIA-ACK:'+challenge],'verified':verified,'attempts':1,'scope':'single endpoint only; no independent identity certification'},sort_keys=True))
+          if not verified: sys.exit(1)
+          PY
