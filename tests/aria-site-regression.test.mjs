@@ -121,12 +121,12 @@ test('Agent Link open review and pending blind validation remain distinct',()=>{
  assert.match(history,/12\/12/);assert.match(history,/Partial pass — audit isolation/);assert.match(history,/independent evaluation of these additions and blind results remain pending/i);
 });
 
-test('workforce tab links to new advisory and discloses original blind score',()=>{
- const nav=read('aria-site-nav.js'),page=read('workforce-intelligence.html'),home=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
+test('workforce and transparency pages disclose original blind score',()=>{
+ const nav=read('aria-site-nav.js'),page=read('workforce-intelligence.html'),transparency=read('transparency.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
  assert.match(nav,/href="workforce-intelligence\.html"/);
  assert.match(page,/10 \/ 14/);assert.match(page,/71\.4% agreement/);
  assert.match(page,/workforce-intelligence-ui\.mjs/);
- assert.match(home,/10 of 14 decisions agreed/);
+ assert.match(transparency,/10 of 14 decisions agreed/);
  assert.match(history,/10\/14 label agreement/);
  assert.match(page,/private answer key is not published/i);
  assert.match(page,/not a revised score/);
