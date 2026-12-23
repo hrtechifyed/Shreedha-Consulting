@@ -15,13 +15,13 @@ function add(data={}){
  if(list.children.length>=30){$('case-error').textContent='Maximum 30 agents per assessment.';return}
  const f=node('fieldset');f.dataset.agent=String(++counter);const legend=node('legend','Agent '+list.children.length+'');f.append(legend);
  const inputs=node('div',undefined,'worker-fields');
- inputs.append(field('Anonymized agent ID','worker_id',data.worker_id),field('Role','role',data.role),field('Responsibilities (comma-separated)','primary_responsibilities',data.primary_responsibilities?.join(', ')),field('Utilization (%)','utilization_pct',data.utilization_pct,'number'),field('Delegated permissions (comma-separated, or NONE confirmed)','delegated_permissions',data.delegated_permissions?data.delegated_permissions.join(', ')||'NONE':''),field('Human approval required?','human_approval_required',typeof data.human_approval_required==='boolean'?(data.human_approval_required?'yes':'no'):'','select'),field('Reporting role / accountable leader','reporting_to',data.reporting_to));
- const remove=node('button','Remove agent','leader-action secondary');remove.type='button';remove.addEventListener('click',()=>{if(list.children.length<=1){$('case-error').textContent='Keep at least one agent.';return}f.remove();renumber();invalidate()});
- f.append(inputs,remove);list.append(f);renumber();invalidate();
+ inputs.append(field('Agent nickname (no real names)','worker_id',data.worker_id),field('Role','role',data.role),field('What does this agent do? (separate duties with commas)','primary_responsibilities',data.primary_responsibilities?.join(', ')),field('How busy is this agent? (% of capacity)','utilization_pct',data.utilization_pct,'number'),field('Delegated permissions (comma-separated, or NONE confirmed)','delegated_permissions',data.delegated_permissions?data.delegated_permissions.join(', ')||'NONE':''),field('Must a person approve its work before it acts?','human_approval_required',typeof data.human_approval_required==='boolean'?(data.human_approval_required?'yes':'no'):'','select'),field('Which job role is responsible for it?','reporting_to',data.reporting_to));
+ const remove=node('button','Remove agent','leader-action secondary danger');remove.type='button';remove.setAttribute('aria-label','Remove agent '+list.children.length);remove.addEventListener('click',()=>{if(!window.confirm('Remove this agent from your assessment?'))return;if(list.children.length<=1){$('case-error').textContent='Keep at least one agent.';return}f.remove();renumber();invalidate()});
+ const actions=node('div',undefined,'aria-agent-actions');actions.append(remove);f.append(inputs,actions);list.append(f);renumber();invalidate();
 }
 function renumber(){[...list.children].forEach((f,i)=>{f.querySelector('legend').textContent='Agent '+(i+1)});}
 function reset(rows){list.replaceChildren();counter=0;for(const row of rows)add(row);$('case-error').textContent='';invalidate();}
-function split(s){return s.split(',').map(x=>x.trim());}
+function split(s){return s.split(',').map(x=>x.trim()).filter(Boolean);}
 function gather(){
  if(!form.checkValidity())throw Error('Complete the required fields. Unknown approval or utilization cannot be assumed.');
  return [...list.querySelectorAll('fieldset')].map(f=>{
@@ -35,7 +35,7 @@ function reviewInputs(e){
  e.preventDefault();invalidate();$('case-error').textContent='';
  try{
   const rows=gather(),json=JSON.stringify(rows);
-  assessInput('Synthetic fixture '+json); // validate against the existing engine, without displaying decisions.
+  try{assessInput('Synthetic fixture '+json)}catch(error){throw Error('Check agent details: '+error.message)} // validate without displaying decisions.
   approvedInput=json;
   $('review-cards').replaceChildren();
   for(const r of rows){const c=node('article',undefined,'leader-card');c.append(node('h3',r.worker_id+' · '+r.role),node('p','Duties: '+r.primary_responsibilities.join(', ')),node('p','Utilization: '+r.utilization_pct+'%'),node('p','Permissions: '+(r.delegated_permissions.join(', ')||'None claimed')),node('p','Human approval: '+(r.human_approval_required?'required':'not required in supplied data')),node('p','Reports to: '+r.reporting_to));$('review-cards').append(c)}
@@ -48,15 +48,15 @@ function render(r){
  for(const [name,value] of [['Agents supplied',r.workers.length],['Within illustrative band',within],['Over capacity',over],['Low utilization',low],['Shared responsibility groups',r.shared_responsibilities.length],['Permissions needing review',r.workers.filter(w=>w.permission_check!=='read_only_claims'||w.human_approval_required).length]]){
   const c=node('div',undefined,'leader-card');c.append(node('small',name),node('strong',String(value),'metric'));m.append(c)
  }
- out.append(m,node('h3','Capacity by agent'));
+ out.append(node('p',over+' agent(s) over capacity, '+low+' with spare capacity, '+r.shared_responsibilities.length+' shared duty group(s).','leader-note'),node('p','These workload bands are illustrative: below 50% is low, 50–100% is within range, above 100% is over capacity.','leader-note'),m,node('h3','Capacity by agent'));
  const cards=node('div',undefined,'leader-grid');
  for(const w of r.workers){const c=node('div',undefined,'leader-card'),band=node('div',undefined,'leader-bar'),bar=node('span');bar.style.width=Math.min(100,w.utilization_pct)+'%';bar.style.background=w.capacity_state==='over_capacity'?'#d96565':w.capacity_state==='low_utilization'?'#dfab47':'#2c9d84';band.setAttribute('aria-hidden','true');band.append(bar);c.append(node('h3',w.worker_id),node('strong',w.utilization_pct+'%','metric'),band,node('p',w.capacity_state.replaceAll('_',' ')),node('p','Permission check: '+w.permission_check.replaceAll('_',' ')));cards.append(c)}
  out.append(cards,node('h3','Recommended leadership actions'));
  const actions=node('ul');for(const f of r.findings)actions.append(node('li',(f.priority==='high'?'High: ':'Review: ')+(f.worker_id||f.responsibility)+' — '+f.action));if(!r.findings.length)actions.append(node('li','No findings under these illustrative checks; independently verify inputs and controls.'));out.append(actions,node('h3','Methodology and limitations'));
  const limits=node('ul');for(const line of r.limitations)limits.append(node('li',line));out.append(limits,node('p','Evidence: '+r.evidence_status.replaceAll('_',' ')+'. Actions taken: '+r.actions_taken.length+'. Human leadership owns all actual decisions.','leader-note'));
- report.hidden=false;$('report-heading').focus();
+ const copy=node('button','Copy report','leader-action secondary');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.innerText);copy.textContent='Copied'}catch{copy.textContent='Select the report text to copy'}});out.append(copy);report.hidden=false;$('report-heading').focus();
 }
 form.addEventListener('submit',reviewInputs);form.addEventListener('input',invalidate);
-$('add-agent').addEventListener('click',()=>add());$('example').addEventListener('click',()=>reset(example));$('start-fresh').addEventListener('click',()=>{$('challenge').value='';reset([{}])});$('challenge').addEventListener('input',invalidate);
+$('add-agent').addEventListener('click',()=>add());$('example').addEventListener('click',()=>reset(example));$('start-fresh').addEventListener('click',()=>{if(!window.confirm('Clear all entered agents and start again?'))return;$('challenge').value='';reset([{}])});$('challenge').addEventListener('input',invalidate);
 $('confirm-form').addEventListener('submit',e=>{e.preventDefault();if(!approvedInput||!$('confirm-check').checked)return;try{if(JSON.stringify(gather())!==approvedInput){invalidate();throw Error('Inputs changed; review again.')}render(assessInput('Synthetic fixture '+approvedInput));}catch(err){$('case-error').textContent=err.message}});
 const mode=new URLSearchParams(location.search).get('mode');reset(mode==='example'?example:[{}]);
