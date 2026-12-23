@@ -37,3 +37,18 @@ body.aria-cosmic :where(main p,main li){overflow-wrap:break-word}
  body.aria-cosmic :where(main .form-row,main .field-row){flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){body.aria-cosmic :where(main button,main .btn,main a.button){transition:none!important;transform:none!important}}
+
+/* ARIA 3.0 follow-up: readable guidance and restrained destructive controls. */
+body.aria-cosmic :where(main input::placeholder,main textarea::placeholder){color:#b8cbd6!important;opacity:1}
+body.aria-cosmic :where(main small,main .help-text,main .hint,main .description){color:#c6d8e5;line-height:1.55}
+body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger){font-weight:650!important;box-shadow:none!important}
+body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger):focus-visible{outline:3px solid #ffd3da!important;outline-offset:3px}
+body.aria-cosmic :where(main details){max-width:100%}
+body.aria-cosmic :where(main summary){cursor:pointer}
+body.aria-cosmic :where(main a:not(.btn):not(.button)){text-underline-offset:3px}
+@media(max-width:700px){
+ body.aria-cosmic :where(main){max-width:100%;overflow-wrap:anywhere}
+ body.aria-cosmic :where(main button,main .btn,main a.button){min-height:44px}
+ body.aria-cosmic :where(main textarea){resize:vertical}
+ body.aria-cosmic :where(main .actions,main .button-row,main .form-actions){flex-wrap:wrap;gap:10px}
+}
