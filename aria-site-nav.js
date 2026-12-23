@@ -5,14 +5,15 @@
     {label:'Home',href:'./',icon:'home',key:'index.html'},
     {label:'Business Value',href:'business-value.html',icon:'spark',key:'business-value.html'},
     {label:'Assess Agents',href:'assess-agents.html',icon:'people',key:'assess-agents.html'},
-    {label:'Explore ARIA',href:'aria-explore.html',icon:'orbit',key:'aria-explore.html'}
+    {label:'Explore ARIA',href:'aria-explore.html',icon:'orbit',key:'aria-explore.html'},
+    {label:'Transparency',href:'transparency.html',icon:'spark',key:'transparency.html'}
   ];
   const path=location.pathname.split('/').pop()||'index.html';
   document.body.classList.add('aria-page-'+path.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,''));
   const nav=document.createElement('header');
   nav.id='aria-global-nav';
   nav.setAttribute('role','banner');
-  nav.innerHTML='<div class="aria-hud-shell"><div class="aria-hud-scan" aria-hidden="true"></div><a class="aria-global-brand" href="./" aria-label="ARIA homepage"><span class="aria-global-logo" aria-hidden="true"><span class="aria-hud-core">A</span></span><span class="aria-global-brandcopy">ARIA<small>by Shreedha Consulting</small></span></a></div>';
+  nav.innerHTML='<div class="aria-hud-shell"><div class="aria-hud-scan" aria-hidden="true"></div><a class="aria-global-brand" href="./" aria-label="ARIA homepage"><span class="aria-global-logo" aria-hidden="true"><span class="aria-hud-core">A</span></span><span class="aria-global-brandcopy">ARIA <small>by Shreedha Consulting</small></span></a></div>';
   const links=document.createElement('nav');
   links.setAttribute('aria-label','ARIA site navigation');
   links.className='aria-global-links';
@@ -31,7 +32,7 @@
   }
   const more=document.createElement('details');
   more.className='aria-contact-menu aria-more-menu';
-  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Learn and explore</strong><a href="collaborate.html">Help validate ARIA</a><a href="workforce-intelligence.html">Workforce intelligence</a><a href="explore.html">How ARIA works</a><a href="technology-explained.html">AI explained simply</a><a href="strategy.html">Compare people and AI work models</a><a href="workforce-assessment.html">Check an AI team’s work</a><a href="agent-connector.html">Agent outreach &amp; evidence</a><a href="./#film">Watch the introduction</a><strong>For technical users</strong><a href="governance-lab.html">100 AI agent technical cases</a><a href="workforce-assessment.html#receipt">Check a digital receipt</a><a href="founder-command-centre.html">AI agent control room</a><a href="workspace.html">Advanced workspace</a><a href="case-study.html">Behind the build</a></div>';
+  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Learn and explore</strong><a href="transparency.html">Transparency &amp; Independent Review</a><a href="collaborate.html">Help validate ARIA</a><a href="workforce-intelligence.html">Workforce intelligence</a><a href="explore.html">How ARIA works</a><a href="technology-explained.html">AI explained simply</a><a href="strategy.html">Compare people and AI work models</a><a href="workforce-assessment.html">Check an AI team’s work</a><a href="agent-connector.html">Agent outreach &amp; evidence</a><a href="./#film">Watch the introduction</a><strong>For technical users</strong><a href="governance-lab.html">100 AI agent technical cases</a><a href="workforce-assessment.html#receipt">Check a digital receipt</a><a href="founder-command-centre.html">AI agent control room</a><a href="workspace.html">Advanced workspace</a><a href="case-study.html">Behind the build</a></div>';
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
   contact.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">✉</span> Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
@@ -108,8 +109,8 @@
     feature.append(how);
     footer.append(links,feature);
   })};
-  brandFooter();
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
+  // Preserve each page’s authored footer; the legacy reconstruction erased links and layout.
+
   const updateHeight=()=>{
     document.documentElement.style.setProperty('--aria-fixed-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');
   };
