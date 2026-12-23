@@ -40,3 +40,17 @@
 7. **Release gate:** do not merge or deploy until review and explicit founder authorization.
 
 The original screenshot demonstrates weak destructive-action hierarchy; it does not establish that every page has the same defect. The source-level changes are preventive consistency improvements, not a verified complete visual redesign.
+
+## Follow-up remediation (PR #19, 23 December 2026)
+
+- Implemented the approved **mobile bottom navigation** at widths up to 700px using five visible primary destinations, safe-area padding and a fixed bottom bar. The desktop header remains. **Browser behavior unverified**; test at 320, 375, 768, 1024 and 1440 px.
+- Existing homepage script already offers role-based entry choices including **I am new to AI → guided tour**, and a separate advanced workspace entry. This was **source-verified only**; no first-visit usability study completed.
+- Added `tests/ui-contract.test.mjs` static assertions for 16 shared stylesheet links, mobile nav CSS, onboarding links, focus and reduced motion. Run `node --test tests/ui-contract.test.mjs` (Node 24). The test has **not been executed** in this session; green CI is not claimed.
+- Added `docs/AGENT-WORKLOAD-MEASUREMENT-PROTOCOL.md` to distinguish empirical task difficulty, p90/p95, resource use, reviewed quality and hard governance gates from illustrative workload bands.
+
+### Explicitly unresolved
+
+1. **Agent configuration screenshot:** original field and remove-button labels were not found in the inspected static workspace HTML; locate the exact rendering source and test confirmation semantics. Do not mark as fixed merely because shared CSS exists.
+2. **Visual acceptance:** no local browser access to this GitHub branch was available. Contrast, mobile safe areas, input widths, clipping, focus, and cinematic transitions remain unverified.
+3. **Functional acceptance:** run existing Playwright and Node suites, check failed CI, and inspect browser console before merging.
+4. **No deployment:** keep PR #19 draft; require explicit founder approval to merge/deploy.
