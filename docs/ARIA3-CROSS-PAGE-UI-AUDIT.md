@@ -54,3 +54,14 @@ The original screenshot demonstrates weak destructive-action hierarchy; it does 
 2. **Visual acceptance:** no local browser access to this GitHub branch was available. Contrast, mobile safe areas, input widths, clipping, focus, and cinematic transitions remain unverified.
 3. **Functional acceptance:** run existing Playwright and Node suites, check failed CI, and inspect browser console before merging.
 4. **No deployment:** keep PR #19 draft; require explicit founder approval to merge/deploy.
+
+## CI triage and nonproduction preview (follow-up)
+
+Observed at commit `0cac496da60b5adb744bcf3155216f148475e808`:
+- **Passed:** ARIA byte-integrity regression, Product quality smoke checks, Governance Lab quality.
+- **Failed:** ARIA site regression (published-evidence text assertions); ARIA visual layout checks (shared theme/footer checks, offline receipt fixture rejects new CSS, and missing footer-logo selector).
+- **Fixed in branch:** `tests/receipt-panel.mjs` now explicitly allows `aria-workspace-quality.css` in its controlled offline fixture. Do not infer that the other visual failures are fixed.
+- **Added:** `.github/workflows/aria-pr19-offline-preview.yml` — **manual dispatch only**, packages an offline static site ZIP as a GitHub Actions artifact. This does not publish a website or deploy a service. No run has been requested.
+- **Pending:** inspect current CI run outcomes; resolve footer/theme and evidence-text regressions without modifying factual validation claims; review all page console errors; check exact agent removal source and confirmation semantics.
+
+To view the offline preview after the manual workflow runs: download the `aria-pr19-offline-preview` artifact, unzip, run `python -m http.server 8000` inside the extracted folder, and open `http://localhost:8000`. Localhost is not a public deployment. Check the actual UI in a browser before any release decision.
