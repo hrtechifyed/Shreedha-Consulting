@@ -310,3 +310,32 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
  #aria-global-nav .aria-global-label{font-size:9px!important}
  #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{font-size:10px!important}
 }
+
+/* Mobile label fit: never truncate Explore ARIA or Explore more. */
+@media(max-width:700px){
+ #aria-global-nav .aria-hud-shell{grid-template-columns:minmax(0,1fr) max-content!important;gap:4px!important;padding:6px 8px!important}
+ #aria-global-nav .aria-global-brand{min-width:0!important;overflow:hidden!important}
+ #aria-global-nav .aria-global-brandcopy{min-width:0!important;font-size:14px!important}
+ #aria-global-nav .aria-global-brandcopy small{font-size:9px!important}
+ #aria-global-nav .aria-hud-shell > details.aria-more-menu{width:max-content!important;max-width:45vw!important;overflow:visible!important}
+ #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{
+  width:max-content!important;max-width:45vw!important;white-space:normal!important;
+  overflow:visible!important;text-overflow:clip!important;line-height:1.15!important;
+  font-size:11px!important;padding:6px 4px!important;gap:2px!important;
+ }
+ #aria-global-nav .aria-global-links{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #aria-global-nav .aria-global-link{min-width:0!important;overflow:visible!important}
+ #aria-global-nav .aria-global-label{
+  min-width:0!important;width:100%!important;max-width:100%!important;
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:break-word!important;word-break:normal!important;
+  font-size:9.5px!important;line-height:1.15!important;
+ }
+}
+@media(max-width:390px){
+ #aria-global-nav .aria-global-logo{width:27px!important;height:27px!important;flex-basis:27px!important}
+ #aria-global-nav .aria-global-brandcopy{font-size:13px!important}
+ #aria-global-nav .aria-global-brandcopy small{font-size:8px!important}
+ #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{font-size:10px!important}
+ #aria-global-nav .aria-global-label{font-size:9px!important}
+}
