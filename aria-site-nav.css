@@ -226,6 +226,7 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
 @media(max-width:600px){#aria-global-nav .aria-hud-shell > details.aria-more-menu > .aria-contact-panel{position:fixed!important;top:calc(var(--aria-fixed-nav-height,110px) + 3px)!important;right:12px!important;left:12px!important;width:auto!important;max-height:calc(100dvh - var(--aria-fixed-nav-height,110px) - 20px)}}
 
 
+.aria-mobile-menu-contact{display:none!important}
 /* ARIA mobile navigation: one compact header and one independent bottom dock.
    The desktop navigation remains unchanged. */
 .aria-mobile-bottom-dock{display:none}
@@ -266,6 +267,9 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
     border-radius:10px!important;background:#18273e!important;
     color:#f3f7ff!important;font-size:12px!important;white-space:nowrap!important;
   }
+  #aria-global-nav .aria-hud-shell > .aria-more-menu > summary .aria-more-label{display:none!important}
+  #aria-global-nav .aria-hud-shell > .aria-more-menu > summary .aria-menu-symbol{font-size:23px!important;line-height:1!important;margin:0!important}
+  #aria-global-nav .aria-hud-shell > .aria-more-menu > .aria-contact-panel .aria-mobile-menu-contact{display:block!important}
   #aria-global-nav .aria-hud-shell > .aria-more-menu > .aria-contact-panel{
     position:fixed!important;top:calc(var(--aria-fixed-nav-height,64px) + 4px)!important;
     left:12px!important;right:12px!important;width:auto!important;
