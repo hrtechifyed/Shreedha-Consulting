@@ -9,7 +9,7 @@ test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
   for(const asset of ['aria-site-nav.css','aria-site-nav.js','aria-cosmic-theme.css','aria-cosmic-init.js']){
-   assert.equal([...html.matchAll(new RegExp('(?:href|src)=["\\\']'+asset.replaceAll('.','\\\\.')+'(?:\\\\?[^"\\\']*)?["\\\']','g'))].length,1,page+' must load the shared '+asset+' once');
+   assert.equal([...html.matchAll(/(?:href|src)="([^"]+)"/g)].filter(m=>m[1].split('?')[0].replace(/^\.\//,'')===asset).length,1,page+' must load the shared '+asset+' once');
   }
   assert.ok(html.includes('<main'),page+' must have main landmark');
   assert.ok(html.indexOf('aria-cosmic-theme.css')>html.indexOf('</style>'),page+' theme must follow base inline styles');
