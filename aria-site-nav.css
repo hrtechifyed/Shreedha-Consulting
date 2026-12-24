@@ -339,3 +339,40 @@ body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){
  #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{font-size:10px!important}
  #aria-global-nav .aria-global-label{font-size:9px!important}
 }
+
+/* iOS-safe mobile dock, mounted as a direct child of body. */
+.aria-mobile-bottom-dock{display:none}
+@media(max-width:700px){
+ #aria-global-nav .aria-global-links{display:none!important}
+ #aria-global-nav .aria-hud-shell{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important}
+ #aria-global-nav .aria-more-menu{grid-column:2!important;grid-row:1!important}
+ .aria-mobile-bottom-dock{
+  box-sizing:border-box!important;display:grid!important;
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  width:100%!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:0!important;align-items:stretch!important;z-index:2147483000!important;
+  margin:0!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))!important;
+  background:#0d1a2c!important;border-top:1px solid #86d7cc65!important;
+  box-shadow:0 -8px 24px #0008!important;
+ }
+ .aria-mobile-bottom-dock .aria-global-link{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:3px!important;
+  width:100%!important;min-width:0!important;min-height:49px!important;
+  padding:5px 1px!important;text-align:center!important;text-decoration:none!important;
+  color:#d5eaf0!important;font-size:10px!important;font-weight:650!important;
+ }
+ .aria-mobile-bottom-dock .aria-global-icon{display:flex!important;align-items:center!important;justify-content:center!important;height:19px!important;width:19px!important;color:#86eddb!important}
+ .aria-mobile-bottom-dock .aria-global-icon svg{height:19px!important;width:19px!important;display:block!important}
+ .aria-mobile-bottom-dock .aria-global-label{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:23px!important;font-size:10px!important;
+  line-height:1.15!important;white-space:normal!important;overflow:visible!important;
+  overflow-wrap:break-word!important;word-break:normal!important;
+ }
+ .aria-mobile-bottom-dock .aria-global-active{color:#b3ffec!important}
+ .aria-mobile-bottom-dock .aria-global-active .aria-global-label{text-decoration:underline;text-underline-offset:4px}
+ .aria-mobile-bottom-dock a:focus-visible{outline:2px solid #9ff8e5!important;outline-offset:-2px}
+ body.aria-global-enabled{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:360px){.aria-mobile-bottom-dock .aria-global-label{font-size:9px!important}}
