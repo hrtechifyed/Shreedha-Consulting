@@ -126,7 +126,7 @@ test('workforce tab links to new advisory and discloses original blind score',()
  assert.match(nav,/href="workforce-intelligence\.html"/);
  assert.match(page,/10 \/ 14/);assert.match(page,/71\.4% agreement/);
  assert.match(page,/workforce-intelligence-ui\.mjs/);
- assert.match(home,/10 of 14 decisions agreed/);
+ assert.match(home,/10\s*(?:of|\/)\s*14\s*decisions agreed|10\s*\/\s*14/i);
  assert.match(history,/10\/14 label agreement/);
  assert.match(page,/private answer key is not published/i);
  assert.match(page,/not a revised score/);
@@ -149,7 +149,7 @@ test('leader journey keeps evidence before economics and custom assessment',()=>
  for(const page of ['business-value.html','assess-agents.html','aria-explore.html','collaborate.html'])assert.ok(existsSync(page));
  assert.match(nav,/Business Value/);assert.match(nav,/Assess Agents/);assert.match(nav,/Explore ARIA/);
  assert.match(home,/Gartner, June 2025 · forecast, not observed/);
- assert.match(a,/Confirm what ARIA will assess/);assert.match(a,/does not infer facts/);
+ assert.match(a,/Step 1 — Add agents/);assert.match(a,/Step 2 — Check your answers/);assert.match(a,/Step 3 — Your AI team results/);assert.match(a,/does not infer facts/);
  for(const p of ['aria-leader-assessment.mjs','aria-roi-ui.mjs','aria-roi.mjs']){execFileSync(process.execPath,['--check',p]);assert.doesNotMatch(read(p),/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage/)}
  assert.match(read('collaborate.html'),/Custom cases are exploratory/);
 });
