@@ -33,6 +33,9 @@
   const more=document.createElement('details');
   more.className='aria-contact-menu aria-more-menu';
   more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Learn and explore</strong><a href="transparency.html">Transparency &amp; Independent Review</a><a href="collaborate.html">Help validate ARIA</a><a href="workforce-intelligence.html">Workforce intelligence</a><a href="explore.html">How ARIA works</a><a href="technology-explained.html">AI explained simply</a><a href="strategy.html">Compare people and AI work models</a><a href="workforce-assessment.html">Check an AI team’s work</a><a href="agent-connector.html">Agent outreach &amp; evidence</a><a href="./#film">Watch the introduction</a><strong>For technical users</strong><a href="governance-lab.html">100 AI agent technical cases</a><a href="workforce-assessment.html#receipt">Check a digital receipt</a><a href="founder-command-centre.html">AI agent control room</a><a href="workspace.html">Advanced workspace</a><a href="case-study.html">Behind the build</a></div>';
+  more.querySelector('summary').innerHTML='<span class="aria-menu-symbol" aria-hidden="true">☰</span><span class="aria-more-label">Explore more</span>';
+  more.querySelector('summary').setAttribute('aria-label','Open ARIA menu');
+  more.querySelector('.aria-contact-panel').insertAdjacentHTML('beforeend','<strong class="aria-mobile-menu-contact">Contact</strong><a class="aria-mobile-menu-contact" href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Contact on LinkedIn</a><a class="aria-mobile-menu-contact" href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify website</a>');
   const contact=document.createElement('details');
   contact.className='aria-contact-menu';
   contact.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">✉</span> Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
@@ -65,13 +68,18 @@
   // Render the mobile dock outside the fixed header. iOS Safari otherwise
   // treats the dock as part of the header's containing/stacking context.
   const mobileDock=links.cloneNode(true);
+  const mobileLabels=['Home','Value','Assess','Explore','Trust'];
+  mobileDock.querySelectorAll('a').forEach((a,index)=>{
+    a.setAttribute('aria-label',items[index].label);
+    a.querySelector('.aria-global-label').textContent=mobileLabels[index];
+  });
   mobileDock.className='aria-mobile-bottom-dock';
   mobileDock.setAttribute('aria-label','ARIA mobile navigation');
   mobileDock.querySelectorAll('a').forEach(a=>a.removeAttribute('tabindex'));
   document.body.appendChild(mobileDock);
 
   nav.querySelector('.aria-hud-shell').addEventListener('pointermove',event=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--hud-x',((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%')});
-  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{const existing=footer.querySelector('.aria-footer-logo');if(existing){existing.classList.add('aria-footer-hrtechify-logo');return;}if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);
+  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{const existing=footer.querySelector('.aria-footer-logo, .aria-footer-hrtechify-logo');if(existing){existing.classList.add('aria-footer-hrtechify-logo');const image=existing.querySelector('img');if(image){image.src='assets/hrtechify-logo.png';image.alt='HRTechify logo';image.loading='eager';}return;}const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);
     // Preserve page-specific disclosures and original rights text.
     const copyright=footer.querySelector('.aria-copyright-notice')||footer.querySelector('a[href$="COPYRIGHT.md"]')?.closest('p');
     if(!copyright)return;
