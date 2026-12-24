@@ -109,7 +109,9 @@
     feature.append(how);
     footer.append(links,feature);
   })};
-  // Preserve each page’s authored footer; the legacy reconstruction erased links and layout.
+  // Apply the shared footer after navigation setup; defer until markup is ready if needed.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
+  else brandFooter();
 
   const updateHeight=()=>{
     document.documentElement.style.setProperty('--aria-fixed-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');
