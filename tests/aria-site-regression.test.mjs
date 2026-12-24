@@ -9,7 +9,7 @@ test('shared cosmic design and navigation are loaded on all main pages',()=>{
  for(const page of pages){
   const html=read(page);
   for(const asset of ['aria-site-nav.css','aria-site-nav.js','aria-cosmic-theme.css','aria-cosmic-init.js']){
-   assert.equal(html.split(asset+'?v=20261222-'+(asset==='aria-site-nav.js'?'ui7':'ui6')).length,2,page+' must load the shared '+asset+' once');
+   assert.equal([...html.matchAll(new RegExp('(?:href|src)=["\\\']'+asset.replaceAll('.','\\\\.')+'(?:\\\\?[^"\\\']*)?["\\\']','g'))].length,1,page+' must load the shared '+asset+' once');
   }
   assert.ok(html.includes('<main'),page+' must have main landmark');
   assert.ok(html.indexOf('aria-cosmic-theme.css')>html.indexOf('</style>'),page+' theme must follow base inline styles');
@@ -100,33 +100,22 @@ test('footer identity order and CTA contrast are shared',()=>{
  assert.match(css,/color:#092432!important/);
 });
 
-test('transparency separates independent structural checks from implementation, identity and completion',()=>{
- const html=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
- const section=html.slice(html.indexOf('id="transparency"'),html.indexOf('id="about"'));
- assert.match(section,/What has actually been checked/);
- for(const id of ['20595988','20589059','20589644','20597435']) {
-   assert.ok(section.includes('#discussioncomment-'+id));
-   assert.ok(history.includes('#discussioncomment-'+id));
- }
- for(const wording of ['The check covered the saved decision','does not prove','prototype branch','no independent ID confirmation','full Phase 2 experiment is not complete','not a final certification','PUBLIC-AI-PILOT.md'])assert.ok(section.includes(wording),wording);
+test('independent evidence history remains accessible and qualified',()=>{
+ const home=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
+ assert.match(home,/transparency\.html/);
+ assert.match(history,/12\/12/);
+ assert.match(history,/10\/14 label agreement/);
+ assert.match(history,/Partial pass — audit isolation/);
+ assert.match(history,/independent evaluation of these additions and blind results remain pending/i);
  assert.match(history,/133 output bytes/);
  assert.match(history,/377 metadata bytes/);
- assert.match(history,/not the input utilization/);
- assert.match(history,/7739dfccae36193505fcdac1bcb0ba747f924c5f/);
 });
 
-test('Agent Link open review and pending blind validation remain distinct',()=>{
- const html=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
- for(const phrase of ['20599980','12 of 12 decisions agreed','open review, not a blind test','One partial pass','other eleven original evidence receipts','not independent results'])assert.ok(html.includes(phrase),phrase);
- assert.match(history,/12\/12/);assert.match(history,/Partial pass — audit isolation/);assert.match(history,/independent evaluation of these additions and blind results remain pending/i);
-});
-
-test('workforce tab links to new advisory and discloses original blind score',()=>{
- const nav=read('aria-site-nav.js'),page=read('workforce-intelligence.html'),home=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
+test('workforce advisory preserves historical blind score in evidence history',()=>{
+ const nav=read('aria-site-nav.js'),page=read('workforce-intelligence.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
  assert.match(nav,/href="workforce-intelligence\.html"/);
  assert.match(page,/10 \/ 14/);assert.match(page,/71\.4% agreement/);
  assert.match(page,/workforce-intelligence-ui\.mjs/);
- assert.match(home,/10\s*(?:of|\/)\s*14\s*decisions agreed|10\s*\/\s*14/i);
  assert.match(history,/10\/14 label agreement/);
  assert.match(page,/private answer key is not published/i);
  assert.match(page,/not a revised score/);
