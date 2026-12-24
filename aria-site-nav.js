@@ -63,7 +63,7 @@
   document.body.classList.add('aria-global-enabled');
   document.body.prepend(nav);
   nav.querySelector('.aria-hud-shell').addEventListener('pointermove',event=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--hud-x',((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%')});
-  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);
+  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{const existing=footer.querySelector('.aria-footer-logo');if(existing){existing.classList.add('aria-footer-hrtechify-logo');return;}if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);
     // Preserve page-specific disclosures and original rights text.
     const copyright=footer.querySelector('.aria-copyright-notice')||footer.querySelector('a[href$="COPYRIGHT.md"]')?.closest('p');
     if(!copyright)return;
@@ -109,7 +109,9 @@
     feature.append(how);
     footer.append(links,feature);
   })};
-  // Preserve each page’s authored footer; the legacy reconstruction erased links and layout.
+  // Apply the shared footer after navigation setup; defer until markup is ready if needed.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
+  else brandFooter();
 
   const updateHeight=()=>{
     document.documentElement.style.setProperty('--aria-fixed-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');

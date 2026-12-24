@@ -1,0 +1,54 @@
+/* ARIA 3.0 — cross-page workspace quality baseline.
+   Progressive enhancement only: no business logic, navigation or data mutation.
+   Works on desktop/mobile, keyboard and reduced-motion settings. */
+:root{--aria-space-1:8px;--aria-space-2:12px;--aria-space-3:18px;--aria-space-4:24px;--aria-space-5:32px;--aria-control-h:46px;--aria-focus:#9cf6e5;--aria-danger:#ffb4b9}
+body.aria-cosmic :where(main,article,section,form){min-width:0}
+body.aria-cosmic :where(main form,main fieldset){max-width:100%}
+body.aria-cosmic :where(main fieldset){min-width:0;border:1px solid #85c8cf50;border-radius:16px;padding:clamp(16px,2vw,24px);margin:0 0 20px}
+body.aria-cosmic :where(main legend){padding:0 8px;color:#f2f8ff;font-weight:750;letter-spacing:-.015em}
+body.aria-cosmic :where(main label){display:block;max-width:100%;font-size:14px;font-weight:650;line-height:1.45;color:#e5f2f8!important;margin-bottom:7px}
+body.aria-cosmic :where(main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),main select,main textarea){
+  display:block;max-width:100%;min-width:0;min-height:var(--aria-control-h);padding:10px 13px;
+  background:#101e32!important;color:#f7fbff!important;border:1px solid #89aebc80!important;
+  border-radius:11px!important;box-shadow:inset 0 1px 2px #0002;line-height:1.45;
+}
+body.aria-cosmic :where(main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),main select,main textarea):hover{border-color:#a6d5dc!important}
+body.aria-cosmic :where(main input,main select,main textarea,main button,main a,main summary):focus-visible{outline:3px solid var(--aria-focus)!important;outline-offset:3px}
+body.aria-cosmic :where(main input,main select,main textarea)[aria-invalid=true]{border-color:#ffabb5!important}
+body.aria-cosmic :where(main input,main select,main textarea):disabled{opacity:.55;cursor:not-allowed}
+body.aria-cosmic :where(main input[type=checkbox],main input[type=radio]){accent-color:#8cf9df;min-width:17px;min-height:17px}
+body.aria-cosmic :where(main button,main .btn,main a.button){min-height:42px;padding:10px 16px;line-height:1.3;font-weight:700;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body.aria-cosmic :where(main button):disabled{opacity:.5;cursor:not-allowed}
+body.aria-cosmic :where(main button,main .btn,main a.button):active{transform:translateY(1px)}
+body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger){background:#4b2431!important;border:1px solid #f3a8b5!important;color:#fff0f2!important;box-shadow:none!important}
+body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger):hover{background:#68313e!important}
+body.aria-cosmic :where(main form > button,main fieldset > button){margin-top:12px}
+body.aria-cosmic :where(main .row,main .grid,main .columns,main .form-row,main .field-row){min-width:0}
+body.aria-cosmic :where(main .row > *,main .grid > *,main .columns > *,main .form-row > *,main .field-row > *){min-width:0}
+body.aria-cosmic :where(main table){display:block;overflow-x:auto;scrollbar-width:thin}
+body.aria-cosmic :where(main pre,main code){overflow-wrap:anywhere}
+body.aria-cosmic :where(main pre){max-width:100%;overflow-x:auto}
+body.aria-cosmic :where(main img,main svg,main video,main canvas){max-width:100%}
+body.aria-cosmic :where(main p,main li){overflow-wrap:break-word}
+@media(max-width:680px){
+ body.aria-cosmic :where(main fieldset){padding:16px}
+ body.aria-cosmic :where(main input:not([type=checkbox]):not([type=radio]):not([type=range]),main select,main textarea){font-size:16px!important}
+ body.aria-cosmic :where(main button,main .btn,main a.button){min-height:44px}
+ body.aria-cosmic :where(main .form-row,main .field-row){flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){body.aria-cosmic :where(main button,main .btn,main a.button){transition:none!important;transform:none!important}}
+
+/* ARIA 3.0 follow-up: readable guidance and restrained destructive controls. */
+body.aria-cosmic :where(main input::placeholder,main textarea::placeholder){color:#b8cbd6!important;opacity:1}
+body.aria-cosmic :where(main small,main .help-text,main .hint,main .description){color:#c6d8e5;line-height:1.55}
+body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger){font-weight:650!important;box-shadow:none!important}
+body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger):focus-visible{outline:3px solid #ffd3da!important;outline-offset:3px}
+body.aria-cosmic :where(main details){max-width:100%}
+body.aria-cosmic :where(main summary){cursor:pointer}
+body.aria-cosmic :where(main a:not(.btn):not(.button)){text-underline-offset:3px}
+@media(max-width:700px){
+ body.aria-cosmic :where(main){max-width:100%;overflow-wrap:anywhere}
+ body.aria-cosmic :where(main button,main .btn,main a.button){min-height:44px}
+ body.aria-cosmic :where(main textarea){resize:vertical}
+ body.aria-cosmic :where(main .actions,main .button-row,main .form-actions){flex-wrap:wrap;gap:10px}
+}

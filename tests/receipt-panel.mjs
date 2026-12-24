@@ -7,7 +7,7 @@ export async function testReceiptPanel(browser, widths) {
     page.setDefaultTimeout(5000);
     const files = ['workforce-assessment.html','receipt-panel.mjs','receipt-check.mjs',
       'receipt-sample.mjs','receipt-public.mjs','cloudflare-worker/src/workforce.mjs',
-      'aria-cosmic-theme.css','aria-cosmic-init.js','aria-site-nav.css','aria-site-nav.js','assets/hrtechify-logo.png'];
+      'aria-cosmic-theme.css','aria-cosmic-init.js','aria-workspace-quality.css','aria-site-nav.css','aria-site-nav.js','assets/hrtechify-logo.png'];
     const unexpected = [];
     await page.route('**/*',async route=>{
       const url = new URL(route.request().url());
