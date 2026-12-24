@@ -37,6 +37,6 @@ test('revocation blocks subsequent send even with approval claim',()=>{
 test('input rejects unlabeled fixtures and sensitive keywords',()=>{
  assert.throws(()=>assessInput('unlabeled scenario: '+JSON.stringify([worker('A')])),/Label the example/);
  assert.throws(()=>assessInput('fictional: password: supersecret123 '+JSON.stringify([worker('A')])),/Remove actual credentials/);
- assert.equal(assessInput('fictional: '+JSON.stringify([worker('A',{primary_responsibilities:['password reset']}])).synthetic,true);
+ assert.equal(assessInput('fictional: '+JSON.stringify([worker('A',{primary_responsibilities:['password reset']})])).synthetic,true);
  assert.equal(assessInput('fictional: '+JSON.stringify([worker('A')])).synthetic,true);
 });
