@@ -31,7 +31,7 @@ function reset(rows){list.replaceChildren();counter=0;for(const row of rows)add(
 function split(s){return s.split(',').map(x=>x.trim()).filter(Boolean);}
 function gather(){
  if(!form.checkValidity())throw Error('Complete the required fields. Unknown approval or utilization cannot be assumed.');
- return [...list.querySelectorAll('fieldset')].map(f=>{
+ return [...list.querySelectorAll(':scope > fieldset')].map(f=>{
   const val=k=>f.querySelector('[name="'+k+'"]').value.trim();
   const selected=[...f.querySelectorAll('[name=permission_choice]:checked')].map(i=>i.value);
   if(!selected.length)throw Error('Agent '+f.querySelector('legend').textContent+': select permissions or None.');
