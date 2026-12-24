@@ -30,3 +30,17 @@ test('workload protocol explicitly rejects unsupported global standards',()=>{
  assert.match(doc,/p90 and p95/i);
  assert.match(doc,/permission.*approval/i);
 });
+
+test('homepage invites review without claiming pilot completion',()=>{
+ const html=read('index.html');
+ assert.match(html,/aria-review-invitation/);
+ assert.match(html,/Five consenting human pilot attempts are being sought; they have not been completed/);
+ assert.match(html,/assess-agents\.html\?mode=example/);
+ assert.match(html,/collaborate\.html/);
+});
+test('validation status keeps P6 partial and human pilot unverified',()=>{
+ const doc=read('docs/ARIA-PILOT-AND-VALIDATION-STATUS.md');
+ assert.match(doc,/partially verified/i);
+ assert.match(doc,/five consenting human pilot attempts/i);
+ assert.match(doc,/out of scope for this iteration/i);
+});
