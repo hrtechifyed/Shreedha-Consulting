@@ -100,3 +100,24 @@ body.aria-global-enabled:has(#film)>.aria4-intro{margin-bottom:14px;padding:clam
 .aria42-home .aria42-grid a,.aria42-home .aria42-band a{color:#93f2da;font-weight:800}
 .aria42-home .aria42-trust{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){.aria42-home .aria42-options,.aria42-home .aria42-grid,.aria42-home .aria42-trust{grid-template-columns:1fr}.aria42-home #discover{min-height:0}.aria42-home .aria42-options button{min-height:52px}}
+
+/* ARIA 4.3: one cinematic composition, abstract non-human geometry only. */
+.aria42-home #discover.aria43-cinema{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:none;min-height:92vh;padding:clamp(70px,10vw,135px) max(22px,calc((100vw - 1160px)/2));background:radial-gradient(ellipse at 50% 37%,#193c56 0%,#0c182b 40%,#060b18 85%)}
+.aria43-cinema .aria43-content{position:relative;z-index:2;width:100%;max-width:1160px;margin:auto}
+.aria43-cinema h1{max-width:900px;text-wrap:balance;text-shadow:0 4px 35px #0009}
+.aria43-cinema .aria43-content>p:not(.eyebrow){max-width:700px}
+.aria43-stage{position:absolute;z-index:0;inset:0;pointer-events:none;overflow:hidden;opacity:.85}
+.aria43-halo{position:absolute;top:-29vw;right:-23vw;width:min(90vw,1100px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#7ef9d51e 0 5%,#56a3ed1c 16%,#9a74ed13 32%,transparent 63%);filter:blur(12px);animation:aria43-pulse 12s ease-in-out infinite}
+.aria43-core{position:absolute;top:12%;right:4%;width:min(52vw,620px);aspect-ratio:1;display:grid;place-items:center;transform:rotate(-16deg)}
+.aria43-core span{grid-area:1/1;width:65%;aspect-ratio:1;border:1px solid #93f2da60;border-radius:24%;box-shadow:0 0 50px #52f3d421,inset 0 0 50px #52f3d415;transform:rotate(45deg);animation:aria43-turn 32s linear infinite}
+.aria43-core span:nth-child(2){width:43%;border-color:#bca3ff90;animation-duration:22s;animation-direction:reverse}
+.aria43-core span:nth-child(3){width:19%;border-radius:50%;border-color:#e6f9ff;box-shadow:0 0 60px #93f2da75,inset 0 0 30px #93f2da55}
+.aria43-orbit{position:absolute;right:-15%;top:-45%;width:85vw;aspect-ratio:1;border:1px solid #93f2da24;border-radius:50%;transform:rotateX(65deg) rotate(-20deg)}
+.aria43-orbit-two{right:-25%;top:-34%;width:105vw;border-color:#bca3ff24}
+.aria43-grid{position:absolute;inset:55% -30% -30%;background-image:linear-gradient(#93f2da12 1px,transparent 1px),linear-gradient(90deg,#93f2da12 1px,transparent 1px);background-size:62px 62px;transform:perspective(600px) rotateX(62deg);mask-image:linear-gradient(transparent,#000 35%,transparent)}
+.aria43-cinema .aria42-film{margin:36px 0 0;width:min(820px,100%);background:#070e1dc9;backdrop-filter:blur(16px);border:1px solid #93f2da9c;box-shadow:0 30px 95px #000b,0 0 90px #44d9cc1c}
+.aria-refined-footer .aria-footer-logo{display:inline-flex;align-items:center;justify-content:center}
+@keyframes aria43-turn{to{transform:rotate(405deg)}}
+@keyframes aria43-pulse{50%{transform:scale(1.15);opacity:.65}}
+@media(max-width:700px){.aria42-home #discover.aria43-cinema{padding:90px 18px 65px;min-height:0}.aria43-core{width:100vw;top:3%;right:-38%;opacity:.52}.aria43-cinema h1{font-size:clamp(36px,10vw,52px)}}
+@media(prefers-reduced-motion:reduce){.aria43-stage *{animation:none!important}}
