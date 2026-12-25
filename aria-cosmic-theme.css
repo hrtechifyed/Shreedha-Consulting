@@ -1,8 +1,8 @@
 /* ARIA Cosmic Console — shared visual language across public product pages.
    Presentation only: preserves forms, calculations, links, and existing functionality. */
-:root{--cosmic-bg:#eaf8ff;--cosmic-panel:#ffffff;--cosmic-panel2:#e5f5ff;--cosmic-ink:#173451;--cosmic-muted:#3d6076;--cosmic-mint:#007d87;--cosmic-lilac:#7652ba;--cosmic-border:#3d9fc64a}
+:root{--cosmic-bg:#fff8d4;--cosmic-panel:#ffffff;--cosmic-panel2:#d9f7ee;--cosmic-ink:#173451;--cosmic-muted:#3d6076;--cosmic-mint:#008d8c;--cosmic-lilac:#e45a24;--cosmic-border:#15a7ac66}
 html{background:var(--cosmic-bg);scroll-behavior:smooth}
-body.aria-cosmic{--bg:var(--cosmic-bg);--panel:var(--cosmic-panel);--ink:var(--cosmic-ink);--muted:var(--cosmic-muted);--line:#76b9c83d;--accent:#81ead8;--nav:#0b182a;color:var(--cosmic-ink);background:radial-gradient(ellipse at 88% 4%,#f8c9ffb8,transparent 37%),radial-gradient(ellipse at 6% 42%,#8ee9e9a8,transparent 42%),linear-gradient(180deg,#f3fbff,#e8f6ff 52%,#f7faff)!important;min-height:100vh}
+body.aria-cosmic{--bg:var(--cosmic-bg);--panel:var(--cosmic-panel);--ink:var(--cosmic-ink);--muted:var(--cosmic-muted);--line:#76b9c83d;--accent:#81ead8;--nav:#0b182a;color:var(--cosmic-ink);background:radial-gradient(ellipse at 88% 4%,#ffbf81b8,transparent 37%),radial-gradient(ellipse at 6% 42%,#68e1d4b8,transparent 42%),linear-gradient(180deg,#fff9db,#e3f9f0 52%,#fff0df)!important;min-height:100vh}
 body.aria-cosmic::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#86f3e908 1px,transparent 1px),linear-gradient(90deg,#86f3e908 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#0008,transparent 85%)}
 body.aria-cosmic :where(main,article){color:var(--cosmic-ink)}
 body.aria-cosmic :where(main h1,main h2,main h3,main h4){color:#183b5d;text-wrap:balance}
