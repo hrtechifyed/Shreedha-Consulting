@@ -1,13 +1,13 @@
 /* ARIA Cosmic Console — shared visual language across public product pages.
    Presentation only: preserves forms, calculations, links, and existing functionality. */
-:root{--cosmic-bg:#070e1c;--cosmic-panel:#111e34;--cosmic-panel2:#182944;--cosmic-ink:#f0f8ff;--cosmic-muted:#b7cedc;--cosmic-mint:#8cf9df;--cosmic-lilac:#c5b0ff;--cosmic-border:#72e9db55}
+:root{--cosmic-bg:#eaf8ff;--cosmic-panel:#ffffff;--cosmic-panel2:#e5f5ff;--cosmic-ink:#173451;--cosmic-muted:#3d6076;--cosmic-mint:#007d87;--cosmic-lilac:#7652ba;--cosmic-border:#3d9fc64a}
 html{background:var(--cosmic-bg);scroll-behavior:smooth}
-body.aria-cosmic{--bg:var(--cosmic-bg);--panel:var(--cosmic-panel);--ink:var(--cosmic-ink);--muted:var(--cosmic-muted);--line:#76b9c83d;--accent:#81ead8;--nav:#0b182a;color:var(--cosmic-ink);background:radial-gradient(ellipse at 88% 4%,#543b8c4a,transparent 37%),radial-gradient(ellipse at 6% 42%,#116a7660,transparent 42%),linear-gradient(180deg,#070e1c,#0b1830 52%,#070e1c)!important;min-height:100vh}
+body.aria-cosmic{--bg:var(--cosmic-bg);--panel:var(--cosmic-panel);--ink:var(--cosmic-ink);--muted:var(--cosmic-muted);--line:#76b9c83d;--accent:#81ead8;--nav:#0b182a;color:var(--cosmic-ink);background:radial-gradient(ellipse at 88% 4%,#f8c9ffb8,transparent 37%),radial-gradient(ellipse at 6% 42%,#8ee9e9a8,transparent 42%),linear-gradient(180deg,#f3fbff,#e8f6ff 52%,#f7faff)!important;min-height:100vh}
 body.aria-cosmic::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#86f3e908 1px,transparent 1px),linear-gradient(90deg,#86f3e908 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#0008,transparent 85%)}
 body.aria-cosmic :where(main,article){color:var(--cosmic-ink)}
-body.aria-cosmic :where(main h1,main h2,main h3,main h4){color:#f7fbff;text-wrap:balance}
+body.aria-cosmic :where(main h1,main h2,main h3,main h4){color:#183b5d;text-wrap:balance}
 body.aria-cosmic :where(main p,main li,main label,main small){color:var(--cosmic-muted)}
-body.aria-cosmic :where(main a:not(.btn):not(.button),footer a){color:#9ef9e4}
+body.aria-cosmic :where(main a:not(.btn):not(.button),footer a){color:#006f91}
 body.aria-cosmic :where(main section,main article,main .card,main .panel,main .tile,main .step,main .report-card,main .sample,main .box,main .result,main .feature,main .module){border-color:var(--cosmic-border)}
 body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .report-card,main .sample,main .feature,main .module){background:linear-gradient(145deg,#1b2d46e8,#101d33ed)!important;color:var(--cosmic-ink);border:1px solid var(--cosmic-border);border-radius:clamp(14px,1.7vw,22px);box-shadow:inset 0 1px #ffffff14,0 12px 40px #0003}
 body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature){transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
