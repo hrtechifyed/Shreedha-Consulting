@@ -7,6 +7,8 @@ on:
       - "ARIA3_web_720p.mp4"
       - "aria-layout.css"
       - "tests/ui-layout.mjs"
+      - "tests/contrast-regression.mjs"
+      - "aria-workspace-quality.css"
       - "tests/mobile-footer.mjs"
       - "tests/leader-journey.mjs"
       - "tests/local-site-server.mjs"
@@ -67,6 +69,8 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install chromium
+      - name: Verify computed text contrast across all pages at 375px, 768px and 1280px
+        run: node tests/contrast-regression.mjs
       - name: Verify ARIA pages and Governance Lab at 375px, 768px and 1280px
         run: node tests/ui-layout.mjs
       - uses: actions/upload-artifact@v4

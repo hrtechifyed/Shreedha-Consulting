@@ -5,11 +5,11 @@
 body.aria-cosmic :where(main,article,section,form){min-width:0}
 body.aria-cosmic :where(main form,main fieldset){max-width:100%}
 body.aria-cosmic :where(main fieldset){min-width:0;border:1px solid #85c8cf50;border-radius:16px;padding:clamp(16px,2vw,24px);margin:0 0 20px}
-body.aria-cosmic :where(main legend){padding:0 8px;color:#f2f8ff;font-weight:750;letter-spacing:-.015em}
-body.aria-cosmic :where(main label){display:block;max-width:100%;font-size:14px;font-weight:650;line-height:1.45;color:#e5f2f8!important;margin-bottom:7px}
+body.aria-cosmic :where(main legend){padding:0 8px;color:#173451;font-weight:750;letter-spacing:-.015em}
+body.aria-cosmic :where(main label){display:block;max-width:100%;font-size:14px;font-weight:650;line-height:1.45;color:#173451!important;margin-bottom:7px}
 body.aria-cosmic :where(main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),main select,main textarea){
   display:block;max-width:100%;min-width:0;min-height:var(--aria-control-h);padding:10px 13px;
-  background:#101e32!important;color:#f7fbff!important;border:1px solid #89aebc80!important;
+  background:#ffffff!important;color:#173451!important;border:1px solid #34899b!important;
   border-radius:11px!important;box-shadow:inset 0 1px 2px #0002;line-height:1.45;
 }
 body.aria-cosmic :where(main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),main select,main textarea):hover{border-color:#a6d5dc!important}
@@ -39,8 +39,8 @@ body.aria-cosmic :where(main p,main li){overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){body.aria-cosmic :where(main button,main .btn,main a.button){transition:none!important;transform:none!important}}
 
 /* ARIA 3.0 follow-up: readable guidance and restrained destructive controls. */
-body.aria-cosmic :where(main input::placeholder,main textarea::placeholder){color:#b8cbd6!important;opacity:1}
-body.aria-cosmic :where(main small,main .help-text,main .hint,main .description){color:#c6d8e5;line-height:1.55}
+body.aria-cosmic :where(main input::placeholder,main textarea::placeholder){color:#526c7d!important;opacity:1}
+body.aria-cosmic :where(main small,main .help-text,main .hint,main .description){color:#365b71;line-height:1.55}
 body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger){font-weight:650!important;box-shadow:none!important}
 body.aria-cosmic :where(main button.danger,main button.destructive,main button.remove,main button.delete,main button[data-action=remove],main button[data-action=delete],main .btn-danger):focus-visible{outline:3px solid #ffd3da!important;outline-offset:3px}
 body.aria-cosmic :where(main details){max-width:100%}
