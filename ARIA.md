@@ -1,5 +1,7 @@
 # Shreedha ARIA — Agent Resources Intelligence Architecture
 
+> **ARIA 3.1 proposed architecture:** [Trust & Authorization Layer](docs/ARIA31-TRUST-AUTHORIZATION.md). [See the user-facing end-to-end schematic](transparency.html#trust-authorization). Design-only, not deployed; no new live authorization claims.
+
 One founder-facing product for planning, developing, evaluating and governing an agent workforce. The existing Shreedha Consulting identity and HR service remain intact.
 
 ## Use
