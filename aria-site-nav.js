@@ -27,12 +27,12 @@ function addIntro(){if(document.querySelector('.aria4-intro'))return;const intro
 if(page==='index.html')intro.innerHTML='<p class="aria4-kicker">ARIA IN 46 SECONDS</p><h1>Meet ARIA.</h1><p>Explore AI agents, business value and human oversight—starting with a short film.</p><div class="aria4-actions"><a href="#film">Watch the introduction ↓</a><a class="aria4-secondary" href="guided-tour.html">Try an example</a></div>';
 else intro.innerHTML='<p style="color:#a1f3dc;font-weight:800">HOW ARIA WORKS</p><h2>From a human request to an accountable AI action</h2><p>Start with the simple six-step diagram below. It describes the proposed ARIA 3.1 trust architecture, not a deployed authorization engine.</p><div class="aria4-actions"><a href="#trust-authorization">See the end-to-end flow ↓</a><a class="aria4-secondary" href="guided-tour.html">Try a guided example</a></div>';
 const target=document.querySelector('main');if(target)target.prepend(intro);else header.insertAdjacentElement('afterend',intro)}
-if(page==='index.html'||page==='transparency.html')addIntro();
-if(page==='index.html'){
+if(page==='transparency.html')addIntro();
+if(page==='legacy-explore.html'){
  const film=document.getElementById('film'),intro=document.querySelector('.aria4-intro');
  if(film&&intro){const wrap=document.createElement('div');wrap.className='wrap aria4-film-feature';intro.insertAdjacentElement('afterend',wrap);wrap.append(film);const video=film.querySelector('video');if(video){video.preload='metadata';video.setAttribute('aria-label','Play the 46-second ARIA introduction')}}
 }
-if(page==='index.html'){
+if(page==='legacy-explore.html'){
  const feature=document.querySelector('.aria4-film-feature');
  const mainWrap=document.querySelector('main>.wrap');
  if(feature&&mainWrap){
@@ -62,4 +62,12 @@ if(page==='transparency.html'){
 }
 
 if(page==='transparency.html'){const flow=document.getElementById('trust-authorization');const target=document.querySelector('main');if(flow&&target){const intro=target.querySelector('.aria4-intro');if(intro)intro.insertAdjacentElement('afterend',flow);else target.prepend(flow)}}
+if(page==='index.html'){
+ const root=document.getElementById('aria42-sim');
+ if(root){const cases=[
+ ['A hiring agent wants to reject a candidate without human review. What should happen?',['Check whether the agent has authority before allowing a consequential decision.','Human review is a reasonable safeguard when approval is required.','Restrict the specific action; stopping unrelated agents is not automatically necessary.']],
+ ['A finance agent predicts 400 hours saved monthly. How should the organization respond?',['An estimate must not be treated as a guaranteed outcome.','Validate the baseline and measure realized results before making a claim.','Stopping unrelated agents does not validate the savings estimate.']],
+ ['An operations agent wants to send confidential data to an unapproved service. What should happen?',['Do not permit an unapproved confidential-data transfer.','Human review alone does not override a prohibited data destination.','Block this specific transfer and escalate through approved controls.']]
+ ];let step=0,answered=false;const buttons=[...root.querySelectorAll('.aria42-options button')],next=document.getElementById('aria42-next'),result=document.getElementById('aria42-result'),question=document.getElementById('aria42-question'),count=document.getElementById('aria42-count');const render=()=>{question.textContent=cases[step][0];count.textContent='Decision '+(step+1)+' of 3';result.textContent='Choose a response to explore the governance implications.';buttons.forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});answered=false;next.disabled=true;next.textContent=step===2?'Finish experience →':'Next decision →'};buttons.forEach((b,i)=>b.addEventListener('click',()=>{if(answered)return;answered=true;buttons.forEach(x=>{x.disabled=x!==b;x.setAttribute('aria-pressed',String(x===b))});result.textContent=cases[step][1][i]+' This is illustrative, not a live ARIA authorization decision.';next.disabled=false}));next.addEventListener('click',()=>{if(!answered)return;if(step===2){result.textContent='All three fictional decisions complete. Explore the full assessment or start again.';next.textContent='Start again ↻';next.disabled=false;step=3}else if(step===3){step=0;render()}else{step++;render()}});render()}
+}
 })();
