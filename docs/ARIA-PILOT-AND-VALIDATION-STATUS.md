@@ -19,6 +19,10 @@ Original 23 December 2026 live test: HTTP 200, correlated JSON-RPC id, valid Mes
 ## P3: public explanation and review invitation
 Site entry should explain: ARIA is a personal experimental tool for exploring AI-agent workloads, permissions, responsibilities and human accountability; use fictional data only; start with guided example, assess agents, then understand the result. Invite review of usability, clarity, technical assumptions and governance boundaries without claiming formal independent HR certification.
 
+## Independent open/offline seven-case review (2026-12-24)
+
+Zambo (rambo) reported agreement across all seven named Workforce Intelligence case families in a source-informed, AI-assisted, offline Node run against pinned commit `5939c3e`. This is **not blind**, **not human validation**, and **not a live agent test**. Keep the prior 14/14 and 10/14 review records separate. See [the evidence register](ARIA-ZAMBO-SEVEN-CASE-OPEN-REVIEW-2026-12-24.md) and [T3 UX clarification issue #24](https://github.com/hrtechifyed/Shreedha-Consulting/issues/24). P6 and P7 statuses are unchanged.
+
 ## P4: transparent evidence classification
 - **Implemented:** experimental assessment and governance pages, synthetic scenario tools, public source and technical notes.
 - **Test evidence:** earlier P0–P5 internal implementation checks; verify current CI before claiming regression pass.
