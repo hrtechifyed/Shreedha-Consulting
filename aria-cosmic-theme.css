@@ -9,11 +9,11 @@ body.aria-cosmic :where(main h1,main h2,main h3,main h4){color:#183b5d;text-wrap
 body.aria-cosmic :where(main p,main li,main label,main small){color:var(--cosmic-muted)}
 body.aria-cosmic :where(main a:not(.btn):not(.button),footer a){color:#006f91}
 body.aria-cosmic :where(main section,main article,main .card,main .panel,main .tile,main .step,main .report-card,main .sample,main .box,main .result,main .feature,main .module){border-color:var(--cosmic-border)}
-body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .report-card,main .sample,main .feature,main .module){background:linear-gradient(145deg,#1b2d46e8,#101d33ed)!important;color:var(--cosmic-ink);border:1px solid var(--cosmic-border);border-radius:clamp(14px,1.7vw,22px);box-shadow:inset 0 1px #ffffff14,0 12px 40px #0003}
+body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .report-card,main .sample,main .feature,main .module){background:linear-gradient(145deg,#ffffff,#eaf7ff)!important;color:var(--cosmic-ink);border:1px solid var(--cosmic-border);border-radius:clamp(14px,1.7vw,22px);box-shadow:inset 0 1px #ffffff14,0 12px 40px #376b9620}
 body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature){transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature):hover{border-color:#8dfbe8a6;box-shadow:0 0 24px #62e4d21c,0 18px 48px #0005;transform:translateY(-3px)}
+body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature):hover{border-color:#8dfbe8a6;box-shadow:0 0 24px #62e4d21c,0 18px 48px #376b9630;transform:translateY(-3px)}
 body.aria-cosmic :where(main .eyebrow,main .kicker,main .tag,main .label){color:var(--cosmic-mint);letter-spacing:.09em}
-body.aria-cosmic :where(main input,main select,main textarea){background:#0c1a2e;color:#f5faff;border:1px solid #7be6db6b;border-radius:10px;min-height:42px}
+body.aria-cosmic :where(main input,main select,main textarea){background:#ffffff;color:#173451;border:1px solid #7be6db6b;border-radius:10px;min-height:42px}
 body.aria-cosmic :where(main input,main select,main textarea)::placeholder{color:#a5b8ca}
 body.aria-cosmic :where(main input,main select,main textarea):focus-visible{outline:2px solid var(--cosmic-mint);outline-offset:2px}
 body.aria-cosmic :where(main button,main .btn,main a.button){border-radius:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
