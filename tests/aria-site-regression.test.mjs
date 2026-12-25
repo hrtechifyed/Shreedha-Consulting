@@ -30,7 +30,7 @@ test('shared scripts parse with Node and all local linked assets exist',()=>{
 });
 test('ARIA 4 navigation supports mobile, reduced motion and keyboard',()=>{
  const css=read('aria-site-nav.css'),js=read('aria-site-nav.js');
- assert.match(css,/@media\\(max-width:860px\\)/);
+ assert.ok(css.includes('@media(max-width:860px)'));
  assert.match(css,/prefers-reduced-motion/);
  assert.match(css,/safe-area-inset-bottom/);
  assert.match(js,/Escape/);
@@ -47,7 +47,7 @@ test('illustrative carousel data and validation claims stay qualified',()=>{
 
 test('one shared navigation suppresses redundant page-level headers',()=>{
  const css=read('aria-site-nav.css'),js=read('aria-site-nav.js');
- assert.match(css,/header:not\\(#aria-global-nav\\)/);
+ assert.ok(css.includes('header:not(#aria-global-nav)'));
  assert.match(js,/aria-global-nav/);
  assert.match(js,/aria-global-links/);
 });
@@ -85,7 +85,7 @@ test('independent evidence history remains accessible and qualified',()=>{
 
 test('workforce advisory preserves historical blind score in evidence history',()=>{
  const nav=read('aria-site-nav.js'),page=read('workforce-intelligence.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
- assert.match(nav,/href="workforce-intelligence\.html"/);
+ assert.ok(nav.includes("'workforce-intelligence.html'"));
  assert.match(page,/10 \/ 14/);assert.match(page,/71\.4% agreement/);
  assert.match(page,/workforce-intelligence-ui\.mjs/);
  assert.match(history,/10\/14 label agreement/);
