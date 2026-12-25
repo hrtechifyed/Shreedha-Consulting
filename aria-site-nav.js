@@ -51,7 +51,7 @@ if(page==='index.html'){
   const summary=document.createElement('summary');summary.textContent='Explore all research, metrics and advanced capabilities';
   deep.append(summary);
   while(mainWrap.firstChild)deep.append(mainWrap.firstChild);
-  cards.insertAdjacentElement('afterend',deep);
+  mainWrap.append(deep);
  }
 }
 if(page==='transparency.html'){
