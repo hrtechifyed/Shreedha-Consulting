@@ -9,11 +9,11 @@ body.aria-cosmic .leader-page{margin:0 auto;max-width:1160px;padding:26px clamp(
 .leader-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .leader-card{background:linear-gradient(140deg,#132c3a,#101e30);border:1px solid var(--leader-line);border-radius:16px;padding:clamp(14px,2vw,22px);min-width:0;overflow-wrap:anywhere;box-sizing:border-box;color:#f7fbff}
 /* Dark leader cards are intentional; their entire text hierarchy uses light ink. */
-body.aria-cosmic .leader-card :is(h1,h2,h3,h4,legend,label){color:#f7fbff}
-body.aria-cosmic .leader-card :is(p,li,small,.leader-note){color:#d5eaf3}
-body.aria-cosmic .leader-card a:not(.leader-action){color:#74e9df}
+body.aria-cosmic .leader-card :is(h1,h2,h3,h4,legend,label){color:#f7fbff!important}
+body.aria-cosmic .leader-card :is(p,li,small,.leader-note){color:#d5eaf3!important}
+body.aria-cosmic .leader-card a:not(.leader-action){color:#74e9df!important}
 body.aria-cosmic .leader-card a:not(.leader-action):focus-visible{outline:3px solid #ffd329}
-body.aria-cosmic .leader-page :is(.leader-form label,.leader-form legend){color:#173451}
+body.aria-cosmic .leader-page :is(.leader-form label,.leader-form legend){color:#173451!important}
 .leader-card h3{font-size:18px;margin:4px 0 8px;line-height:1.25}.leader-card p{margin:5px 0;color:#d5eaf3;font-size:14px}.leader-card strong.metric{display:block;font-size:clamp(32px,4vw,48px);color:#8ce9d6;line-height:1.1}
 .leader-card strong.metric.warn{color:#ffcb8b}.leader-card small{display:block;color:#d5eaf3;font-size:13px;line-height:1.6;margin:8px 0}.leader-note{display:block;color:#365b71;font-size:13px;line-height:1.6;margin:8px 0}.leader-card .leader-note{color:#d5eaf3}.leader-kicker{color:#006b74;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
 .leader-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0}.leader-action,body.aria-cosmic a.leader-action{display:inline-flex;align-items:center;justify-content:center;color:#092432!important;background:#95ebd6!important;border:1px solid #a8f4e5;border-radius:10px;font-weight:800;font-size:14px;text-align:center;text-decoration:none!important;padding:12px 18px;min-height:44px;cursor:pointer;max-width:100%;white-space:normal;box-sizing:border-box}
