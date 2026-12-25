@@ -78,8 +78,8 @@ for(const width of widths){
      return !!bar&&getComputedStyle(bar).position==='fixed'&&Math.abs(bar.getBoundingClientRect().top)<3;
    });
    const expectedVideo=name!=='index.html'||await page.evaluate(()=>{
-     const frame=document.querySelector('#film .aria-film-player iframe');
-     return !!frame&&frame.getAttribute('src').includes('/preview');
+     const video=document.querySelector('#aria-film-local');
+     return !!video&&!!video.querySelector('source[src="ARIA3_web_720p.mp4"]');
    });
    const expectedPrivacy=name!=='guided-tour.html'||await page.evaluate(()=>{
      const box=document.querySelector('.aria-owner-privacy');
