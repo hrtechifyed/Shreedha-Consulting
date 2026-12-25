@@ -138,6 +138,11 @@ body.aria-global-enabled footer .aria-footer-bottom{border-top:1px solid #0b9299
 .aria43-cinema .aria43-content{position:relative;z-index:2;width:100%;max-width:1160px;margin:auto}
 .aria43-cinema h1{max-width:900px;text-wrap:balance;color:#123c5c!important;text-shadow:0 4px 35px #ffffffaa}
 .aria43-cinema .aria43-content>p:not(.eyebrow){max-width:700px;color:#345f78!important}
+.aria42-home #discover .actions .btn.primary{background:#008f93;color:#ffffff!important;border:2px solid #006d72;text-shadow:none}
+.aria42-home #discover .actions .btn.secondary{background:#173c53;color:#ffffff!important;border:2px solid #1688ee;text-shadow:none}
+.aria42-home #discover .actions .btn:is(:hover,:focus-visible){filter:brightness(1.12)}
+.aria42-home #discover .actions .btn:focus-visible{outline:3px solid #ff7a1a;outline-offset:3px}
+
 .aria42-home{--aria-bright-cyan:#12cbbd;--aria-bright-blue:#1688ee;--aria-bright-violet:#ff7a1a;--aria-bright-yellow:#ffd329}
 .aria42-home .eyebrow{color:#a44b00;font-weight:900}
 .aria42-home h1 .gradient{background:linear-gradient(105deg,#12cbbd,#1688ee 46%,#f0444d);-webkit-background-clip:text;background-clip:text;color:transparent}
