@@ -77,6 +77,18 @@ body.aria-global-enabled:has(#film)>.aria4-intro{margin-bottom:14px;padding:clam
 .aria41-deep-dive>.hero,.aria41-deep-dive>.leader-shell{margin-top:24px}
 @media(max-width:640px){.aria41-path-grid{grid-template-columns:1fr}.aria41-choices{flex-direction:column}.aria41-choices button{width:100%}.aria41-experience{padding:20px}}
 
+/* Surface-aware text: bright surfaces use dark ink; dark scenes use light ink. */
+#aria-global-nav :is(.aria-global-brand,.aria-global-brandcopy,.aria-global-link,.aria-contact-menu summary,.aria-contact-panel a){color:#173c53}
+.aria-mobile-bottom-dock a,.aria-mobile-bottom-dock a[aria-current=page]{color:#173c53}
+body.aria-global-enabled footer :is(h1,h2,h3,h4,p,small,strong,span,nav,a,li){color:#173c53!important}
+.aria42-home :is(#discover,#experience,#understand,#trust,#participate) :is(h1,h2,h3,h4,p,li,small,label){color:#173c53}
+.aria42-home .aria42-grid article :is(h2,h3,p,li){color:#173c53}
+.aria42-home .aria42-options button{color:#173c53}
+.aria42-home .aria42-options button[aria-pressed=true]{color:#102d37}
+.aria42-home #aria42-next{color:#42240a}
+.aria42-home .aria42-film :is(figcaption,small){color:#173c53}
+.aria4-intro :is(h1,h2,h3,p,small){color:#f5fbff}
+.aria4-intro .aria4-choices a :is(strong,span){color:#f5fbff}
 /* Shared ARIA navigation and footer identity: one vivid palette on every page. */
 body.aria-global-enabled footer{background:linear-gradient(130deg,#fff4a2 0%,#b8f2e5 38%,#c6e4ff 72%,#ffe1b6 100%)!important;color:#173c53!important;border-top:4px solid #ff7a1a!important}
 body.aria-global-enabled footer :is(p,small,strong,span,nav,a){color:#173c53!important}
