@@ -1,130 +1,32 @@
-(() => {
-  'use strict';
-  if(document.getElementById('aria-global-nav'))return;
-  const items=[
-    {label:'Home',href:'./',icon:'home',key:'index.html'},
-    {label:'Business Value',href:'business-value.html',icon:'spark',key:'business-value.html'},
-    {label:'Assess Agents',href:'assess-agents.html',icon:'people',key:'assess-agents.html'},
-    {label:'Explore ARIA',href:'aria-explore.html',icon:'orbit',key:'aria-explore.html'},
-    {label:'Transparency',href:'transparency.html',icon:'spark',key:'transparency.html'}
-  ];
-  const path=location.pathname.split('/').pop()||'index.html';
-  document.body.classList.add('aria-page-'+path.replace(/[^a-z0-9]+/gi,'-').replace(/-$/,''));
-  const nav=document.createElement('header');
-  nav.id='aria-global-nav';
-  nav.setAttribute('role','banner');
-  nav.innerHTML='<div class="aria-hud-shell"><div class="aria-hud-scan" aria-hidden="true"></div><a class="aria-global-brand" href="./" aria-label="ARIA homepage"><span class="aria-global-logo" aria-hidden="true"><span class="aria-hud-core">A</span></span><span class="aria-global-brandcopy">ARIA <small>by Shreedha Consulting</small></span></a></div>';
-  const links=document.createElement('nav');
-  links.setAttribute('aria-label','ARIA site navigation');
-  links.className='aria-global-links';
-  const svgPaths={people:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M21 20v-3a6 6 0 0 0-3-5"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',spark:'<path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>',orbit:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/>'};
-  const icon=name=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svgPaths[name]+'</svg>';
-  for(const item of items){
-    const a=document.createElement('a');
-    a.href=item.href;
-    
-    a.className='aria-global-link';
-    a.innerHTML='<span aria-hidden="true" class="aria-global-icon"></span><span class="aria-global-label"></span>';
-    a.querySelector('.aria-global-icon').innerHTML=icon(item.icon);
-    a.querySelector('.aria-global-label').textContent=item.label;
-    if(path===item.key){a.setAttribute('aria-current','page');a.classList.add('aria-global-active')}
-    links.appendChild(a);
-  }
-  const more=document.createElement('details');
-  more.className='aria-contact-menu aria-more-menu';
-  more.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">◈</span> Explore more</summary><div class="aria-contact-panel"><strong>Learn and explore</strong><a href="transparency.html">Transparency &amp; Independent Review</a><a href="collaborate.html">Help validate ARIA</a><a href="workforce-intelligence.html">Workforce intelligence</a><a href="explore.html">How ARIA works</a><a href="technology-explained.html">AI explained simply</a><a href="strategy.html">Compare people and AI work models</a><a href="workforce-assessment.html">Check an AI team’s work</a><a href="agent-connector.html">Agent outreach &amp; evidence</a><a href="./#film">Watch the introduction</a><strong>For technical users</strong><a href="governance-lab.html">100 AI agent technical cases</a><a href="workforce-assessment.html#receipt">Check a digital receipt</a><a href="founder-command-centre.html">AI agent control room</a><a href="workspace.html">Advanced workspace</a><a href="case-study.html">Behind the build</a></div>';
-  const contact=document.createElement('details');
-  contact.className='aria-contact-menu';
-  contact.innerHTML='<summary><span class="aria-menu-symbol" aria-hidden="true">✉</span> Contact us</summary><div class="aria-contact-panel"><strong>Get in touch</strong><p>Have a question or want to collaborate?</p><a href="https://www.linkedin.com/in/anuragsinha1009/" target="_blank" rel="noopener noreferrer">Anurag Sinha · LinkedIn</a><a href="https://hrtechifyed.github.io/HRTECHIFY/" target="_blank" rel="noopener noreferrer">HRTechify · Website</a></div>';
-  // Highlight the appropriate parent destination on every page.
-  const explorationPages=new Set(['aria-explore.html','collaborate.html','workforce-intelligence.html','hr-leadership-cases.html','guided-tour.html','explore.html','workforce-assessment.html','strategy.html','workspace.html','founder-command-centre.html','case-study.html','technology-explained.html','governance-lab.html','agent-connector.html']);
-  if(explorationPages.has(path)){
-    if(path!=='aria-explore.html'){const parent=links.querySelector('a[href="aria-explore.html"]');parent?.classList.add('aria-global-active');parent?.setAttribute('aria-current','location');}
-    more.classList.add('aria-menu-active');
-  }
-  for(const menu of [more,contact]){
-    menu.addEventListener('toggle',()=>{if(menu.open){for(const other of [more,contact])if(other!==menu)other.open=false;}});
-  }
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'){more.open=false;contact.open=false;}});
-  const hud=nav.querySelector('.aria-hud-shell');
-  hud.appendChild(links);
-  hud.appendChild(more);
-  hud.appendChild(contact);
-  const signal=document.createElement('span');signal.className='aria-hud-signal';signal.textContent='● LEARNING DEMO';signal.setAttribute('aria-label','ARIA demonstration interface');hud.append(signal);
-  document.addEventListener('click',event=>{if(!contact.contains(event.target))contact.open=false;if(!more.contains(event.target))more.open=false});
-  const skip=document.createElement('a');
-  skip.className='aria-global-skip';
-  skip.href='#aria-main-content';
-  skip.textContent='Skip to content';
-  nav.prepend(skip);
-  // The global HUD is the only site-wide navigation; page-local task controls remain.
-  const firstMain=document.querySelector('main');
-  if(firstMain&&!firstMain.id)firstMain.id='aria-main-content';
-  document.body.classList.add('aria-global-enabled');
-  document.body.prepend(nav);
-  // Render the mobile dock outside the fixed header. iOS Safari otherwise
-  // treats the dock as part of the header's containing/stacking context.
-  const mobileDock=links.cloneNode(true);
-  mobileDock.className='aria-mobile-bottom-dock';
-  mobileDock.setAttribute('aria-label','ARIA mobile navigation');
-  mobileDock.querySelectorAll('a').forEach(a=>a.removeAttribute('tabindex'));
-  document.body.appendChild(mobileDock);
-
-  nav.querySelector('.aria-hud-shell').addEventListener('pointermove',event=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const rect=event.currentTarget.getBoundingClientRect();event.currentTarget.style.setProperty('--hud-x',((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%')});
-  const brandFooter=()=>{document.querySelectorAll('footer').forEach(footer=>{const existing=footer.querySelector('.aria-footer-logo');if(existing){existing.classList.add('aria-footer-hrtechify-logo');return;}if(footer.querySelector('.aria-footer-hrtechify-logo'))return;const a=document.createElement('a');a.className='aria-footer-hrtechify-logo';a.href='https://hrtechifyed.github.io/HRTECHIFY/';a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.loading='lazy';img.width=76;img.height=76;a.append(img);
-    // Preserve page-specific disclosures and original rights text.
-    const copyright=footer.querySelector('.aria-copyright-notice')||footer.querySelector('a[href$="COPYRIGHT.md"]')?.closest('p');
-    if(!copyright)return;
-    copyright.classList.add('aria-copyright-notice');
-    const notes=[...footer.querySelectorAll('.footer-copyright,.footer-inner,.small,a[href*="huggingface.co"],p:not(.aria-copyright-notice)')].filter(el=>
-      !copyright.contains(el)&&(!el.matches('p')||/Fictional examples only/.test(el.textContent)));
-    if(path==='mission-control.html'){
-      const disclosure=document.createElement('p');
-      disclosure.textContent=footer.firstChild.textContent;
-      notes.push(disclosure);
-    }
-    const stack=document.createElement('div');
-    stack.className='aria-footer-stack';
-    const title=document.createElement('strong');
-    title.textContent='ARIA by Shreedha Consulting';
-    const tagline=document.createElement('p');
-    tagline.textContent='HRTechify — People • Technology • Growth';
-    stack.append(title,tagline,...notes);
-    footer.replaceChildren(stack,copyright);
-    footer.insertBefore(a,copyright);
-    const links=document.createElement('div');
-    links.className='aria-footer-links';
-    links.setAttribute('role','navigation');
-    links.setAttribute('aria-label','Explore ARIA');
-    links.append('Personal learning experiment');
-    for(const [label,href] of [
-      ['Home','./'],['NoTechie guide','technology-explained.html'],
-      ['Try a guided example','guided-tour.html'],['Enterprise strategy simulator','strategy.html'],
-      ['HR leadership cases','hr-leadership-cases.html'],['AI agent technical cases','governance-lab.html'],
-      ['Advanced workspace','workspace.html']
-    ]){
-      const link=document.createElement('a');
-      link.href=href;
-      link.textContent=label;
-      links.append(' · ',link);
-    }
-    const feature=document.createElement('div');
-    feature.className='aria-footer-how-row';
-    const how=document.createElement('a');
-    how.className='aria-footer-how-link';
-    how.href=path==='index.html'?'#transparency':'index.html#transparency';
-    how.textContent='✧ Discover how ARIA works';
-    feature.append(how);
-    footer.append(links,feature);
-  })};
-  // Apply the shared footer after navigation setup; defer until markup is ready if needed.
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',brandFooter,{once:true});
-  else brandFooter();
-
-  const updateHeight=()=>{
-    document.documentElement.style.setProperty('--aria-fixed-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');
-  };
-  updateHeight();
-  if('ResizeObserver' in window)new ResizeObserver(updateHeight).observe(nav);
-  window.addEventListener('resize',updateHeight,{passive:true});
+(()=>{'use strict';if(document.getElementById('aria-global-nav'))return;
+const page=location.pathname.split('/').pop()||'index.html';
+const links=[['Home','./'],['Learn','technology-explained.html'],['Assess','assess-agents.html'],['Plan & Govern','strategy.html'],['Transparency','transparency.html']];
+const more=[['Getting started','guided-tour.html'],['Explore ARIA','aria-explore.html'],['Business value','business-value.html'],['Workforce intelligence','workforce-intelligence.html'],['Workforce assessment','workforce-assessment.html'],['Governance lab','governance-lab.html'],['HR leadership cases','hr-leadership-cases.html'],['Agent connections','agent-connector.html'],['Agent network','agent-network.html'],['Advanced workspace','workspace.html'],['Founder control room','founder-command-centre.html'],['Mission control','mission-control.html'],['Studio','studio.html'],['Operations','operations.html'],['Pilot','pilot.html'],['Case study','case-study.html'],['Collaboration','collaborate.html'],['Agent access','agent-access.html'],['HR consulting','hr.html'],['Explore technology','explore.html']];
+const header=document.createElement('header');header.id='aria-global-nav';
+const inner=document.createElement('div');inner.className='aria-nav-inner';
+const brand=document.createElement('a');brand.className='aria-global-brand';brand.href='./';brand.setAttribute('aria-label','ARIA home');brand.innerHTML='<span class="aria-global-logo" aria-hidden="true">A</span><span class="aria-global-brandcopy">ARIA<small>by Shreedha Consulting</small></span>';inner.append(brand);
+const nav=document.createElement('nav');nav.className='aria-global-links';nav.setAttribute('aria-label','Main navigation');
+for(const [label,href] of links){const a=document.createElement('a');a.className='aria-global-link';a.href=href;a.textContent=label;if(page===(href==='./'?'index.html':href))a.setAttribute('aria-current','page');nav.append(a)}inner.append(nav);
+const menu=document.createElement('details');menu.className='aria-contact-menu';const summary=document.createElement('summary');summary.textContent='Menu';summary.setAttribute('aria-label','Open all ARIA pages');const panel=document.createElement('div');panel.className='aria-contact-panel';const heading=document.createElement('strong');heading.textContent='All ARIA tools';panel.append(heading);
+for(const [label,href] of more){const a=document.createElement('a');a.href=href;a.textContent=label;panel.append(a)}
+const contact=document.createElement('a');contact.href='collaborate.html';contact.textContent='Contact & collaborate';panel.append(contact);menu.append(summary,panel);inner.append(menu);header.append(inner);
+const skip=document.createElement('a');skip.href='#aria-main-content';skip.className='aria-global-skip';skip.textContent='Skip to content';header.prepend(skip);
+const main=document.querySelector('main');if(main&&!main.id)main.id='aria-main-content';else if(!main){const target=document.querySelector('section,[role=main]');if(target&&!target.id)target.id='aria-main-content'}
+document.body.classList.add('aria-global-enabled');document.body.prepend(header);
+const dock=document.createElement('nav');dock.className='aria-mobile-bottom-dock';dock.setAttribute('aria-label','Mobile navigation');
+const icons={Home:'<path d="M3 10 12 3l9 7v11H3z"/>',Explore:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-5 2 2-5z"/>',More:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+for(const [label,href] of [['Home','./'],['Explore','aria-explore.html'],['More','#aria-all-pages']]){const a=document.createElement('a');a.href=href;a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'+icons[label]+'</svg><span>'+label+'</span>';if(page===(href==='./'?'index.html':href))a.setAttribute('aria-current','page');if(label==='More'){a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();menu.open=!menu.open;if(menu.open)summary.focus()})}dock.append(a)}document.body.append(dock);
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
+// Keep one branded footer identity, including after other scripts replace footer markup.
+function ensureFooterIdentity(){for(const footer of document.querySelectorAll('footer')){if(footer.querySelector('.aria-footer-hrtechify-logo'))continue;const link=document.createElement('a');link.className='aria-footer-hrtechify-logo';link.href='https://hrtechifyed.github.io/HRTECHIFY/';link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.width=76;img.height=76;img.loading='lazy';link.append(img);footer.prepend(link)}}
+ensureFooterIdentity();
+let footerRefreshQueued=false;
+new MutationObserver(records=>{if(!records.some(r=>(r.target.nodeType===1&&(r.target.matches?.('footer')||r.target.closest?.('footer')))||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('footer')||n.querySelector?.('footer')))))return;if(footerRefreshQueued)return;footerRefreshQueued=true;queueMicrotask(()=>{footerRefreshQueued=false;ensureFooterIdentity()})}).observe(document.body,{childList:true,subtree:true});
+const update=()=>document.documentElement.style.setProperty('--aria-fixed-nav-height',Math.ceil(header.getBoundingClientRect().height)+'px');update();if('ResizeObserver'in window)new ResizeObserver(update).observe(header);
+function addIntro(){if(document.querySelector('.aria4-intro'))return;const intro=document.createElement('section');intro.className='aria4-intro';intro.setAttribute('aria-label',page==='index.html'?'Start using ARIA':'How ARIA works');
+if(page==='index.html')intro.innerHTML='<p style="color:#a1f3dc;font-weight:800">START HERE</p><h1>Understand AI agents. Make better decisions.</h1><p>ARIA is a learning and assessment workspace for exploring AI agents, their business value, and human oversight. Try it with fictional examples—no technical background needed.</p><div class="aria4-actions"><a href="guided-tour.html">Start guided example →</a><a class="aria4-secondary" href="transparency.html#trust-authorization">See how ARIA works</a></div><div class="aria4-choices"><a href="technology-explained.html">Learn<span>AI agents explained simply</span></a><a href="assess-agents.html">Assess<span>Evaluate a fictional agent</span></a><a href="strategy.html">Plan &amp; Govern<span>Business value and human oversight</span></a><a href="transparency.html">Transparency<span>Process, evidence and limitations</span></a></div>';
+else intro.innerHTML='<p style="color:#a1f3dc;font-weight:800">HOW ARIA WORKS</p><h2>From a human request to an accountable AI action</h2><p>Start with the simple six-step diagram below. It describes the proposed ARIA 3.1 trust architecture, not a deployed authorization engine.</p><div class="aria4-actions"><a href="#trust-authorization">See the end-to-end flow ↓</a><a class="aria4-secondary" href="guided-tour.html">Try a guided example</a></div>';
+const target=document.querySelector('main');if(target)target.prepend(intro);else header.insertAdjacentElement('afterend',intro)}
+if(page==='index.html'||page==='transparency.html')addIntro();
+if(page==='transparency.html'){const flow=document.getElementById('trust-authorization');const target=document.querySelector('main');if(flow&&target){const intro=target.querySelector('.aria4-intro');if(intro)intro.insertAdjacentElement('afterend',flow);else target.prepend(flow)}}
 })();

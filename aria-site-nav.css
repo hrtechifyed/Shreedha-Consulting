@@ -1,378 +1,46 @@
-/* A persistent, always-visible ARIA navigation system.
-   No hamburger: all destinations remain present on every device. */
-:root{--aria-fixed-nav-height:70px}
-body.aria-global-enabled{
-  padding-top:var(--aria-fixed-nav-height)!important;
-  scroll-padding-top:calc(var(--aria-fixed-nav-height) + 14px);
-}
-html:has(body.aria-global-enabled){scroll-padding-top:calc(var(--aria-fixed-nav-height) + 14px)}
+/* ARIA 4.0 unified navigation. One source of truth; no legacy HUD overrides. */
+:root{--aria-fixed-nav-height:72px;--aria-mobile-dock-height:0px}
+html{scroll-padding-top:calc(var(--aria-fixed-nav-height) + 18px)}
+body.aria-global-enabled{padding-top:var(--aria-fixed-nav-height)!important}
 body.aria-global-enabled :where(header:not(#aria-global-nav)){position:relative!important;top:auto!important}
-body.aria-global-enabled :where(aside){top:calc(var(--aria-fixed-nav-height) + 8px)!important}
 body.aria-global-enabled :where(main,section,[id]){scroll-margin-top:calc(var(--aria-fixed-nav-height) + 18px)}
-#aria-global-nav{
-  position:fixed!important;left:0;right:0;top:0;z-index:2147482000;
-  width:100%;display:flex;justify-content:space-between;align-items:center;
-  gap:clamp(6px,1.5vw,24px);min-height:68px;
-  background:rgba(10,17,36,.96)!important;backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(185,174,242,.36);
-  box-shadow:0 9px 26px rgba(0,5,27,.4);
-  padding:9px clamp(12px,2vw,29px);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  color:#f7f6ff;box-sizing:border-box;max-width:100%;
-}
-#aria-global-nav *{box-sizing:border-box}
-#aria-global-nav .aria-global-brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;text-decoration:none!important;color:#fff!important;min-width:0}
-#aria-global-nav .aria-global-logo{width:39px;height:39px;display:grid;place-items:center;background:linear-gradient(145deg,#d7b2fb,#79efda);border-radius:13px;font-weight:900;font-size:23px;color:#181a39;box-shadow:0 2px 15px rgba(155,221,231,.16)}
-#aria-global-nav .aria-global-brandcopy{font-size:19px;font-weight:900;line-height:1;letter-spacing:-.035em;white-space:nowrap}
-#aria-global-nav .aria-global-brandcopy small{display:block;margin-top:5px;font-weight:590;font-size:9px;letter-spacing:.025em;color:#cdd1e7}
-#aria-global-nav .aria-global-links{display:flex;gap:5px;align-items:center;justify-content:flex-end;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#8d83bd transparent}
-#aria-global-nav .aria-global-link{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:10px 11px;border-radius:12px;text-decoration:none!important;color:#ebefff!important;font-size:13px!important;line-height:1.18;font-weight:720;white-space:nowrap;border:1px solid transparent;transition:background .2s ease,border-color .2s ease}
-#aria-global-nav .aria-global-link:hover{background:#ffffff19!important}
-#aria-global-nav .aria-global-link.aria-global-active{background:rgba(145,114,219,.27);border-color:rgba(180,160,244,.38)}
-#aria-global-nav .aria-global-link[href='guided-tour.html']{background:#ffdda2!important;color:#24152e!important;font-weight:880}
-#aria-global-nav .aria-global-icon{font-size:16px;line-height:1}
-#aria-global-nav a:focus-visible{outline:3px solid #9df6dc;outline-offset:1px}
-#aria-global-nav .aria-global-skip{position:absolute;left:14px;top:-100px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;font-size:13px;z-index:3}
-#aria-global-nav .aria-global-skip:focus{top:5px}
-@media(max-width:860px){
- #aria-global-nav{flex-direction:column;align-items:stretch;gap:5px;padding:7px 10px 6px;min-height:0}
- #aria-global-nav .aria-global-brand{align-self:center;gap:6px}
- #aria-global-nav .aria-global-logo{width:29px;height:29px;border-radius:9px;font-size:19px}
- #aria-global-nav .aria-global-brandcopy{font-size:17px}
- #aria-global-nav .aria-global-brandcopy small{font-size:8px;margin-top:3px}
- #aria-global-nav .aria-global-links{justify-content:center;width:100%;overflow-x:auto}
- #aria-global-nav .aria-global-link{padding:8px clamp(7px,1.2vw,12px);font-size:12px!important;border-radius:10px}
-}
-@media(max-width:480px){
- #aria-global-nav .aria-global-links{justify-content:flex-start}
- #aria-global-nav .aria-global-link{flex-direction:column;gap:2px;min-width:56px;font-size:10px!important;padding:5px 7px 6px;text-align:center}
- #aria-global-nav .aria-global-icon{font-size:19px}
- #aria-global-nav .aria-global-label{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){#aria-global-nav .aria-global-link{transition:none}}
-
-/* Consistent top-right contact menu across ARIA pages. */
-#aria-global-nav .aria-contact-menu{position:relative;flex:0 0 auto;z-index:5}
-#aria-global-nav .aria-contact-menu summary{list-style:none;cursor:pointer;white-space:nowrap;border:1px solid #9cf4df80;border-radius:11px;padding:10px 13px;background:#9cf4df;color:#102336;font-size:13px;font-weight:800}
+#aria-global-nav,#aria-global-nav *,.aria-mobile-bottom-dock,.aria-mobile-bottom-dock *{box-sizing:border-box}
+#aria-global-nav{position:fixed;inset:0 0 auto;z-index:1000;background:#0b1627f5;border-bottom:1px solid #90e7d04a;color:#f4f8ff;font:500 15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;backdrop-filter:blur(14px)}
+#aria-global-nav .aria-nav-inner{width:min(1200px,100% - 32px);min-height:70px;margin:auto;display:flex;align-items:center;gap:22px}
+#aria-global-nav .aria-global-brand{display:flex;gap:10px;align-items:center;flex-shrink:0;color:inherit;text-decoration:none}
+#aria-global-nav .aria-global-logo{width:37px;height:37px;border:1px solid #90e7d0;border-radius:12px;display:grid;place-items:center;color:#90f2dc;font-weight:850;font-size:21px}
+#aria-global-nav .aria-global-brandcopy{font-size:20px;font-weight:850;line-height:1.1;letter-spacing:.01em}
+#aria-global-nav .aria-global-brandcopy small{display:block;font-size:10px;font-weight:500;color:#b5d3d8;margin-top:3px}
+#aria-global-nav .aria-global-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+#aria-global-nav .aria-global-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 12px;border-radius:10px;color:#e5f0f5;text-decoration:none;white-space:nowrap;font-size:14px;font-weight:650}
+#aria-global-nav .aria-global-link:hover,#aria-global-nav .aria-global-link[aria-current=page]{background:#a1f3dc1a;color:#a7ffe7}
+#aria-global-nav .aria-contact-menu{position:relative;margin-left:0}
+#aria-global-nav .aria-contact-menu summary{cursor:pointer;list-style:none;border:1px solid #a1f3dc80;border-radius:10px;padding:10px 13px;min-height:44px;display:flex;align-items:center;color:#eafbf5;font-weight:700}
 #aria-global-nav .aria-contact-menu summary::-webkit-details-marker{display:none}
-#aria-global-nav .aria-contact-menu summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#aria-global-nav .aria-contact-panel{position:absolute;right:0;top:calc(100% + 12px);width:min(310px,calc(100vw - 24px));background:#192641;border:1px solid #9cf4df66;box-shadow:0 18px 45px #0009;border-radius:15px;padding:19px;display:grid;gap:12px;color:#fff}
-#aria-global-nav .aria-contact-panel strong{font-size:17px}
-#aria-global-nav .aria-contact-panel p{font-size:13px;line-height:1.5;color:#d3dded;margin:0}
-#aria-global-nav .aria-contact-panel a{display:block;color:#a4f7e4!important;text-decoration:underline;font-size:14px;overflow-wrap:anywhere}
-@media(max-width:600px){#aria-global-nav .aria-contact-menu summary{padding:9px;font-size:12px}#aria-global-nav .aria-contact-panel{right:0}}
-
-/* Unified 2026 navigation refresh — applied wherever shared ARIA assets load. */
-#aria-global-nav{min-height:76px;padding:12px clamp(16px,3.5vw,54px);gap:clamp(10px,2vw,24px);background:rgba(9,14,30,.91)!important;border-bottom:1px solid #bca3ff42;box-shadow:0 12px 40px #02061580}
-#aria-global-nav::after{content:"";position:absolute;bottom:-1px;left:3%;right:3%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#87efd86b,#bca3ff70,transparent)}
-#aria-global-nav .aria-global-logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#d5b4ff,#88f4d8);box-shadow:inset 0 1px 2px #fff7,0 8px 24px #8cf4da2b}
-#aria-global-nav .aria-global-brandcopy{font-size:21px;letter-spacing:-.04em}
-#aria-global-nav .aria-global-brandcopy small{font-size:9px;letter-spacing:.06em}
-#aria-global-nav .aria-global-links{gap:5px;padding:5px;border:1px solid #ffffff19;background:#ffffff09;border-radius:16px;scrollbar-width:none}
-#aria-global-nav .aria-global-links::-webkit-scrollbar{display:none}
-#aria-global-nav .aria-global-link{border-radius:11px;padding:11px 15px;font-size:13px!important;transition:background .2s ease,color .2s ease,transform .2s ease}
-#aria-global-nav .aria-global-link:hover{background:#ffffff1c!important;transform:translateY(-1px)}
-#aria-global-nav .aria-global-link.aria-global-active{background:#a795e72c!important;border-color:#c4b3ff66;color:#fff!important}
-#aria-global-nav .aria-global-link[href='guided-tour.html']{background:#ffdfa6!important;color:#21152b!important;border-color:transparent}
-#aria-global-nav .aria-contact-menu summary{border-radius:12px;padding:11px 15px;background:#ffffff0d;color:#f1f4ff;border:1px solid #ffffff32;transition:background .2s ease,border-color .2s ease}
-#aria-global-nav .aria-contact-menu summary:hover,#aria-global-nav .aria-contact-menu[open] summary{background:#ffffff20;border-color:#bca3ff80}
-#aria-global-nav .aria-contact-menu:last-of-type summary{background:#95efd9;color:#112735;border-color:#95efd9}
-#aria-global-nav .aria-contact-menu:last-of-type summary:hover{background:#b7ffe9}
-#aria-global-nav .aria-contact-panel{background:#111b32f7;border-color:#a9a2e56b;box-shadow:0 24px 70px #000b;padding:15px;gap:5px;backdrop-filter:blur(20px)}
-#aria-global-nav .aria-contact-panel strong{font-size:13px;color:#a9f8e1;letter-spacing:.08em;text-transform:uppercase;margin:4px 7px 8px}
-#aria-global-nav .aria-contact-panel a{padding:10px 11px;border-radius:9px;text-decoration:none;color:#f3f6ff!important;font-weight:650;font-size:13px}
-#aria-global-nav .aria-contact-panel a:hover{background:#ffffff16;color:#a9f8e1!important}
-#aria-global-nav .aria-contact-panel p{padding:0 7px 8px}
-#aria-global-nav .aria-global-link:focus-visible,#aria-global-nav summary:focus-visible{outline:3px solid #9df6dc;outline-offset:3px}
-@media(max-width:1050px){#aria-global-nav{flex-wrap:wrap;justify-content:center}#aria-global-nav .aria-global-brand{margin-right:auto}#aria-global-nav .aria-global-links{order:3;flex:1 0 100%;justify-content:center}}
-@media(max-width:600px){#aria-global-nav{padding:8px 12px;gap:8px;justify-content:space-between}#aria-global-nav .aria-global-brand{margin-right:auto}#aria-global-nav .aria-global-logo{width:32px;height:32px;border-radius:10px;font-size:19px}#aria-global-nav .aria-global-brandcopy{font-size:17px}#aria-global-nav .aria-global-brandcopy small{font-size:8px}#aria-global-nav .aria-global-links{order:3;flex:1 0 100%;justify-content:space-around;padding:3px;border-radius:12px}#aria-global-nav .aria-global-link{flex-direction:row;gap:5px;min-width:0;font-size:12px!important;padding:9px 10px}#aria-global-nav .aria-global-label{font-size:12px}#aria-global-nav .aria-global-icon{font-size:14px}#aria-global-nav .aria-contact-menu summary{padding:9px 10px;font-size:11px}}
-@media(max-width:380px){#aria-global-nav .aria-global-brandcopy small{display:none}#aria-global-nav .aria-global-link{padding:8px 6px;font-size:11px!important}#aria-global-nav .aria-global-label{font-size:11px}#aria-global-nav .aria-contact-menu summary{padding:8px}}
-@media(prefers-reduced-motion:reduce){#aria-global-nav .aria-global-link,#aria-global-nav .aria-contact-menu summary{transition:none!important;transform:none!important}}
-
-/* Override legacy stacked mobile header: one consistent two-row navigation. */
-@media(max-width:1050px){#aria-global-nav{flex-direction:row;align-items:center}}
-#aria-global-nav .aria-more-menu.aria-menu-active>summary{border-color:#bca3ff;background:#bca3ff2b;color:#fff}
-
-/* ARIA COMMAND HUD v3 — distinctive floating spacecraft console */
-#aria-global-nav{position:fixed!important;top:0;left:0;right:0;display:block!important;min-height:0!important;padding:10px clamp(10px,2.5vw,32px)!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;pointer-events:none}
-#aria-global-nav::after{display:none}
-#aria-global-nav .aria-hud-shell{--hud-x:50%;pointer-events:auto;position:relative;width:min(1330px,100%);margin:auto;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1.5vw,22px);padding:9px 14px 9px 17px;border:1px solid #78f6e275;border-radius:22px 22px 19px 19px;background:radial-gradient(ellipse at var(--hud-x) 0%,#55e8cf22,transparent 40%),linear-gradient(115deg,#081423f7,#101c39f7 50%,#081525f7);box-shadow:0 0 0 1px #080d1c,0 18px 65px #000a,inset 0 1px #e1fff340;backdrop-filter:blur(22px);isolation:isolate}
-#aria-global-nav .aria-hud-shell::before,#aria-global-nav .aria-hud-shell::after{content:"";position:absolute;pointer-events:none;height:3px;top:-2px;width:18%;background:linear-gradient(90deg,transparent,#80ffe7,transparent);filter:drop-shadow(0 0 8px #65f8df);border-radius:50%}
-#aria-global-nav .aria-hud-shell::before{left:5%}#aria-global-nav .aria-hud-shell::after{right:5%}
-#aria-global-nav .aria-hud-scan{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:-1}
-#aria-global-nav .aria-hud-scan::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 0%,#a4ffef0a 46%,#a4ffef1b 50%,transparent 54%);transform:translateX(-110%)}
-#aria-global-nav .aria-global-brand{gap:12px;flex:0 0 auto;align-self:center}
-#aria-global-nav .aria-global-logo{position:relative;width:49px;height:49px;border:1px solid #88ffeb;border-radius:15px;transform:rotate(45deg);background:#113b48;box-shadow:0 0 0 5px #70e8d112,0 0 22px #65f7dc55}
-#aria-global-nav .aria-hud-core{display:grid;place-items:center;transform:rotate(-45deg);font-size:25px;font-weight:900;color:#b9fff1;text-shadow:0 0 12px #7dffe8}
-#aria-global-nav .aria-global-brandcopy{font-size:23px;letter-spacing:.1em;font-weight:850}
-#aria-global-nav .aria-global-brandcopy small{font-size:8px;letter-spacing:.13em;color:#91d6d5;margin-top:6px}
-#aria-global-nav .aria-global-links{background:transparent;border:0;border-radius:0;gap:6px;padding:0;flex:0 1 auto}
-#aria-global-nav .aria-global-link{position:relative;border-radius:12px;min-height:44px;padding:10px 14px;border:1px solid #88d9d32e;background:#ffffff06;color:#d6edf1!important;letter-spacing:.01em}
-#aria-global-nav .aria-global-link:hover{border-color:#8affec9e!important;background:#56f4d91b!important;box-shadow:0 0 18px #63f1dd1f}
-#aria-global-nav .aria-global-link.aria-global-active{background:linear-gradient(145deg,#5fe6d82b,#a58cff25)!important;border-color:#7df5e5!important;box-shadow:inset 0 0 18px #70eadd1e,0 0 16px #65f8e42a;color:#fff!important}
-#aria-global-nav .aria-global-link[href='guided-tour.html']{background:linear-gradient(130deg,#baffef,#91e5fc)!important;border-color:#baffef!important;color:#0b2533!important;box-shadow:0 0 16px #8af9e34d}
-#aria-global-nav .aria-global-icon{font-size:18px;color:inherit}
-#aria-global-nav .aria-contact-menu summary{border:1px solid #82e8e84f;background:#12293f;color:#d4f6f2;border-radius:12px;min-height:44px;display:flex;align-items:center;padding:10px 13px}
-#aria-global-nav .aria-contact-menu:last-of-type summary{background:#a5f8e7;color:#0c2631;border-color:#a5f8e7}
-#aria-global-nav .aria-contact-panel{top:calc(100% + 15px);border-radius:16px;background:#0a1b30f7;border:1px solid #8df9e6a6;box-shadow:0 0 30px #67ead329,0 25px 60px #000b}
-#aria-global-nav .aria-hud-signal{position:absolute;bottom:-15px;right:26px;padding:3px 10px;border:1px solid #6de8d67a;border-radius:0 0 8px 8px;background:#0b2436;color:#8ef5df;font-size:9px;letter-spacing:.14em;font-weight:850;box-shadow:0 5px 20px #0007}
-#aria-global-nav .aria-more-menu.aria-menu-active>summary{border-color:#85ffe5;background:#205154;color:#fff}
-@media(prefers-reduced-motion:no-preference){#aria-global-nav .aria-hud-scan::before{animation:aria-hud-sweep 9s ease-in-out infinite}#aria-global-nav .aria-global-logo{animation:aria-hud-glow 4s ease-in-out infinite}}
-@keyframes aria-hud-sweep{0%,65%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}@keyframes aria-hud-glow{50%{box-shadow:0 0 0 5px #70e8d11b,0 0 35px #65f7dc99}}
-@media(max-width:1120px){#aria-global-nav .aria-hud-shell{flex-wrap:wrap;gap:9px;justify-content:flex-end}#aria-global-nav .aria-global-brand{margin-right:auto}#aria-global-nav .aria-global-links{order:3;flex:1 0 100%;justify-content:space-evenly}#aria-global-nav .aria-hud-signal{display:none}}
-@media(max-width:600px){#aria-global-nav{padding:6px!important}#aria-global-nav .aria-hud-shell{padding:9px 10px;gap:8px;border-radius:15px}#aria-global-nav .aria-global-logo{width:30px;height:30px;border-radius:9px}#aria-global-nav .aria-hud-core{font-size:18px}#aria-global-nav .aria-global-brandcopy{font-size:17px}#aria-global-nav .aria-global-brandcopy small{font-size:7px}#aria-global-nav .aria-global-links{width:100%;gap:4px}#aria-global-nav .aria-global-link{min-height:40px;padding:8px 7px;font-size:11px!important}#aria-global-nav .aria-global-label{font-size:11px}#aria-global-nav .aria-global-icon{font-size:14px}#aria-global-nav .aria-contact-menu summary{min-height:34px;font-size:10px;padding:7px 8px}#aria-global-nav .aria-contact-panel{right:0}}
-@media(max-width:390px){#aria-global-nav .aria-global-brandcopy small{display:none}#aria-global-nav .aria-global-brandcopy{font-size:16px}#aria-global-nav .aria-global-link{gap:3px;padding:7px 5px}}
-@media(prefers-reduced-motion:reduce){#aria-global-nav .aria-hud-scan::before,#aria-global-nav .aria-global-logo{animation:none!important}}
-
-/* Single-site navigation contract: hide redundant local site menus,
-   but preserve simulator, assessment and workspace action controls. */
-body.aria-global-enabled.aria-page-index-html > header:not(#aria-global-nav),
-body.aria-global-enabled.aria-page-guided-tour-html > header:not(#aria-global-nav),
-body.aria-global-enabled.aria-page-explore-html > header:not(#aria-global-nav),
-body.aria-global-enabled.aria-page-case-study-html > header:not(#aria-global-nav),
-body.aria-global-enabled.aria-page-technology-explained-html > header:not(#aria-global-nav){display:none!important}
-body.aria-global-enabled.aria-page-workforce-assessment-html > header:not(#aria-global-nav) a[href="./"],
-body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav) nav > a[href="./"]{display:none!important}
-body.aria-global-enabled.aria-page-workspace-html > header.brand-header{border-top:0!important}
-body.aria-global-enabled.aria-page-strategy-html > header:not(#aria-global-nav){position:relative!important;top:auto!important}
-
-/* HUD refinement: single consistent width, clean typographic links instead of boxed labels. */
-#aria-global-nav{width:100vw!important;max-width:100vw!important;box-sizing:border-box!important;padding:10px 16px!important}
-#aria-global-nav .aria-hud-shell{width:100%!important;max-width:1280px!important;min-height:70px;flex-wrap:nowrap!important;justify-content:space-between!important;gap:clamp(10px,1.6vw,25px)!important;padding:10px clamp(14px,1.8vw,24px)!important;margin-inline:auto!important;border-radius:20px!important}
-#aria-global-nav .aria-global-brand{margin-right:auto!important}
-#aria-global-nav .aria-global-links{flex:0 1 auto!important;order:initial!important;width:auto!important;min-width:0!important;justify-content:center!important;gap:clamp(6px,1vw,18px)!important;padding:0!important;background:transparent!important;border:0!important}
-#aria-global-nav .aria-global-link{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:11px 5px!important;min-height:44px;position:relative;color:#d5eaf0!important;font-weight:650!important;letter-spacing:.01em}
-#aria-global-nav .aria-global-link::after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:2px;border-radius:2px;background:#89f7df;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
-#aria-global-nav .aria-global-link:hover,#aria-global-nav .aria-global-link.aria-global-active{background:transparent!important;border:0!important;box-shadow:none!important;color:#b3ffec!important;transform:none!important}
-#aria-global-nav .aria-global-link:hover::after,#aria-global-nav .aria-global-link.aria-global-active::after{transform:scaleX(1)}
-#aria-global-nav .aria-global-link[href='guided-tour.html']{background:transparent!important;border:0!important;color:#a9ffec!important;box-shadow:none!important;font-weight:780!important}
-#aria-global-nav .aria-contact-menu{flex:0 0 auto!important}
-#aria-global-nav .aria-contact-menu summary{background:transparent!important;border:0!important;border-radius:0!important;padding:11px 6px!important;color:#d5eaf0!important;font-weight:650!important;min-height:44px;white-space:nowrap}
-#aria-global-nav .aria-contact-menu summary:hover,#aria-global-nav .aria-contact-menu[open] summary{background:transparent!important;color:#9bffe6!important;border:0!important}
-#aria-global-nav .aria-contact-menu:last-of-type summary{background:transparent!important;border:0!important;color:#9ef8e1!important}
-#aria-global-nav .aria-contact-menu:last-of-type summary:hover{background:transparent!important;color:#fff!important}
-#aria-global-nav .aria-more-menu.aria-menu-active>summary{background:transparent!important;border:0!important;color:#9bffe6!important}
-#aria-global-nav .aria-hud-signal{display:none!important}
-@media(max-width:1020px){#aria-global-nav .aria-hud-shell{flex-wrap:wrap!important;gap:5px 12px!important}#aria-global-nav .aria-global-brand{margin-right:auto!important}#aria-global-nav .aria-global-links{order:3!important;flex:1 0 100%!important;width:100%!important;justify-content:center!important;gap:clamp(12px,3vw,36px)!important}#aria-global-nav .aria-global-link{padding:8px 5px!important}}
-@media(max-width:600px){#aria-global-nav{padding:6px!important}#aria-global-nav .aria-hud-shell{padding:8px 10px!important;border-radius:15px!important}#aria-global-nav .aria-global-links{justify-content:space-around!important;gap:4px!important}#aria-global-nav .aria-global-link{flex-direction:row!important;min-width:0!important;padding:7px 4px!important;font-size:12px!important}#aria-global-nav .aria-global-label{font-size:12px!important}#aria-global-nav .aria-contact-menu summary{padding:7px 4px!important;font-size:11px!important}}
-@media(max-width:370px){#aria-global-nav .aria-global-icon{display:none}#aria-global-nav .aria-global-link,#aria-global-nav .aria-global-label{font-size:11px!important}}
-@media(prefers-reduced-motion:reduce){#aria-global-nav .aria-global-link::after{transition:none!important}}
-
-/* Deliberate iconography, aligned with unboxed navigation. */
-#aria-global-nav .aria-global-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:#86eddb}
-#aria-global-nav .aria-global-icon svg{display:block;width:18px;height:18px;overflow:visible}
-#aria-global-nav .aria-global-link.aria-global-active .aria-global-icon,#aria-global-nav .aria-global-link:hover .aria-global-icon{color:#b5ffec}
-#aria-global-nav .aria-menu-symbol{display:inline-flex;align-items:center;justify-content:center;width:18px;margin-right:4px;color:#8ef3de;font-size:16px;font-weight:400}
-#aria-global-nav .aria-contact-menu:last-of-type .aria-menu-symbol{color:#9df8e0}
-@media(max-width:370px){#aria-global-nav .aria-global-icon{display:inline-flex!important;width:16px;flex-basis:16px}#aria-global-nav .aria-global-icon svg{width:15px;height:15px}#aria-global-nav .aria-menu-symbol{display:none}}
-
-/* Consistent outer breathing room for the floating HUD. */
-#aria-global-nav{padding:clamp(10px,1.5vw,20px) clamp(16px,3.5vw,56px)!important;background:transparent!important;border-bottom:0!important;box-shadow:none!important}
-#aria-global-nav .aria-hud-shell{max-width:1280px!important;min-height:74px;padding:clamp(12px,1.5vw,20px) clamp(18px,2.2vw,30px)!important}
-@media(max-width:600px){#aria-global-nav{padding:8px 10px!important}#aria-global-nav .aria-hud-shell{padding:10px 12px!important;min-height:64px}}
-
-/* ARIA NAV v8 — reset the DETAILS container itself, not only its summary.
-   Page-specific 'details' rules previously created the visible boxed buttons. */
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu,
-#aria-global-nav .aria-hud-shell > details.aria-more-menu{
-  appearance:none!important;-webkit-appearance:none!important;
-  display:block!important;position:relative!important;
-  width:auto!important;min-width:0!important;max-width:none!important;
-  margin:0!important;padding:0!important;
-  background:transparent!important;background-image:none!important;
-  border:0!important;border-radius:0!important;outline:0!important;
-  box-shadow:none!important;filter:none!important;transform:none!important;
-}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  gap:6px!important;min-height:44px!important;margin:0!important;
-  padding:9px 7px!important;white-space:nowrap!important;
-  border:0!important;border-radius:0!important;
-  background:transparent!important;background-image:none!important;
-  box-shadow:none!important;outline:0!important;
-  color:#d8e9f2!important;font-size:13px!important;font-weight:650!important;
-  text-decoration:none!important;list-style:none!important;
-  transition:color .2s ease!important;
-}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary::-webkit-details-marker{display:none!important}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary::marker{content:""!important}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary:hover,
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu[open] > summary,
-#aria-global-nav .aria-hud-shell > details.aria-more-menu.aria-menu-active > summary{
-  background:transparent!important;box-shadow:none!important;
-  border:0!important;color:#a5ffe9!important;
-}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary:focus-visible{
-  outline:2px solid #9ff8e5!important;outline-offset:3px!important;border-radius:5px!important;
-}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > .aria-contact-panel{
-  position:absolute!important;top:calc(100% + 12px)!important;
-  margin:0!important;padding:15px!important;
-  border:1px solid #7ae9d5a6!important;border-radius:16px!important;
-  background:#0a1b30f8!important;box-shadow:0 20px 50px #0009!important;
-  z-index:30!important;
-}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > .aria-contact-panel a{
-  display:block!important;border-radius:8px!important;
-}
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary .aria-menu-symbol{font-size:16px!important}
-@media(max-width:600px){
-  #aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary{font-size:11px!important;min-height:38px!important;padding:6px 3px!important;gap:2px!important}
-  #aria-global-nav .aria-hud-shell > details.aria-contact-menu > summary .aria-menu-symbol{font-size:13px!important;margin-right:1px!important}
-}
-
-/* Keep the longer learning/technical menu usable on small screens and short windows. */
-#aria-global-nav .aria-hud-shell > details.aria-contact-menu > .aria-contact-panel{max-height:calc(100dvh - var(--aria-fixed-nav-height,100px) - 24px);overflow-y:auto;overscroll-behavior:contain}
-@media(max-width:600px){#aria-global-nav .aria-hud-shell > details.aria-more-menu > .aria-contact-panel{position:fixed!important;top:calc(var(--aria-fixed-nav-height,110px) + 3px)!important;right:12px!important;left:12px!important;width:auto!important;max-height:calc(100dvh - var(--aria-fixed-nav-height,110px) - 20px)}}
-
-/* Four visible primary destinations, including workforce intelligence. */
-@media(max-width:600px){
- #aria-global-nav .aria-global-links{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px!important;overflow:visible!important}
- #aria-global-nav .aria-global-link{flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;gap:2px!important;padding:6px 0!important;min-height:43px!important;white-space:normal!important;text-align:center}
- #aria-global-nav .aria-global-label{font-size:10.5px!important;line-height:1.2}
- #aria-global-nav .aria-global-icon{width:18px!important;height:18px!important;flex-basis:auto!important}
-}
-
-/* Mobile navigation repair: compact, non-overlapping header and full brand. */
-@media(max-width:700px){
- #aria-global-nav{padding:6px 9px!important}
- #aria-global-nav .aria-hud-shell{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:5px 10px!important;padding:10px 12px!important;min-height:0!important;border-radius:18px!important}
- #aria-global-nav .aria-global-brand{grid-column:1;grid-row:1;min-width:0!important;max-width:100%;margin:0!important}
- #aria-global-nav .aria-global-brandcopy{font-size:17px!important;white-space:normal!important;line-height:1.1!important}
- #aria-global-nav .aria-global-brandcopy small{display:block!important;font-size:11px!important;letter-spacing:0!important;line-height:1.3!important;margin-top:3px!important;color:#a9f6e7!important}
- #aria-global-nav .aria-more-menu{grid-column:2;grid-row:1}
- #aria-global-nav .aria-contact-menu:not(.aria-more-menu){display:none!important}
- #aria-global-nav .aria-global-links{grid-column:1/-1;grid-row:2;display:flex!important;justify-content:flex-start!important;gap:3px!important;overflow-x:auto!important;width:100%!important;min-width:0!important;padding:3px!important}
- #aria-global-nav .aria-global-link{flex:0 0 auto!important;min-width:max-content!important;padding:7px 9px!important}
- #aria-global-nav .aria-global-label{font-size:11px!important}
- #aria-global-nav .aria-hud-signal{display:none!important}
- #aria-global-nav .aria-contact-panel{right:0!important;max-height:65vh;overflow-y:auto}
-}
-
-/* ARIA 3.0: approved mobile bottom navigation. Desktop HUD unchanged. */
-@media(max-width:700px){
- body.aria-global-enabled{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
- #aria-global-nav .aria-hud-shell{position:static!important}
- #aria-global-nav .aria-global-links{
-  position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;
-  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  gap:2px!important;overflow:visible!important;z-index:2147482001!important;
-  padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px))!important;
-  background:#0d1a2c!important;border-top:1px solid #86d7cc65!important;
-  box-shadow:0 -10px 25px #0008!important;
- }
- #aria-global-nav .aria-global-link{
-  min-width:0!important;width:100%!important;min-height:51px!important;
-  display:flex!important;flex-direction:column!important;gap:3px!important;
-  justify-content:center!important;align-items:center!important;
-  padding:6px 2px!important;white-space:normal!important;border-radius:10px!important;
- }
- #aria-global-nav .aria-global-label{font-size:10px!important;line-height:1.1!important;overflow-wrap:anywhere!important}
- #aria-global-nav .aria-global-icon{width:20px!important;height:20px!important}
- #aria-global-nav .aria-contact-panel{z-index:2147482002!important}
-}
-@media(max-width:360px){#aria-global-nav .aria-global-label{font-size:9px!important}}
-
-/* ARIA mobile navigation: compact top command bar, aligned five-item bottom dock. */
-@media(max-width:700px){
- #aria-global-nav{padding:5px 8px!important}
- #aria-global-nav .aria-hud-shell{
-  grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;
-  gap:6px!important;padding:7px 10px!important;min-height:0!important;border-radius:13px!important;
- }
- #aria-global-nav .aria-global-brand{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
- #aria-global-nav .aria-global-logo{flex:0 0 30px!important;width:30px!important;height:30px!important}
- #aria-global-nav .aria-global-brandcopy{font-size:15px!important;line-height:1.05!important}
- #aria-global-nav .aria-global-brandcopy small{font-size:9px!important;line-height:1.15!important;margin-top:2px!important}
- #aria-global-nav .aria-hud-shell > details.aria-more-menu{align-self:center!important}
- #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  min-height:40px!important;padding:5px 7px!important;font-size:11px!important;gap:3px!important;
- }
- #aria-global-nav .aria-global-links{
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;
-  gap:0!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important;
- }
- #aria-global-nav .aria-global-link{
-  min-height:48px!important;height:48px!important;gap:3px!important;
-  padding:5px 1px!important;min-width:0!important;
- }
- #aria-global-nav .aria-global-icon{width:17px!important;height:17px!important;flex:0 0 17px!important}
- #aria-global-nav .aria-global-icon svg{width:17px!important;height:17px!important}
- #aria-global-nav .aria-global-label{
-  width:100%!important;min-height:22px!important;display:flex!important;
-  align-items:center!important;justify-content:center!important;text-align:center!important;
-  font-size:9.5px!important;line-height:1.15!important;overflow-wrap:normal!important;
- }
- body.aria-global-enabled{padding-bottom:calc(61px + env(safe-area-inset-bottom,0px))!important}
-}
-@media(max-width:360px){
- #aria-global-nav .aria-global-label{font-size:9px!important}
- #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{font-size:10px!important}
-}
-
-/* Mobile label fit: never truncate Explore ARIA or Explore more. */
-@media(max-width:700px){
- #aria-global-nav .aria-hud-shell{grid-template-columns:minmax(0,1fr) max-content!important;gap:4px!important;padding:6px 8px!important}
- #aria-global-nav .aria-global-brand{min-width:0!important;overflow:hidden!important}
- #aria-global-nav .aria-global-brandcopy{min-width:0!important;font-size:14px!important}
- #aria-global-nav .aria-global-brandcopy small{font-size:9px!important}
- #aria-global-nav .aria-hud-shell > details.aria-more-menu{width:max-content!important;max-width:45vw!important;overflow:visible!important}
- #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{
-  width:max-content!important;max-width:45vw!important;white-space:normal!important;
-  overflow:visible!important;text-overflow:clip!important;line-height:1.15!important;
-  font-size:11px!important;padding:6px 4px!important;gap:2px!important;
- }
- #aria-global-nav .aria-global-links{grid-template-columns:repeat(5,minmax(0,1fr))!important}
- #aria-global-nav .aria-global-link{min-width:0!important;overflow:visible!important}
- #aria-global-nav .aria-global-label{
-  min-width:0!important;width:100%!important;max-width:100%!important;
-  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
-  overflow-wrap:break-word!important;word-break:normal!important;
-  font-size:9.5px!important;line-height:1.15!important;
- }
-}
-@media(max-width:390px){
- #aria-global-nav .aria-global-logo{width:27px!important;height:27px!important;flex-basis:27px!important}
- #aria-global-nav .aria-global-brandcopy{font-size:13px!important}
- #aria-global-nav .aria-global-brandcopy small{font-size:8px!important}
- #aria-global-nav .aria-hud-shell > details.aria-more-menu > summary{font-size:10px!important}
- #aria-global-nav .aria-global-label{font-size:9px!important}
-}
-
-/* iOS-safe mobile dock, mounted as a direct child of body. */
+#aria-global-nav .aria-contact-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));max-height:min(72vh,580px);overflow:auto;background:#14253a;border:1px solid #8fe8d077;border-radius:14px;padding:14px;box-shadow:0 15px 40px #0009;display:flex;flex-direction:column;gap:3px}
+#aria-global-nav .aria-contact-panel strong{padding:11px 10px 4px;font-size:12px;letter-spacing:.08em;color:#a5f4df;text-transform:uppercase}
+#aria-global-nav .aria-contact-panel a{display:block;padding:11px;border-radius:8px;color:#f3f7ff;text-decoration:none;font-size:14px}
+#aria-global-nav .aria-contact-panel a:hover{background:#ffffff15}
+#aria-global-nav .aria-global-skip{position:absolute;left:12px;top:-100px;background:#fff;color:#000;padding:9px;z-index:5}
+#aria-global-nav .aria-global-skip:focus{top:4px}
+#aria-global-nav :is(a,summary):focus-visible,.aria-mobile-bottom-dock a:focus-visible{outline:3px solid #9fffe7;outline-offset:3px}
 .aria-mobile-bottom-dock{display:none}
-@media(max-width:700px){
- #aria-global-nav .aria-global-links{display:none!important}
- #aria-global-nav .aria-hud-shell{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important}
- #aria-global-nav .aria-more-menu{grid-column:2!important;grid-row:1!important}
- .aria-mobile-bottom-dock{
-  box-sizing:border-box!important;display:grid!important;
-  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
-  width:100%!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  gap:0!important;align-items:stretch!important;z-index:2147483000!important;
-  margin:0!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))!important;
-  background:#0d1a2c!important;border-top:1px solid #86d7cc65!important;
-  box-shadow:0 -8px 24px #0008!important;
- }
- .aria-mobile-bottom-dock .aria-global-link{
-  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;gap:3px!important;
-  width:100%!important;min-width:0!important;min-height:49px!important;
-  padding:5px 1px!important;text-align:center!important;text-decoration:none!important;
-  color:#d5eaf0!important;font-size:10px!important;font-weight:650!important;
- }
- .aria-mobile-bottom-dock .aria-global-icon{display:flex!important;align-items:center!important;justify-content:center!important;height:19px!important;width:19px!important;color:#86eddb!important}
- .aria-mobile-bottom-dock .aria-global-icon svg{height:19px!important;width:19px!important;display:block!important}
- .aria-mobile-bottom-dock .aria-global-label{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:100%!important;min-height:23px!important;font-size:10px!important;
-  line-height:1.15!important;white-space:normal!important;overflow:visible!important;
-  overflow-wrap:break-word!important;word-break:normal!important;
- }
- .aria-mobile-bottom-dock .aria-global-active{color:#b3ffec!important}
- .aria-mobile-bottom-dock .aria-global-active .aria-global-label{text-decoration:underline;text-underline-offset:4px}
- .aria-mobile-bottom-dock a:focus-visible{outline:2px solid #9ff8e5!important;outline-offset:-2px}
- body.aria-global-enabled{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
-}
-@media(max-width:360px){.aria-mobile-bottom-dock .aria-global-label{font-size:9px!important}}
+.aria4-intro{width:min(1080px,calc(100% - 32px));margin:24px auto 36px;padding:clamp(22px,4vw,44px);border:1px solid #93f2da72;border-radius:22px;background:linear-gradient(135deg,#112d3e,#1b2447);color:#f5fbff;font:16px/1.6 system-ui,sans-serif}
+.aria4-intro h1,.aria4-intro h2{font-size:clamp(28px,4vw,45px);line-height:1.15;margin:10px 0}
+.aria4-intro p{max-width:760px;color:#d3e4eb}
+.aria4-intro .aria4-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.aria4-intro a{display:inline-flex;align-items:center;min-height:46px;padding:11px 16px;border-radius:11px;background:#a1f3dc;color:#102b34;text-decoration:none;font-weight:800}
+.aria4-intro a.aria4-secondary{background:transparent;color:#a1f3dc;border:1px solid #a1f3dc7d}
+.aria4-intro .aria4-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.aria4-intro .aria4-choices a{background:#0c1e32;border:1px solid #a1f3dc42;color:#e7f9f4;display:block;padding:17px;min-width:0}
+.aria4-intro .aria4-choices a span{display:block;color:#b9d5da;font-size:13px;font-weight:450;margin-top:6px}
+@media(max-width:860px){:root{--aria-mobile-dock-height:70px}body.aria-global-enabled{padding-bottom:calc(var(--aria-mobile-dock-height) + env(safe-area-inset-bottom))!important}#aria-global-nav .aria-nav-inner{min-height:62px}#aria-global-nav .aria-global-links{display:none}#aria-global-nav .aria-global-brandcopy{font-size:18px}#aria-global-nav .aria-contact-menu{margin-left:auto}.aria-mobile-bottom-dock{position:fixed;z-index:999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom));min-height:var(--aria-mobile-dock-height);background:#0b1627f7;border-top:1px solid #90e7d06b;gap:4px}.aria-mobile-bottom-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:50px;text-decoration:none;color:#d9e9ed;font:650 12px/1.25 system-ui,sans-serif;border-radius:10px}.aria-mobile-bottom-dock a[aria-current=page]{background:#a1f3dc1d;color:#9fffe7}.aria-mobile-bottom-dock svg{width:20px;height:20px}.aria4-intro .aria4-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#aria-global-nav .aria-nav-inner{width:calc(100% - 22px)}#aria-global-nav .aria-global-brandcopy small{font-size:9px}.aria4-intro{width:calc(100% - 24px);padding:20px}.aria4-intro .aria4-choices{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Replace competing page-level top navigation rather than stacking two headers. */
+body.aria-global-enabled > header:not(#aria-global-nav){display:none!important}
+body.aria-global-enabled > nav:not(.aria-mobile-bottom-dock){display:none!important}
+body.aria-global-enabled footer .aria-footer-hrtechify-logo{display:flex!important;align-items:center;justify-content:center;width:84px!important;height:84px!important;margin:12px auto!important}
+body.aria-global-enabled footer .aria-footer-hrtechify-logo img{width:76px!important;height:76px!important;object-fit:contain}
+@media(max-width:860px){#aria-global-nav .aria-contact-panel{right:0;left:auto}body.aria-global-enabled main{min-width:0;max-width:100%}}

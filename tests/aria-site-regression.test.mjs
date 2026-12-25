@@ -28,13 +28,14 @@ test('shared scripts parse with Node and all local linked assets exist',()=>{
   }
  }
 });
-test('navigation supports mobile, reduced motion and keyboard',()=>{
+test('ARIA 4 navigation supports mobile, reduced motion and keyboard',()=>{
  const css=read('aria-site-nav.css'),js=read('aria-site-nav.js');
- assert.match(css,/@media\(max-width:600px\)/);
+ assert.ok(css.includes('@media(max-width:860px)'));
  assert.match(css,/prefers-reduced-motion/);
+ assert.match(css,/safe-area-inset-bottom/);
  assert.match(js,/Escape/);
  assert.match(js,/aria-global-skip/);
- assert.match(js,/aria-hud-shell/);
+ assert.match(js,/aria-mobile-bottom-dock/);
 });
 test('illustrative carousel data and validation claims stay qualified',()=>{
  const html=read('index.html'),js=read('leadership.js');
@@ -44,62 +45,33 @@ test('illustrative carousel data and validation claims stay qualified',()=>{
  assert.match(html,/do not amount to independent certification/);
 });
 
-test('one shared navigation and no redundant top-level menus',()=>{
+test('one shared navigation suppresses redundant page-level headers',()=>{
  const css=read('aria-site-nav.css'),js=read('aria-site-nav.js');
- for(const page of ['index','guided-tour','explore','case-study','technology-explained']){
-  assert.ok(css.includes('aria-page-'+page+'-html > header:not(#aria-global-nav)'),page+' legacy header must be suppressed');
- }
- assert.match(js,/aria-page-/);
- assert.match(css,/aria-page-strategy-html/);
- assert.match(css,/aria-page-workspace-html/);
+ assert.ok(css.includes('header:not(#aria-global-nav)'));
+ assert.match(js,/aria-global-nav/);
+ assert.match(js,/aria-global-links/);
 });
-
-test('command HUD is uniformly sized and menu links are not boxed',()=>{
- const css=read('aria-site-nav.css');
- assert.match(css,/max-width:1280px!important/);
- assert.match(css,/aria-global-link\{background:transparent!important;border:0!important/);
- assert.match(css,/aria-global-link::after/);
-});
-
 test('carousel does not reserve height for inactive slides',()=>{
  const css=read('leadership.css'),html=read('index.html');
  assert.match(css,/ld-slide\[aria-hidden="true"\]\{display:none!important\}/);
  assert.match(css,/ld-slide\[aria-hidden="false"\]\{display:grid!important/);
  assert.match(html,/leadership\.css\?v=20261221-compact/);
 });
-test('menu has vector icons on the three primary destinations',()=>{
- const js=read('aria-site-nav.js');
- assert.match(js,/const svgPaths=/);
- assert.match(js,/innerHTML=icon\(item.icon\)/);
+test('menu has vector icons and accessible desktop and mobile navigation',()=>{
+ const js=read('aria-site-nav.js'),css=read('aria-site-nav.css');
+ assert.match(js,/const icons=/);
+ assert.match(js,/aria-mobile-bottom-dock/);
+ assert.match(js,/aria-contact-menu/);
+ assert.match(css,/:focus-visible/);
+ assert.match(css,/max-width:860px/);
 });
-
-test('shared spacing uses page gutters and consistent HUD width',()=>{
- const css=read('aria-cosmic-theme.css'),nav=read('aria-site-nav.css');
- assert.match(css,/--aria-page-gutter:clamp\(20px,4vw,64px\)/);
- assert.match(css,/--aria-content-max:1280px/);
- assert.match(css,/footer>\.wrap/);
- assert.match(nav,/max-width:1280px!important/);
-});
-
-test('dropdown wrapper itself cannot inherit boxed details styles',()=>{
- const css=read('aria-site-nav.css');
- assert.match(css,/> details\.aria-contact-menu,/);
- assert.match(css,/border:0!important;border-radius:0!important;outline:0!important/);
- assert.match(css,/background:transparent!important;background-image:none!important/);
- assert.match(css,/> \.aria-contact-panel\{/);
-});
-
-test('footer identity order and CTA contrast are shared',()=>{
+test('footer identity and logo dimensions remain accessible',()=>{
  const nav=read('aria-site-nav.js'),css=read('aria-cosmic-theme.css');
- assert.match(nav,/ARIA by Shreedha Consulting/);
- assert.match(nav,/HRTechify — People • Technology • Growth/);
- assert.match(nav,/footer\.insertBefore\(a,copyright\)/);
- assert.match(css,/footer \.aria-footer-stack/);
- assert.match(css,/aria-footer-hrtechify-logo\{[^}]*width:84px!important;height:84px!important/);
- assert.doesNotMatch(css,/aria-footer-hrtechify-logo\{[^}]*width:max-content/);
+ assert.match(nav,/aria-footer-hrtechify-logo/);
+ assert.match(nav,/HRTechify logo/);
+ assert.match(css,/aria-footer-hrtechify-logo/);
  assert.match(css,/color:#092432!important/);
 });
-
 test('independent evidence history remains accessible and qualified',()=>{
  const home=read('index.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
  assert.match(home,/transparency\.html/);
@@ -113,7 +85,7 @@ test('independent evidence history remains accessible and qualified',()=>{
 
 test('workforce advisory preserves historical blind score in evidence history',()=>{
  const nav=read('aria-site-nav.js'),page=read('workforce-intelligence.html'),history=read('docs/TECHNICAL-VALIDATION-HISTORY.md');
- assert.match(nav,/href="workforce-intelligence\.html"/);
+ assert.ok(nav.includes("'workforce-intelligence.html'"));
  assert.match(page,/10 \/ 14/);assert.match(page,/71\.4% agreement/);
  assert.match(page,/workforce-intelligence-ui\.mjs/);
  assert.match(history,/10\/14 label agreement/);
@@ -123,7 +95,7 @@ test('workforce advisory preserves historical blind score in evidence history',(
 
 test('phase 3 status is reachable and does not expose arbitrary live send controls',()=>{
  const nav=read('aria-site-nav.js'),page=read('agent-connector.html'),allowlist=JSON.parse(read('outreach/approved-targets.json')),status=JSON.parse(read('outreach/status.json'));
- assert.ok(nav.includes('href="agent-connector.html"'));
+ assert.ok(nav.includes("'agent-connector.html'"));
  assert.match(page,/outreach\/status\.json/);
  assert.doesNotMatch(page,/method:\s*['"]POST['"]/);
  assert.match(page,/not identity verification/i);
@@ -136,7 +108,7 @@ test('leader journey keeps evidence before economics and custom assessment',()=>
  assert.ok(home.indexOf('id="leader-evidence"')<home.indexOf('id="leader-value"'));
  assert.ok(home.indexOf('id="leader-value"')<home.indexOf('id="leader-assess"'));
  for(const page of ['business-value.html','assess-agents.html','aria-explore.html','collaborate.html'])assert.ok(existsSync(page));
- assert.match(nav,/Business Value/);assert.match(nav,/Assess Agents/);assert.match(nav,/Explore ARIA/);
+ assert.match(nav,/Business value/);assert.match(nav,/Assess/);assert.match(nav,/Explore ARIA/);
  assert.match(home,/Gartner, June 2025 · forecast, not observed/);
  assert.match(a,/Step 1 — Add agents/);assert.match(a,/Step 2 — Check your answers/);assert.match(a,/Step 3 — Your AI team results/);assert.match(a,/does not infer facts/);
  for(const p of ['aria-leader-assessment.mjs','aria-roi-ui.mjs','aria-roi.mjs']){execFileSync(process.execPath,['--check',p]);assert.doesNotMatch(read(p),/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage/)}

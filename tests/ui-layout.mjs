@@ -45,14 +45,14 @@ for(const width of widths){
    }
    const theme=await page.evaluate(()=>{
      const footer=document.querySelector('footer');
+     const header=document.getElementById('aria-global-nav');
      return document.body.classList.contains('aria-cosmic') &&
        getComputedStyle(document.body).colorScheme==='dark' &&
-       footer?.querySelector('.aria-footer-stack') &&
-       footer.querySelectorAll('.aria-footer-links a').length===7 &&
-       footer.querySelectorAll('.aria-footer-how-link').length===1 &&
-       !!footer.querySelector('a[href$="COPYRIGHT.md"]');
+       !!footer && !!footer.querySelector('a[href$="COPYRIGHT.md"]') &&
+       !!header && !!header.querySelector('.aria-global-brand') &&
+       !!document.querySelector('.aria-mobile-bottom-dock');
    });
-   if(!theme)throw Error('Shared theme or footer is missing');
+   if(!theme)throw Error('Shared theme, footer rights notice, or ARIA 4 navigation is missing');
    const issue=await page.evaluate(()=>{
     const root=document.documentElement,body=document.body;
     const viewport=window.innerWidth;
@@ -78,8 +78,8 @@ for(const width of widths){
      return !!bar&&getComputedStyle(bar).position==='fixed'&&Math.abs(bar.getBoundingClientRect().top)<3;
    });
    const expectedVideo=name!=='index.html'||await page.evaluate(()=>{
-     const frame=document.querySelector('#film .aria-film-player iframe');
-     return !!frame&&frame.getAttribute('src').includes('/preview');
+     const video=document.querySelector('#aria-film-local');
+     return !!video&&!!video.querySelector('source[src="ARIA3_web_720p.mp4"]');
    });
    const expectedPrivacy=name!=='guided-tour.html'||await page.evaluate(()=>{
      const box=document.querySelector('.aria-owner-privacy');

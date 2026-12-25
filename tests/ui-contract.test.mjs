@@ -14,7 +14,7 @@ test('shared layer retains keyboard focus, mobile sizing and reduced-motion supp
 });
 test('mobile navigation is anchored to bottom and accounts for safe area',()=>{
  const css=read('aria-site-nav.css');
- assert.match(css,/approved mobile bottom navigation/);
+ assert.match(css,/aria-mobile-bottom-dock/);
  assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/env\(safe-area-inset-bottom/);
 });
