@@ -32,6 +32,28 @@ if(page==='index.html'){
  const film=document.getElementById('film'),intro=document.querySelector('.aria4-intro');
  if(film&&intro){const wrap=document.createElement('div');wrap.className='wrap aria4-film-feature';intro.insertAdjacentElement('afterend',wrap);wrap.append(film);const video=film.querySelector('video');if(video){video.preload='metadata';video.setAttribute('aria-label','Play the 46-second ARIA introduction')}}
 }
+if(page==='index.html'){
+ const feature=document.querySelector('.aria4-film-feature');
+ const mainWrap=document.querySelector('main>.wrap');
+ if(feature&&mainWrap){
+  const experience=document.createElement('section');
+  experience.className='aria41-experience wrap';
+  experience.id='experience';
+  experience.setAttribute('aria-labelledby','aria41-experience-title');
+  experience.innerHTML='<p class="aria4-kicker">EXPERIENCE ARIA</p><h2 id="aria41-experience-title">An AI agent wants to act. Who decides?</h2><p>Imagine an agent requesting an action that requires human approval. Choose what happens next.</p><div class="aria41-choices" role="group" aria-label="Choose a response"><button type="button" data-choice="allow">Let it proceed</button><button type="button" data-choice="review">Ask for human approval</button><button type="button" data-choice="stop">Stop all agents</button></div><div class="aria41-result" role="status" aria-live="polite">Choose an option to explore a fictional governance decision.</div><a class="aria41-next" href="assess-agents.html?mode=example">Try a guided agent assessment →</a>';
+  feature.insertAdjacentElement('afterend',experience);
+  const messages={allow:'Before proceeding, check whether the agent has permission. Missing approval means this specific action should not execute.',review:'A human approval step is appropriate when the action requires it. The authorized person must review before execution.',stop:'Stop the unauthorized action, not necessarily every agent. Resolve the approval boundary and reassess.'};
+  const result=experience.querySelector('.aria41-result');
+  for(const button of experience.querySelectorAll('[data-choice]'))button.addEventListener('click',()=>{for(const b of experience.querySelectorAll('[data-choice]'))b.setAttribute('aria-pressed',String(b===button));result.textContent=messages[button.dataset.choice]+' This is an illustrative scenario, not a live ARIA decision.'});
+  const cards=document.createElement('section');cards.className='aria41-paths wrap';cards.innerHTML='<h2>Explore at your pace</h2><div class="aria41-path-grid"><a href="technology-explained.html"><strong>Understand</strong><span>AI agents explained without jargon.</span></a><a href="business-value.html"><strong>Discover value</strong><span>Explore costs and potential business benefits.</span></a><a href="transparency.html"><strong>Trust & evidence</strong><span>See what has been tested and what has not.</span></a></div><p><a href="https://github.com/a2aproject/A2A/discussions/2677" target="_blank" rel="noopener noreferrer">Join the public discussion ↗</a></p>';
+  experience.insertAdjacentElement('afterend',cards);
+  const deep=document.createElement('details');deep.className='aria41-deep-dive';
+  const summary=document.createElement('summary');summary.textContent='Explore all research, metrics and advanced capabilities';
+  deep.append(summary);
+  while(mainWrap.firstChild)deep.append(mainWrap.firstChild);
+  cards.insertAdjacentElement('afterend',deep);
+ }
+}
 if(page==='transparency.html'){
  const evidence=document.querySelector('.aria-evidence-list');
  if(evidence){const disclosure=document.createElement('details');disclosure.className='aria4-evidence-disclosure';const summary=document.createElement('summary');summary.textContent='Explore the full validation records and reviewer findings';evidence.parentNode.insertBefore(disclosure,evidence);disclosure.append(summary,evidence)}
