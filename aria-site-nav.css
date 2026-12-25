@@ -56,3 +56,23 @@ body.aria-global-enabled:has(#film)>.aria4-intro{margin-bottom:14px;padding:clam
 .aria4-evidence-disclosure>summary{font-weight:800;color:#a1f3dc;cursor:pointer;line-height:1.5}
 .aria4-evidence-disclosure[open]>.aria-evidence-list{margin-top:18px}
 @media(max-width:640px){.aria4-film-feature #film .aria-film-layout{gap:12px}.aria4-film-feature #film .aria-film-side{padding:15px}.aria4-film-feature #film .aria-film-side h3{font-size:21px}}
+
+/* ARIA 4.1 progressive-disclosure journey */
+.aria41-experience,.aria41-paths{width:min(1080px,calc(100% - 32px));margin:20px auto 28px}
+.aria41-experience{padding:clamp(20px,3vw,32px);border:1px solid #93f2da72;border-radius:22px;background:linear-gradient(130deg,#142c42,#222144)}
+.aria41-experience h2,.aria41-paths h2{font-size:clamp(24px,3vw,35px);margin:8px 0 12px}
+.aria41-experience p{color:#d1e2ea;max-width:660px}
+.aria41-choices{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.aria41-choices button{font:700 14px/1.4 system-ui,sans-serif;color:#eafaf5;background:#172d40;border:1px solid #93f2da80;border-radius:12px;padding:13px 16px;min-height:48px;cursor:pointer}
+.aria41-choices button[aria-pressed=true]{background:#a1f3dc;color:#102b34}
+.aria41-choices button:focus-visible{outline:3px solid #ffd798;outline-offset:3px}
+.aria41-result{min-height:60px;padding:15px 17px;border-radius:12px;background:#0a1a2d;color:#e0f4f2}
+.aria41-next{display:inline-flex;margin-top:17px;color:#a1f3dc;font-weight:800}
+.aria41-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.aria41-path-grid a{display:flex;flex-direction:column;gap:7px;padding:21px;border:1px solid #a1f3dc66;border-radius:17px;background:#17273c;color:#eefaf8;text-decoration:none;min-width:0}
+.aria41-path-grid strong{font-size:19px}.aria41-path-grid span{color:#c5d7df;font-size:14px}
+.aria41-paths>p a{color:#a1f3dc}
+.aria41-deep-dive{width:min(1080px,calc(100% - 32px));margin:22px auto;border:1px solid #a1f3dc60;border-radius:17px;padding:16px 22px;background:#111e33}
+.aria41-deep-dive>summary{font-size:16px;font-weight:800;color:#a1f3dc;cursor:pointer}
+.aria41-deep-dive>.hero,.aria41-deep-dive>.leader-shell{margin-top:24px}
+@media(max-width:640px){.aria41-path-grid{grid-template-columns:1fr}.aria41-choices{flex-direction:column}.aria41-choices button{width:100%}.aria41-experience{padding:20px}}
