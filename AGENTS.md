@@ -19,3 +19,7 @@ GitHub issues may still be used for synthetic project ideas if the submitting ac
 ## Phase 3 controlled live outreach
 
 [Agent outreach and evidence](https://hrtechifyed.github.io/Shreedha-Consulting/agent-connector.html) describes the review-gated one-shot hello workflow. No automatic external agent messaging. The new official outreach path requires an explicitly authorized free sandbox, exact time-bounded endpoint, redacted summary consent and separate founder approval. The allowlist is initially empty. Only a correlated reply establishes a successful network greeting to the approved service; it is not proof of identity or task completion. See [Phase 3 interop](docs/ARIA-PHASE3-LIVE-INTEROP.md).
+
+## Proposed ARIA 3.1 trust layer (not deployed)
+
+[Architecture specification](docs/ARIA31-TRUST-AUTHORIZATION.md) and [public flow schematic](transparency.html#trust-authorization) document separate human/agent identities, permission intersection, allow/deny/require_approval decisions, short-lived action-bound human grants, revalidation at every A2A hop and privacy-minimized audit events. This is a design proposal only. Existing runtime does **not** enforce these controls; do not present advisory governance labels as authorization. No paid integration, merge or production deployment is authorized.
