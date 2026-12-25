@@ -7,15 +7,15 @@ body.aria-global-enabled :where(main,section,[id]){scroll-margin-top:calc(var(--
 #aria-global-nav,#aria-global-nav *,.aria-mobile-bottom-dock,.aria-mobile-bottom-dock *{box-sizing:border-box}
 #aria-global-nav{position:fixed;inset:0 0 auto;z-index:1000;background:linear-gradient(105deg,#fff4a2 0%,#9cece2 42%,#b5ddff 78%,#ffd8a2 100%);border-bottom:3px solid #ff8a22;color:#173c53;font:500 15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;backdrop-filter:blur(14px)}
 #aria-global-nav .aria-nav-inner{width:min(1200px,100% - 32px);min-height:70px;margin:auto;display:flex;align-items:center;gap:22px}
-#aria-global-nav .aria-global-brand{display:flex;gap:10px;align-items:center;flex-shrink:0;color:inherit;text-decoration:none}
-#aria-global-nav .aria-global-logo{width:37px;height:37px;border:1px solid #007f87;border-radius:12px;display:grid;place-items:center;color:#006d79;font-weight:850;font-size:21px}
-#aria-global-nav .aria-global-brandcopy{font-size:20px;font-weight:850;line-height:1.1;letter-spacing:.01em}
-#aria-global-nav .aria-global-brandcopy small{display:block;font-size:10px;font-weight:500;color:#395e68;margin-top:3px}
+#aria-global-nav .aria-global-brand{display:flex;gap:10px;align-items:center;flex-shrink:0;color:#102b42;text-decoration:none;background:transparent}
+#aria-global-nav .aria-global-logo{width:40px;height:40px;border:2px solid #007f87;border-radius:12px;display:grid;place-items:center;background:#fff8d9;color:#102b42;font-weight:900;font-size:23px}
+#aria-global-nav .aria-global-brandcopy{font-size:21px;font-weight:900;line-height:1.15;letter-spacing:.01em;color:#102b42!important;text-shadow:none}
+#aria-global-nav .aria-global-brandcopy small{display:block;font-size:11px;font-weight:750;color:#234457!important;margin-top:4px;letter-spacing:.01em}
 #aria-global-nav .aria-global-links{display:flex;align-items:center;gap:4px;margin-left:auto}
 #aria-global-nav .aria-global-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 12px;border-radius:10px;color:#173c53;text-decoration:none;white-space:nowrap;font-size:14px;font-weight:650}
 #aria-global-nav .aria-global-link:hover,#aria-global-nav .aria-global-link[aria-current=page]{background:#ffd329;color:#173c53}
-#aria-global-nav .aria-contact-menu{position:relative;margin-left:0}
-#aria-global-nav .aria-contact-menu summary{cursor:pointer;list-style:none;border:1px solid #ff7a1a;border-radius:10px;padding:10px 13px;min-height:44px;display:flex;align-items:center;color:#173c53;font-weight:700}
+#aria-global-nav .aria-contact-menu{position:relative;margin-left:0;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;min-width:0}
+#aria-global-nav .aria-contact-menu summary{cursor:pointer;list-style:none;border:2px solid #d35a10;border-radius:12px;padding:10px 16px;min-height:44px;display:flex;align-items:center;justify-content:center;background:#ffd329!important;color:#102b42!important;font-weight:850;box-shadow:none!important}
 #aria-global-nav .aria-contact-menu summary::-webkit-details-marker{display:none}
 #aria-global-nav .aria-contact-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));max-height:min(72vh,580px);overflow:auto;background:#fff8e0;border:1px solid #ff8a22;border-radius:14px;padding:14px;box-shadow:0 15px 40px #0009;display:flex;flex-direction:column;gap:3px}
 #aria-global-nav .aria-contact-panel strong{padding:11px 10px 4px;font-size:12px;letter-spacing:.08em;color:#aa3c17;text-transform:uppercase}
@@ -78,7 +78,7 @@ body.aria-global-enabled:has(#film)>.aria4-intro{margin-bottom:14px;padding:clam
 @media(max-width:640px){.aria41-path-grid{grid-template-columns:1fr}.aria41-choices{flex-direction:column}.aria41-choices button{width:100%}.aria41-experience{padding:20px}}
 
 /* Surface-aware text: bright surfaces use dark ink; dark scenes use light ink. */
-#aria-global-nav :is(.aria-global-brand,.aria-global-brandcopy,.aria-global-link,.aria-contact-menu summary,.aria-contact-panel a){color:#173c53}
+#aria-global-nav :is(.aria-global-brand,.aria-global-brandcopy,.aria-global-link,.aria-contact-menu summary,.aria-contact-panel a){color:#102b42}
 .aria-mobile-bottom-dock a,.aria-mobile-bottom-dock a[aria-current=page]{color:#173c53}
 body.aria-global-enabled footer :is(h1,h2,h3,h4,p,small,strong,span,nav,a,li){color:#173c53!important}
 .aria42-home :is(#discover,#experience,#understand,#trust,#participate) :is(h1,h2,h3,h4,p,li,small,label){color:#173c53}
