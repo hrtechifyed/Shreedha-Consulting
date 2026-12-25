@@ -23,4 +23,5 @@ if(page==='index.html')intro.innerHTML='<p style="color:#a1f3dc;font-weight:800"
 else intro.innerHTML='<p style="color:#a1f3dc;font-weight:800">HOW ARIA WORKS</p><h2>From a human request to an accountable AI action</h2><p>Start with the simple six-step diagram below. It describes the proposed ARIA 3.1 trust architecture, not a deployed authorization engine.</p><div class="aria4-actions"><a href="#trust-authorization">See the end-to-end flow ↓</a><a class="aria4-secondary" href="guided-tour.html">Try a guided example</a></div>';
 const target=document.querySelector('main');if(target)target.prepend(intro);else header.insertAdjacentElement('afterend',intro)}
 if(page==='index.html'||page==='transparency.html')addIntro();
+if(page==='transparency.html'){const flow=document.getElementById('trust-authorization');const target=document.querySelector('main');if(flow&&target){const intro=target.querySelector('.aria4-intro');if(intro)intro.insertAdjacentElement('afterend',flow);else target.prepend(flow)}}
 })();
