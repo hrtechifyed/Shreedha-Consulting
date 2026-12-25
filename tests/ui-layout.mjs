@@ -45,14 +45,14 @@ for(const width of widths){
    }
    const theme=await page.evaluate(()=>{
      const footer=document.querySelector('footer');
+     const header=document.getElementById('aria-global-nav');
      return document.body.classList.contains('aria-cosmic') &&
        getComputedStyle(document.body).colorScheme==='dark' &&
-       footer?.querySelector('.aria-footer-stack') &&
-       footer.querySelectorAll('.aria-footer-links a').length===7 &&
-       footer.querySelectorAll('.aria-footer-how-link').length===1 &&
-       !!footer.querySelector('a[href$="COPYRIGHT.md"]');
+       !!footer && !!footer.querySelector('a[href$="COPYRIGHT.md"]') &&
+       !!header && !!header.querySelector('.aria-global-brand') &&
+       !!document.querySelector('.aria-mobile-bottom-dock');
    });
-   if(!theme)throw Error('Shared theme or footer is missing');
+   if(!theme)throw Error('Shared theme, footer rights notice, or ARIA 4 navigation is missing');
    const issue=await page.evaluate(()=>{
     const root=document.documentElement,body=document.body;
     const viewport=window.innerWidth;
