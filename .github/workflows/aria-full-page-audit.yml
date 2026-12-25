@@ -1,0 +1,35 @@
+name: ARIA full page-by-page audit
+on:
+  push:
+    paths:
+      - "*.html"
+      - "*.css"
+      - "*.js"
+      - "tests/page-by-page-audit.mjs"
+      - ".github/workflows/aria-full-page-audit.yml"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run page-by-page audit (26 pages × 3 viewports)
+        run: node tests/page-by-page-audit.mjs
+      - name: Upload audit report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aria-page-by-page-audit
+          path: audit-results/
+          if-no-files-found: warn
