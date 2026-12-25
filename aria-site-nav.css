@@ -44,3 +44,15 @@ body.aria-global-enabled > nav:not(.aria-mobile-bottom-dock){display:none!import
 body.aria-global-enabled footer .aria-footer-hrtechify-logo{display:flex!important;align-items:center;justify-content:center;width:84px!important;height:84px!important;margin:12px auto!important}
 body.aria-global-enabled footer .aria-footer-hrtechify-logo img{width:76px!important;height:76px!important;object-fit:contain}
 @media(max-width:860px){#aria-global-nav .aria-contact-panel{right:0;left:auto}body.aria-global-enabled main{min-width:0;max-width:100%}}
+
+/* ARIA 4.1: lead with the film and keep detailed evidence opt-in. */
+.aria4-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#a1f3dc!important}
+body.aria-global-enabled:has(#film)>.aria4-intro{margin-bottom:14px;padding:clamp(18px,3vw,28px)}
+.aria4-film-feature #film{padding-top:4px;padding-bottom:20px;scroll-margin-top:calc(var(--aria-fixed-nav-height,75px) + 12px)}
+.aria4-film-feature #film .section-head{margin-bottom:12px}
+.aria4-film-feature #film .section-head p{display:none}
+.aria4-film-feature #film .aria-film-side .aria-film-caption{margin-top:8px}
+.aria4-evidence-disclosure{margin:16px 0;border:1px solid #93f2da72;border-radius:14px;padding:14px 18px;background:#101e32}
+.aria4-evidence-disclosure>summary{font-weight:800;color:#a1f3dc;cursor:pointer;line-height:1.5}
+.aria4-evidence-disclosure[open]>.aria-evidence-list{margin-top:18px}
+@media(max-width:640px){.aria4-film-feature #film .aria-film-layout{gap:12px}.aria4-film-feature #film .aria-film-side{padding:15px}.aria4-film-feature #film .aria-film-side h3{font-size:21px}}
