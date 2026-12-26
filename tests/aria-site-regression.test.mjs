@@ -126,3 +126,23 @@ test('intro film is a committed public MP4 with no private Drive fallback',()=>{
  assert.ok(clip.indexOf(Buffer.from('moov'))<clip.indexOf(Buffer.from('mdat')),'MP4 metadata should precede media for progressive playback');
  assert.equal(createHash('sha256').update(clip).digest('hex'),'3584623bdf969b8c5eb09a8a4b1c4144e08a2106a0709c0724c62f38987a849f');
 });
+
+test('ARIA-HAR public authorization flow is complete, reachable, and qualified',()=>{
+ const html=read('transparency.html');
+ const section=html.match(/<section id="trust-authorization"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(section,'authorization section must exist');
+ assert.ok(html.indexOf(section)<html.indexOf('</main>'),'flow belongs in the main content landmark');
+ assert.equal([...html.matchAll(/id="trust-authorization"/g)].length,1);
+ assert.match(html,/href="#trust-authorization"/);
+ const stages=[...section.matchAll(/class="har-stage"[^>]*>[\s\S]*?<h3>([^<]+)<\/h3>/g)].map(m=>m[1]);
+ assert.deepEqual(stages,['Human authorizes the exact action','Every delegate signs its own decision','Verify authorized transformations','Recheck authority at dispatch']);
+ assert.deepEqual([...section.matchAll(/data-outcome="([^"]+)"/g)].map(m=>m[1]),['allow','approval','hold','deny']);
+ assert.match(section,/<article class="har-outcome" data-outcome="allow">(?:(?!<\/article>)[\s\S])*Executor-signed receipt/);
+ assert.equal([...section.matchAll(/Executor-signed receipt/g)].length,1);
+ assert.match(section,/Offline-tested design · Not deployed/);
+ assert.match(section,/not a production authorization service/);
+ assert.match(section,/atomic boundary/);
+ assert.match(section,/P6 and P7 are unchanged/);
+ assert.doesNotMatch(section,/private-review\.zip|experiments\/aria-har|BEGIN PRIVATE KEY/);
+ assert.match(html,/#trust-authorization \.har-outcomes\{grid-template-columns:1fr\}/);
+});
