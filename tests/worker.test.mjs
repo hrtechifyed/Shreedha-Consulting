@@ -37,3 +37,14 @@ test('legacy HR workflow stays isolated',async()=>{const r=await call('/workflow
 
 test('explicit empty permission set is valid and unlike read-only access',()=>{const r=assessWorkforce([{...fixture[0],delegated_permissions:[]}]);assert.equal(r.workers[0].permission_check,'no_permissions_claimed');});
 test('denial invalidates later approval and send claims',()=>{const x=assessAssignment(['acknowledged','body_retrieved','summary_prepared','retrieval_denied','human_approved','send_reported']);assert.equal(x.assignment_state,'inconsistent_evidence');assert.equal(x.permission_to_send,'denied');assert.equal(x.evidence_of_completion,'none');});
+
+test('all registry discovery mirrors match the canonical Worker card, including authentication', async()=>{
+ const response=await worker.fetch(new Request('https://shreedha-a2a.hrtechifyed.workers.dev/.well-known/agent-card.json'),{});
+ assert.equal(response.status,200);
+ const expected=await response.json();
+ assert.equal(expected.securitySchemes.bearerAuth.scheme,'bearer');
+ assert.deepEqual(expected.security,[{bearerAuth:[]}]);
+ for(const path of ['../.well-known/agent-card.json','../.well-known/shreedha-agent.json','../agent-card.json']){
+  assert.deepEqual(JSON.parse(await readFile(new URL(path,import.meta.url),'utf8')),expected,path+' differs from canonical Worker discovery');
+ }
+});

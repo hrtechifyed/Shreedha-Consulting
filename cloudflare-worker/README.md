@@ -1,25 +1,13 @@
-# Deploy Shreedha A2A on Cloudflare Workers Free
+# ARIA canonical Worker
 
-The worker runs without a database, tokens or paid inference. It is an always-callable **deterministic HR advisory service**, not an LLM. It exposes A2A JSON-RPC `message/send` and a public Agent Card.
+Canonical production source: `cloudflare-worker/src/index.js` and `cloudflare-worker/wrangler.toml`. The root `src/index.js` and root Wrangler configuration are legacy v0.4.1 examples; do **not** deploy them over the active `shreedha-a2a` service.
 
-## Deploy from Cloudflare dashboard
+Live health and discovery were read on 29 December 2026: v0.7.0-workforce-intelligence, A2A protocol v0.3.0, bearer-authenticated task routes. The public discovery and health endpoints do not require a token. No task execution was tested by this read-only check.
 
-1. Cloudflare Dashboard → **Workers & Pages** → **Create application** → **Import a repository** / **Connect to Git** (wording varies).
-2. Select `hrtechifyed/Shreedha-Consulting` and choose the Worker option.
-3. Set the root directory to `cloudflare-worker` if supported.
-4. Set deploy command to `npx wrangler deploy` if required; set build command to none. Confirm the free plan before deployment.
-5. Deploy. Copy the resulting `https://shreedha-a2a.<account>.workers.dev` URL.
-6. Verify `/health` and `/.well-known/agent-card.json` load.
-7. Send a synthetic `message/send` JSON-RPC request to `/`. Use no real employee information.
+- Canonical discovery: https://shreedha-a2a.hrtechifyed.workers.dev/.well-known/agent-card.json
+- Health: https://shreedha-a2a.hrtechifyed.workers.dev/health
+- Existing claimed registry: https://www.a2a-registry.org/agent/github.hrtechifyed.shreedha-consulting
 
-If Git integration does not support this nested root, use Cloudflare's Worker editor to create a Worker and paste `src/index.js`; then deploy on the free plan.
+Use the manual `aria-public-trial-deploy.yml` workflow only after explicit founder deployment authorization, free-tier controls and credentials are verified. Do not publish task access tokens or call protected routes without authorization. Public trial and protected routes have separate rate/quota safeguards; structured fictional workforce assessment is deterministic. HR diagnostic inference is best effort with labelled fallback. No remote enforcement or external commitments.
 
-The Worker does not store tasks or conversations. No payment or API key is configured. Public endpoint can be called by anyone; use rate limiting / Cloudflare security controls if abuse occurs. Responses are educational and rule-based.
-
-## Example A2A request
-
-```json
-{"jsonrpc":"2.0","id":"example-1","method":"message/send","params":{"message":{"role":"user","messageId":"test-1","parts":[{"kind":"text","text":"A fictional company needs a better onboarding process."}]}}}
-```
-
-Once deployed, register the actual public Worker Agent Card URL with A2A directories that accept public registration. Do not register the GitHub Pages discovery profile as a live A2A endpoint.
+After an authorized release, check the deployed health/card, update all three static card mirrors to match the actual deployed card, run Worker regression tests and refresh the existing claimed listing if needed. A matching manifest is not a proof of execution, independent interop or uptake. No redeployment is necessary for a static-card correction.
