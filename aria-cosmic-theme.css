@@ -237,3 +237,10 @@ body.aria-cosmic footer .aria-footer-brand .aria-footer-logo {
   height:84px;
 }
 body.aria-cosmic footer .aria-footer-brand .aria-footer-logo img {width:70px;height:70px}
+/* The confirmation form sits inside a dark review card. */
+body.aria-cosmic #confirm-form > label {
+  background:#e3f9f0;
+  color:#173451!important;
+  border-radius:10px;
+  padding:12px;
+}
