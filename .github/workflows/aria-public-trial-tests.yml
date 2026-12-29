@@ -4,12 +4,18 @@ on:
   push:
     paths:
       - 'cloudflare-worker/**'
+      - '.well-known/agent-card.json'
+      - '.well-known/shreedha-agent.json'
+      - 'agent-card.json'
       - 'tests/public-trial.test.mjs'
       - 'tests/worker.test.mjs'
       - '.github/workflows/aria-public-trial-tests.yml'
   pull_request:
     paths:
       - 'cloudflare-worker/**'
+      - '.well-known/agent-card.json'
+      - '.well-known/shreedha-agent.json'
+      - 'agent-card.json'
       - 'tests/public-trial.test.mjs'
       - 'tests/worker.test.mjs'
       - '.github/workflows/aria-public-trial-tests.yml'

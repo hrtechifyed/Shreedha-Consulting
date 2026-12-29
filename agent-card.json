@@ -1,10 +1,10 @@
 {
   "protocolVersion": "0.3.0",
   "name": "ARIA",
-  "description": "ARIA by Shreedha Consulting (Agent Resources Intelligence Architecture) is a free-first experimental agent workforce intelligence service: context architecture, evidence-based performance and operational health assessment, and governance recommendations for synthetic agent workforces. Also supports fictional HR consulting; no remote enforcement or professional advice.",
-  "version": "0.4.1",
-  "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
+  "description": "Free experimental workforce intelligence and synthetic HR consulting service. AI-assisted diagnostic frameworks and pilot suggestions when inference is available, with deterministic fallback; not professional advice.",
+  "version": "0.7.0-workforce-intelligence",
   "preferredTransport": "JSONRPC",
+  "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
   "supportedInterfaces": [
     {
       "url": "https://shreedha-a2a.hrtechifyed.workers.dev/",
@@ -30,25 +30,21 @@
   "skills": [
     {
       "id": "agent-resources-intelligence",
-      "name": "ARIA — Agent Resources Intelligence Architecture",
-      "description": "Send an ARIA: fictional agent workforce challenge for context architecture, performance and reliability assessment, and a prioritised intervention plan. Uses three sequential role-based AI calls when available, with labelled fallback. No private fleet access or remote enforcement.",
+      "name": "Synthetic agent workforce assessment",
+      "description": "Assess capacity, shared responsibilities, claimed permissions and assignment evidence using structured fictional inputs; no remote enforcement.",
       "tags": [
-        "agent-resources",
-        "agent-workforce",
-        "context-engineering",
-        "agent-evaluation",
-        "agent-health",
+        "workforce",
         "governance",
         "synthetic"
       ],
       "examples": [
-        "ARIA: Fictional startup has 12 agents; retries increased from 4% to 18% and context usage is 88%. Propose a measured intervention."
+        "ARIA: Synthetic worker fixture followed by a JSON array."
       ]
     },
     {
       "id": "synthetic-hr-consulting",
       "name": "Synthetic HR consulting intake and structured advice",
-      "description": "Receive fictional HR challenges and return structured diagnostic hypotheses, possible interventions, and a 30/60/90-day pilot outline, using AI when available and deterministic fallback otherwise.",
+      "description": "Generate a diagnostic framework, options and 30/60/90-day pilot for fictional HR challenges.",
       "tags": [
         "human-resources",
         "talent",
@@ -60,6 +56,18 @@
       "examples": [
         "A fictional 200-person company has inconsistent onboarding. Suggest a 90-day pilot."
       ]
+    }
+  ],
+  "securitySchemes": {
+    "bearerAuth": {
+      "type": "http",
+      "scheme": "bearer",
+      "description": "Obtain a task access token directly from the Shreedha operator. Do not publish tokens."
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
     }
   ]
 }
