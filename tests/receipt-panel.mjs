@@ -26,6 +26,7 @@ export async function testReceiptPanel(browser, widths) {
       assert.ok(before.includes('Evidence: supplied fixture'));
       await page.context().setOffline(true);
       await page.goto('https://aria.invalid/workforce-assessment.html#receipt');
+      await page.locator('#receipt > details > summary').click();
       await page.waitForSelector('#loadReceipt');
       await page.click('#loadReceipt');
       await page.click('#check');
