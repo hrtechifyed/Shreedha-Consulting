@@ -17,7 +17,7 @@ for(const width of widths){
    await page.waitForTimeout(180);
    const data=await page.evaluate(()=>{
     const visible=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>1&&r.height>1};
-    const rgb=str=>{const m=str.match(/rgba?\\(([^)]+)\\)/);return m?m[1].split(',').slice(0,3).map(Number):null};
+    const rgb=str=>{const m=str.match(/rgba?\(([^)]+)\)/);return m?m[1].split(',').slice(0,3).map(Number):null};
     const L=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
     const ratio=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
     const samples=[],selectors='h1,h2,h3,h4,p,legend,label,button,summary,a,input,textarea,select,small';
@@ -27,7 +27,7 @@ for(const width of widths){
       if(!fg)continue;
       let node=el,bg=null;
       while(node){
-       const st=getComputedStyle(node),v=rgb(st.backgroundColor),alpha=Number((st.backgroundColor.match(/rgba?\\([^,]+,[^,]+,[^,]+,\\s*([^)]+)\\)/)||[])[1]??1);
+       const st=getComputedStyle(node),v=rgb(st.backgroundColor),alpha=Number((st.backgroundColor.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)||[])[1]??1);
        if(v&&alpha>.96){bg=v;break}
        node=node.parentElement;
       }
@@ -66,7 +66,7 @@ for(const name of pages){const row=widths.map(w=>results.find(r=>r.page===name&&
 lines.push('','## Detailed findings');
 for(const r of results.filter(x=>x.status!=='PASS'))lines.push('### '+r.page+' @ '+r.width+'px','- '+r.problems.join('; '),...(r.contrast||[]).slice(0,8).map(x=>'- Contrast '+x.contrast+':1 '+x.tag+' '+JSON.stringify(x.text)),'');
 await writeFile(path.join(root,'audit-results','page-audit.json'),JSON.stringify(results,null,2));
-await writeFile(path.join(root,'audit-results','page-audit.md'),lines.join('\\n'));
+await writeFile(path.join(root,'audit-results','page-audit.md'),lines.join('\n'));
 const failures=results.filter(r=>r.status!=='PASS');
 console.log('Audited '+pages.length+' pages at '+widths.length+' viewports ('+results.length+' page/viewport cases).');
 console.log('PASS '+(results.length-failures.length)+'; FAIL/ERROR '+failures.length);

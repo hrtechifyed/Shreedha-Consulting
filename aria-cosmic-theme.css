@@ -1,6 +1,6 @@
 /* ARIA Cosmic Console — shared visual language across public product pages.
    Presentation only: preserves forms, calculations, links, and existing functionality. */
-:root{--cosmic-bg:#fff8d4;--cosmic-panel:#ffffff;--cosmic-panel2:#d9f7ee;--cosmic-ink:#173451;--cosmic-muted:#3d6076;--cosmic-mint:#008d8c;--cosmic-lilac:#e45a24;--cosmic-border:#15a7ac66}
+:root{--cosmic-bg:#fff8d4;--cosmic-panel:#ffffff;--cosmic-panel2:#d9f7ee;--cosmic-ink:#173451;--cosmic-muted:#345165;--cosmic-mint:#00676e;--cosmic-action:#83ebd8;--cosmic-lilac:#b64320;--cosmic-on-dark:#f5fbff;--cosmic-muted-on-dark:#d5eaf3;--cosmic-link-on-dark:#a1f3dc;--cosmic-warning-ink:#76370c;--cosmic-border:#15a7ac66}
 html{background:var(--cosmic-bg);scroll-behavior:smooth}
 body.aria-cosmic{--bg:var(--cosmic-bg);--panel:var(--cosmic-panel);--ink:var(--cosmic-ink);--muted:var(--cosmic-muted);--line:#76b9c83d;--accent:#81ead8;--nav:#0b182a;color:var(--cosmic-ink);background:radial-gradient(ellipse at 88% 4%,#ffbf81b8,transparent 37%),radial-gradient(ellipse at 6% 42%,#68e1d4b8,transparent 42%),linear-gradient(180deg,#fff9db,#e3f9f0 52%,#fff0df)!important;min-height:100vh}
 body.aria-cosmic::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#86f3e908 1px,transparent 1px),linear-gradient(90deg,#86f3e908 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#0008,transparent 85%)}
@@ -15,7 +15,7 @@ body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .featu
 body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature):hover{border-color:#8dfbe8a6;box-shadow:0 0 24px #62e4d21c,0 18px 48px #376b9630;transform:translateY(-3px)}
 body.aria-cosmic :where(main .eyebrow,main .kicker,main .tag,main .label){color:var(--cosmic-mint);letter-spacing:.09em}
 body.aria-cosmic :where(main input,main select,main textarea){background:#ffffff;color:#173451;border:1px solid #7be6db6b;border-radius:10px;min-height:42px}
-body.aria-cosmic :where(main input,main select,main textarea)::placeholder{color:#a5b8ca}
+body.aria-cosmic :where(main input,main select,main textarea)::placeholder{color:#526c7d;opacity:1}
 body.aria-cosmic :where(main input,main select,main textarea):focus-visible{outline:2px solid var(--cosmic-mint);outline-offset:2px}
 body.aria-cosmic :where(main button,main .btn,main a.button){border-radius:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 body.aria-cosmic :where(main button,main .btn,main a.button):hover{box-shadow:0 0 18px #83f2db25}
@@ -26,7 +26,7 @@ body.aria-cosmic :where(main td){border-color:#6e9fb344}
 body.aria-cosmic :where(main details){border-color:#8be6db65}
 body.aria-cosmic footer{background:#fff4c7;color:#173c53;border-top:1px solid #ff7a1a}
 body.aria-cosmic footer :where(p,small){color:#173c53}
-body.aria-cosmic .aria-cosmic-intro{display:flex;align-items:center;gap:12px;margin:20px 0 14px;max-width:max-content;padding:8px 13px;border:1px solid #79eddd72;border-radius:9px;background:#12384a8a;color:#adffed;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+body.aria-cosmic .aria-cosmic-intro{display:flex;align-items:center;gap:12px;margin:20px 0 14px;max-width:max-content;padding:8px 13px;border:1px solid #79eddd72;border-radius:9px;background:#173c53;color:#adffed;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
 body.aria-cosmic .aria-cosmic-intro::before{content:"✧";font-size:18px}
 body.aria-cosmic .aria-cosmic-intro::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,#85f4df,transparent)}
 body.aria-cosmic .aria-cosmic-separator{height:1px;margin:clamp(28px,5vw,60px) 0;background:linear-gradient(90deg,transparent,#88f5e78c,#bfa8ff66,transparent);border:0}
@@ -155,8 +155,8 @@ body.aria-cosmic footer .aria-footer-how-link:focus-visible{outline:3px solid #f
   body.aria-cosmic:is(.aria-page-strategy-html,.aria-page-workforce-assessment-html) main :is(button[aria-pressed=true],button#run,button#check),
   body.aria-cosmic:is(.aria-page-operations-html,.aria-page-agent-network-html,.aria-page-agent-access-html,.aria-page-pilot-html,.aria-page-studio-html) main :is(.button,.btn,button):not(.secondary),
   body.aria-cosmic .aria-advanced-banner .guide-link {
-    color:var(--cosmic-action-ink)!important;background:var(--cosmic-mint)!important;
-    border-color:var(--cosmic-mint)!important;text-shadow:none!important;font-weight:750;
+    color:var(--cosmic-action-ink)!important;background:var(--cosmic-action)!important;
+    border-color:var(--cosmic-action)!important;text-shadow:none!important;font-weight:750;
   }
   body.aria-cosmic main :is(.btn.primary,.wi-cta,button.primary,.simple-primary) :is(strong,small,span) {color:inherit!important}
   body.aria-cosmic main :is(.btn,button,.button,.wi-cta):disabled {cursor:not-allowed;opacity:.58}
@@ -176,7 +176,7 @@ body.aria-cosmic footer .aria-footer-how-link:focus-visible{outline:3px solid #f
   }
   body.aria-cosmic:is(.aria-page-operations-html,.aria-page-agent-network-html,.aria-page-agent-access-html,.aria-page-studio-html,.aria-page-strategy-html,.aria-page-workforce-assessment-html)>header:not(#aria-global-nav),
   body.aria-cosmic :is(.aria-advanced-banner,.beginner-banner) {
-    background:linear-gradient(115deg,#182944,#103943)!important;color:var(--cosmic-ink);border-color:var(--cosmic-border);
+    background:linear-gradient(115deg,#182944,#103943)!important;color:var(--cosmic-on-dark);border-color:var(--cosmic-border);
   }
   body.aria-cosmic:is(.aria-page-workspace-html,.aria-page-operations-html,.aria-page-agent-network-html,.aria-page-studio-html,.aria-page-pilot-html,.aria-page-hr-html) main :is(.notice,.pill,.tag,.status,.aria-start-option,.aria-start-explain,.signal,.sample-reco,.result-note,.metric,.metrics,.role-icon,.composer,.chat-disclaimer,.consult-chip,.cases button) {
     background:var(--cosmic-control)!important;color:#ffffff!important;border-color:var(--cosmic-border)!important
@@ -195,3 +195,34 @@ body.aria-cosmic footer .aria-footer-how-link:focus-visible{outline:3px solid #f
   body.aria-cosmic footer :is(.aria-footer-stack,.aria-footer-links,.aria-footer-how-row,.aria-copyright-notice) {box-sizing:border-box;overflow-wrap:anywhere}
   body.aria-cosmic footer .aria-footer-links a {display:inline-block}
 }
+
+/* Surface contracts: keep decorative hues separate from text colors.
+   The learning guide mixes intentional dark illustrations with light reading cards. */
+body.aria-cosmic .aria-advanced-banner,
+body.aria-cosmic .beginner-banner {color:var(--cosmic-on-dark)}
+body.aria-cosmic :is(.aria-advanced-banner,.beginner-banner) :is(p,strong,small,.tag) {
+  color:var(--cosmic-on-dark);
+}
+body.aria-cosmic .aria-learning-guide .hero h1 span {
+  background:none;color:var(--cosmic-ink);-webkit-text-fill-color:currentColor;
+}
+body.aria-cosmic .aria-learning-guide :is(.panel,.notice,.term,.box,.field) {
+  color:var(--cosmic-ink);background:linear-gradient(135deg,#fff,#d9f7ee);
+}
+body.aria-cosmic .aria-learning-guide .notice {
+  background:linear-gradient(125deg,#fff4ab,#d9f7ee);border-color:#b76b18;
+}
+body.aria-cosmic .aria-learning-guide :is(.notice strong,.flag.locked) {
+  color:var(--cosmic-warning-ink);
+}
+body.aria-cosmic .aria-learning-guide :is(.panel small,.flag,.term summary .n,.term summary .plus) {
+  color:var(--cosmic-mint);
+}
+body.aria-cosmic .aria-learning-guide .flag {background:#c4f1e6}
+body.aria-cosmic .aria-learning-guide .flag.locked {background:#ffdfaa}
+body.aria-cosmic .aria-learning-guide .mascot :is(.face,.bubble) {color:var(--cosmic-on-dark)}
+body.aria-cosmic .aria-learning-guide .btn:not(.alt) {background:#ffd329;color:var(--cosmic-action-ink)}
+body.aria-cosmic .aria-learning-guide .stripe a {background:#fff;color:var(--cosmic-mint)}
+body.aria-cosmic .aria-learning-guide .stripe a:hover {background:#d9f7ee}
+body.aria-cosmic .aria-learning-guide .term summary {color:var(--cosmic-ink)}
+body.aria-cosmic .aria-learning-guide .notice p {color:var(--cosmic-muted)}
