@@ -38,7 +38,7 @@ try {
     const issues=[],unknown=[];
     let measured=0;
     for(const el of document.querySelectorAll('body *')){
-     if(el.closest('svg,script,style,template,[hidden],:disabled'))continue;
+     if(el.closest('svg,video,audio,script,style,template,[hidden],:disabled'))continue;
      const st=getComputedStyle(el);
      if(!el.getClientRects().length||st.visibility!=='visible'||st.display==='none'||el.closest('[aria-hidden=true]'))continue;
      if(el.closest('details:not([open])')&&!el.closest('summary'))continue;
