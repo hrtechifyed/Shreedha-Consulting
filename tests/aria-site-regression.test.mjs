@@ -38,7 +38,8 @@ test('ARIA 4 navigation supports mobile, reduced motion and keyboard',()=>{
  assert.match(js,/aria-mobile-bottom-dock/);
 });
 test('illustrative carousel data and validation claims stay qualified',()=>{
- const html=read('index.html'),js=read('leadership.js');
+ const html=read('legacy-explore.html'),js=read('leadership.js');
+ assert.match(read('index.html'),/legacy-explore\.html/);
  assert.match(html,/Illustrative data/);
  assert.match(js,/illustrativeInrPerUsd = 92/);
  assert.match(html,/TECHNICAL-VALIDATION-HISTORY\.md/);
@@ -104,7 +105,8 @@ test('phase 3 status is reachable and does not expose arbitrary live send contro
 });
 
 test('leader journey keeps evidence before economics and custom assessment',()=>{
- const home=read('index.html'),nav=read('aria-site-nav.js'),a=read('assess-agents.html');
+ const home=read('legacy-explore.html'),nav=read('aria-site-nav.js'),a=read('assess-agents.html');
+ assert.match(read('index.html'),/legacy-explore\.html/);
  assert.ok(home.indexOf('id="leader-evidence"')<home.indexOf('id="leader-value"'));
  assert.ok(home.indexOf('id="leader-value"')<home.indexOf('id="leader-assess"'));
  for(const page of ['business-value.html','assess-agents.html','aria-explore.html','collaborate.html'])assert.ok(existsSync(page));

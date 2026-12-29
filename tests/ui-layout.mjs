@@ -2,17 +2,20 @@ import {chromium} from 'playwright';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs/promises';
+import {startSite,localOnly} from './local-site-server.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const site=await startSite(root);
 const names=(await fs.readdir(root)).filter(name=>name.endsWith('.html'));
 const widths=[375,768,1280];const browser=await chromium.launch({headless:true});let failed=0;
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:850},deviceScaleFactor:1,reducedMotion:'reduce'});
+ await localOnly(page,site.origin);
  for(const name of names){
-  const url=pathToFileURL(path.join(root,name)).href;
+  const url=site.origin+'/'+name;
   try{
    await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});
    await page.waitForTimeout(60);
-   if(name==='index.html'){
+   if(name==='legacy-explore.html'){
      const deck=page.locator('#leadership');
      await deck.scrollIntoViewIfNeeded({timeout:3000});
      const toggle=deck.locator('.ld-toggle');
@@ -47,7 +50,7 @@ for(const width of widths){
      const footer=document.querySelector('footer');
      const header=document.getElementById('aria-global-nav');
      return document.body.classList.contains('aria-cosmic') &&
-       getComputedStyle(document.body).colorScheme==='dark' &&
+       getComputedStyle(document.body).colorScheme==='light' &&
        !!footer && !!footer.querySelector('a[href$="COPYRIGHT.md"]') &&
        !!header && !!header.querySelector('.aria-global-brand') &&
        !!document.querySelector('.aria-mobile-bottom-dock');
@@ -100,6 +103,6 @@ try {
   await testGovernanceLab(browser,widths);
   const {testHRLeadership} = await import('./hr-leadership-browser.mjs');
   await testHRLeadership(browser,widths);
-} finally { await browser.close(); }
+} finally { await browser.close();await site.close(); }
 if(failed){console.error(failed+' layout check(s) failed');process.exit(1);}
 console.log('All ARIA pages passed horizontal-overflow checks across desktop, tablet and mobile.');
