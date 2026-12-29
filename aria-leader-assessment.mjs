@@ -13,7 +13,7 @@ function field(label,name,value,kind='text'){
 }
 function permissionField(values){
  const box=node('fieldset',undefined,'aria-permission-group');box.append(node('legend','What is this agent allowed to do?'));
- const entries=[['READ_QUEUE','View'],['DRAFT_CHANGE','Draft'],['CHANGE','Change'],['SEND','Send'],['NONE','None']];
+ const entries=[['READ_QUEUE','View queue'],['READ_REPORT','View report'],['DRAFT_CHANGE','Draft'],['CHANGE','Change'],['SEND','Send'],['NONE','None']];
  for(const [code,label] of entries){const wrap=node('label',undefined,'aria-permission-choice'),input=node('input');input.type='checkbox';input.name='permission_choice';input.value=code;input.checked=code==='NONE'?values?.length===0:!!values?.includes(code);wrap.append(input,document.createTextNode(' '+label));box.append(wrap);}
  box.addEventListener('change',event=>{const inputs=[...box.querySelectorAll('input')];if(event.target.value==='NONE'&&event.target.checked)inputs.filter(i=>i.value!=='NONE').forEach(i=>i.checked=false);if(event.target.value!=='NONE'&&event.target.checked)inputs.find(i=>i.value==='NONE').checked=false;});
  box.append(node('small','Select every action this agent may perform. Choose None if it has no permissions.'));return box;
@@ -34,7 +34,7 @@ function gather(){
  return [...list.querySelectorAll(':scope > fieldset')].map(f=>{
   const val=k=>f.querySelector('[name="'+k+'"]').value.trim();
   const selected=[...f.querySelectorAll('[name=permission_choice]:checked')].map(i=>i.value);
-  if(!selected.length)throw Error('Agent '+f.querySelector('legend').textContent+': select permissions or None.');
+  if(!selected.length)throw Error(f.querySelector('legend').textContent+': select permissions or None.');
   return {worker_id:val('worker_id'),role:val('role'),primary_responsibilities:split(val('primary_responsibilities')),utilization_pct:f.querySelector('[name=utilization_pct]').valueAsNumber,delegated_permissions:selected.includes('NONE')?[]:selected,human_approval_required:val('human_approval_required')==='yes',reporting_to:val('reporting_to')};
  });
 }

@@ -12,7 +12,7 @@ for(const width of widths){
   try{
    await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});
    await page.waitForTimeout(60);
-   if(name==='index.html'){
+   if(name==='legacy-explore.html'){
      const deck=page.locator('#leadership');
      await deck.scrollIntoViewIfNeeded({timeout:3000});
      const toggle=deck.locator('.ld-toggle');
@@ -47,7 +47,7 @@ for(const width of widths){
      const footer=document.querySelector('footer');
      const header=document.getElementById('aria-global-nav');
      return document.body.classList.contains('aria-cosmic') &&
-       getComputedStyle(document.body).colorScheme==='dark' &&
+       getComputedStyle(document.body).colorScheme==='light' &&
        !!footer && !!footer.querySelector('a[href$="COPYRIGHT.md"]') &&
        !!header && !!header.querySelector('.aria-global-brand') &&
        !!document.querySelector('.aria-mobile-bottom-dock');

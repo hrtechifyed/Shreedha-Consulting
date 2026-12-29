@@ -1,6 +1,6 @@
 /* ARIA Cosmic Console — shared visual language across public product pages.
    Presentation only: preserves forms, calculations, links, and existing functionality. */
-:root{--cosmic-bg:#fff8d4;--cosmic-panel:#ffffff;--cosmic-panel2:#d9f7ee;--cosmic-ink:#173451;--cosmic-muted:#3d6076;--cosmic-mint:#008d8c;--cosmic-lilac:#e45a24;--cosmic-border:#15a7ac66}
+:root{--cosmic-bg:#fff8d4;--cosmic-panel:#ffffff;--cosmic-panel2:#d9f7ee;--cosmic-ink:#173451;--cosmic-muted:#3d6076;--cosmic-mint:#005764;--cosmic-lilac:#e45a24;--cosmic-border:#15a7ac66}
 html{background:var(--cosmic-bg);scroll-behavior:smooth}
 body.aria-cosmic{--bg:var(--cosmic-bg);--panel:var(--cosmic-panel);--ink:var(--cosmic-ink);--muted:var(--cosmic-muted);--line:#76b9c83d;--accent:#81ead8;--nav:#0b182a;color:var(--cosmic-ink);background:radial-gradient(ellipse at 88% 4%,#ffbf81b8,transparent 37%),radial-gradient(ellipse at 6% 42%,#68e1d4b8,transparent 42%),linear-gradient(180deg,#fff9db,#e3f9f0 52%,#fff0df)!important;min-height:100vh}
 body.aria-cosmic::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#86f3e908 1px,transparent 1px),linear-gradient(90deg,#86f3e908 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#0008,transparent 85%)}
@@ -15,7 +15,7 @@ body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .featu
 body.aria-cosmic :where(main .card,main .panel,main .tile,main .step,main .feature):hover{border-color:#8dfbe8a6;box-shadow:0 0 24px #62e4d21c,0 18px 48px #376b9630;transform:translateY(-3px)}
 body.aria-cosmic :where(main .eyebrow,main .kicker,main .tag,main .label){color:var(--cosmic-mint);letter-spacing:.09em}
 body.aria-cosmic :where(main input,main select,main textarea){background:#ffffff;color:#173451;border:1px solid #7be6db6b;border-radius:10px;min-height:42px}
-body.aria-cosmic :where(main input,main select,main textarea)::placeholder{color:#a5b8ca}
+body.aria-cosmic :where(main input,main select,main textarea)::placeholder{color:#455e70}
 body.aria-cosmic :where(main input,main select,main textarea):focus-visible{outline:2px solid var(--cosmic-mint);outline-offset:2px}
 body.aria-cosmic :where(main button,main .btn,main a.button){border-radius:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 body.aria-cosmic :where(main button,main .btn,main a.button):hover{box-shadow:0 0 18px #83f2db25}
@@ -26,8 +26,7 @@ body.aria-cosmic :where(main td){border-color:#6e9fb344}
 body.aria-cosmic :where(main details){border-color:#8be6db65}
 body.aria-cosmic footer{background:#fff4c7;color:#173c53;border-top:1px solid #ff7a1a}
 body.aria-cosmic footer :where(p,small){color:#173c53}
-body.aria-cosmic .aria-cosmic-intro{display:flex;align-items:center;gap:12px;margin:20px 0 14px;max-width:max-content;padding:8px 13px;border:1px solid #79eddd72;border-radius:9px;background:#12384a8a;color:#adffed;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
-body.aria-cosmic .aria-cosmic-intro::before{content:"✧";font-size:18px}
+body.aria-cosmic .aria-cosmic-intro{display:flex;align-items:center;gap:12px;margin:20px 0 14px;max-width:max-content;padding:8px 13px;border:1px solid #79eddd72;border-radius:9px;background:#12384a;color:#adffed;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
 body.aria-cosmic .aria-cosmic-intro::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,#85f4df,transparent)}
 body.aria-cosmic .aria-cosmic-separator{height:1px;margin:clamp(28px,5vw,60px) 0;background:linear-gradient(90deg,transparent,#88f5e78c,#bfa8ff66,transparent);border:0}
 @media(prefers-reduced-motion:no-preference){body.aria-cosmic .aria-cosmic-intro{animation:aria-cosmic-appear .7s ease-out both}@keyframes aria-cosmic-appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
@@ -95,7 +94,7 @@ body.aria-cosmic footer .aria-footer-how-link:focus-visible{outline:3px solid #f
 @media screen {
   html:root {color-scheme:light;background:var(--cosmic-bg)}
   body.aria-cosmic {
-    --cosmic-action-ink:#092432;
+    --cosmic-action-ink:#ffffff;
     --cosmic-warning:#ffda96;
     --cosmic-danger:#ffabb3;
     --cosmic-inset:#ffffff;
@@ -159,7 +158,7 @@ body.aria-cosmic footer .aria-footer-how-link:focus-visible{outline:3px solid #f
     border-color:var(--cosmic-mint)!important;text-shadow:none!important;font-weight:750;
   }
   body.aria-cosmic main :is(.btn.primary,.wi-cta,button.primary,.simple-primary) :is(strong,small,span) {color:inherit!important}
-  body.aria-cosmic main :is(.btn,button,.button,.wi-cta):disabled {cursor:not-allowed;opacity:.58}
+  body.aria-cosmic main :is(.btn,button,.button,.wi-cta):disabled {cursor:not-allowed;opacity:1}
   body.aria-cosmic main :is(.btn,.button,.wi-cta,button.primary,button.secondary):hover:not(:disabled) {filter:brightness(1.09)}
   body.aria-cosmic :is(main,dialog) :is(pre,.output,.local-transcript) {
     color:var(--cosmic-ink);background-color:var(--cosmic-inset);border-color:var(--cosmic-border);
@@ -194,4 +193,54 @@ body.aria-cosmic footer .aria-footer-how-link:focus-visible{outline:3px solid #f
   body.aria-cosmic footer {box-sizing:border-box;max-width:100%;width:100%;font:14px/1.6 system-ui,sans-serif}
   body.aria-cosmic footer :is(.aria-footer-stack,.aria-footer-links,.aria-footer-how-row,.aria-copyright-notice) {box-sizing:border-box;overflow-wrap:anywhere}
   body.aria-cosmic footer .aria-footer-links a {display:inline-block}
+}
+
+/* Surface pairs for the older guides and embedded simulations. Keep the
+   foreground local to each surface so nested controls retain their own pair. */
+body.aria-cosmic[data-page="hr"] #aria-global-nav {background:linear-gradient(105deg,#fff4a2,#9cece2,#b5ddff,#ffd8a2)!important}
+body.aria-cosmic[data-page] :is(.wi-maturity span,.wi-finding-grid article span,.wi-flow span,.wi-flow strong,#real-value,.wi-hero-copy p,.wi-hero-copy em,#units-value,.stepper small,.brand-main,.brand-sub,.wi-kicker,.wi-note:not(.wi-output p),.wi-callout,.wi-callout strong,.wi-formula :is(span,strong,b),.wi-ticks span,.wi-legend span,.wi-section summary:not(.wi-output summary),.wi-factors span,.sample-banner,.sample-banner strong,.panel .flag,.panel .notice strong,.sample-row strong,.fineprint strong,.line strong,.card .status,.tiny,.intro .availability,.intro .pill,.case-id,.case .category,.advanced>summary,.stats :is(strong,span,small),.orbit .arrow,.pending,.easy-start,.footer-inner>div,.footer-copyright),
+body.aria-cosmic:is([data-page="governance-lab"],[data-page="hr-leadership-cases"]) #status,
+body.aria-cosmic[data-page="mission-control"] :is(.step b,.step span,.step code,.metric em,.muted strong),
+body.aria-cosmic[data-page="explore"] :is(.notice,.notice strong) {color:#16364b!important}
+body.aria-cosmic[data-page="technology-explained"] .top .brand,
+body.aria-cosmic[data-page="index"] main a:not(.btn):not(.button):not([class]) {color:#113e52!important}
+body.aria-cosmic[data-page="index"] .gradient {background:none!important;color:#14304b!important;-webkit-text-fill-color:currentColor}
+body.aria-cosmic[data-page] :is(.guided-agent-visual>span,.scene-label,.aria-owner-mini,.aria-owner-privacy,.pagination button:disabled,.step .num,.path .step>b) {background:#173451;color:white;opacity:1}
+body.aria-cosmic[data-page] button:disabled {opacity:1!important;background:#405769!important;color:white!important;cursor:not-allowed}
+body.aria-cosmic[data-page] :is(.wi-node,.wi-core,.wi-simulator,.wi-output,.wi-next,.aria4-intro,.aria-activity,.aria-film-side,[aria-labelledby="aria-review-invitation"],.beginner-banner,.aria-owner-mini,.aria-owner-privacy,.guided-agent-visual,.scene,.access-note,.simple-help,.quality-boundary,.step-header,.option-copy,.landing-hero>div:first-child,.landing-end,.how,.mascot,.beginner-illustration,.aria-transparency,[aria-labelledby="aria-validation-current"]) :is(h1,h2,h3,p,li,small,time,dt,summary,legend,label,.sub,.eyebrow,.bubble,.wi-node,.scene-label,.aria-activity-details span,.wi-auth span,.node strong,.core span),
+body.aria-cosmic[data-page] :is(.wi-node,.aria-activity strong,.aria-activity span,.aria-evidence-limits strong,.aria-owner-mini span,.aria-owner-privacy-icon,.orbit .node b),
+body.aria-cosmic[data-page="founder-command-centre"] :is(.metric span,.metric strong,.result),
+body.aria-cosmic[data-page="hr"] .hero :is(h1,p,.eyebrow),
+body.aria-cosmic[data-page="hr-leadership-cases"] .panel .notice strong,
+body.aria-cosmic[data-page="technology-explained"] :is(.box,.field) :is(h2,h3,p,strong,.eyebrow),
+body.aria-cosmic[data-page="explore"] .path>:is(.eyebrow,h2,p),
+body.aria-cosmic[data-page="legacy-explore"] .learn :is(h2,p,.eyebrow),
+body.aria-cosmic:is([data-page="explore"],[data-page="legacy-explore"]) details summary {color:#f4fbff!important}
+body.aria-cosmic[data-page] :is(.aria-advanced-banner .tag,.beginner-banner,.scene .core,.term>summary,.aria-owner-privacy) {background:#142e48!important;color:#ffffff!important}
+body.aria-cosmic[data-page] :is(.aria-advanced-banner .tag,.beginner-tag,.beginner-illustration span,.term summary span,.term p,.aria-transparency a:not(.btn),.aria-activity dd,.aria-activity-refresh,.aria-activity a,.aria-film-caption a,.wi-bars span,.wi-simulator output,.wi-donut strong,.wi-output strong,[aria-labelledby="aria-review-invitation"] strong),
+body.aria-cosmic[data-page="legacy-explore"] :is(.pills a,.showcase>div:first-child>:is(.eyebrow,h2,p)),
+body.aria-cosmic:is([data-page="governance-lab"],[data-page="hr-leadership-cases"]) .notice :is(strong,a),
+body.aria-cosmic[data-page="hr-leadership-cases"] .notice {color:#f4fbff!important}
+body.aria-cosmic[data-page] :is(.btn.secondary,.toplinks .chip) {background:#173451!important;color:#fff!important}
+body.aria-cosmic[data-page="mission-control"] :is(.metric b,strong[style*="--gold"]),
+body.aria-cosmic[data-page="technology-explained"] .notice strong,
+body.aria-cosmic[data-page="workspace"] .hero-sample :is(h3,p),
+body.aria-cosmic[data-page="index"] .aria42-grid article>span {color:#14304b!important}
+body.aria-cosmic[data-page="workspace"] .aria-start-option {
+  background:#fff!important;
+  color:#173451!important;
+}
+body.aria-cosmic footer .aria-footer-brand {text-align:center}
+body.aria-cosmic footer .aria-footer-brand .aria-footer-logo {
+  box-sizing:border-box;
+  width:84px;
+  height:84px;
+}
+body.aria-cosmic footer .aria-footer-brand .aria-footer-logo img {width:70px;height:70px}
+/* The confirmation form sits inside a dark review card. */
+body.aria-cosmic #confirm-form > label {
+  background:#e3f9f0;
+  color:#173451!important;
+  border-radius:10px;
+  padding:12px;
 }

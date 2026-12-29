@@ -38,7 +38,7 @@ test('ARIA 4 navigation supports mobile, reduced motion and keyboard',()=>{
  assert.match(js,/aria-mobile-bottom-dock/);
 });
 test('illustrative carousel data and validation claims stay qualified',()=>{
- const html=read('index.html'),js=read('leadership.js');
+ const html=read('legacy-explore.html'),js=read('leadership.js');
  assert.match(html,/Illustrative data/);
  assert.match(js,/illustrativeInrPerUsd = 92/);
  assert.match(html,/TECHNICAL-VALIDATION-HISTORY\.md/);
@@ -104,7 +104,7 @@ test('phase 3 status is reachable and does not expose arbitrary live send contro
 });
 
 test('leader journey keeps evidence before economics and custom assessment',()=>{
- const home=read('index.html'),nav=read('aria-site-nav.js'),a=read('assess-agents.html');
+ const home=read('legacy-explore.html'),nav=read('aria-site-nav.js'),a=read('assess-agents.html');
  assert.ok(home.indexOf('id="leader-evidence"')<home.indexOf('id="leader-value"'));
  assert.ok(home.indexOf('id="leader-value"')<home.indexOf('id="leader-assess"'));
  for(const page of ['business-value.html','assess-agents.html','aria-explore.html','collaborate.html'])assert.ok(existsSync(page));
@@ -145,4 +145,15 @@ test('ARIA-HAR public authorization flow is complete, reachable, and qualified',
  assert.match(section,/P6 and P7 are unchanged/);
  assert.doesNotMatch(section,/private-review\.zip|experiments\/aria-har|BEGIN PRIVATE KEY/);
  assert.match(html,/#trust-authorization \.har-outcomes\{grid-template-columns:1fr\}/);
+});
+
+test('each page uses the current contrast theme and plain ARIA wordmark',()=>{
+  for(const page of pages){
+    const html=read(page);
+    assert.ok(html.includes('data-page="'+page.slice(0,-5)+'"'),page);
+    assert.ok(html.includes('aria-cosmic-theme.css?v=aria415-ink'),page);
+    assert.doesNotMatch(html,/ARIA\s*(?:<span[^>]*>)?\s*[✨✧✦★]/u,page);
+  }
+  assert.doesNotMatch(read('aria-cosmic-theme.css'),/aria-cosmic-intro::before\s*\{[^}]*[✨✧✦★]/u);
+  assert.doesNotMatch(read('technology-explained.html'),/class="brand"[^>]*>[^<]*<span[^>]*color:/);
 });
