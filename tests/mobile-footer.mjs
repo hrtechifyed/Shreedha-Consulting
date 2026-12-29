@@ -23,10 +23,11 @@ for (const engine of [chromium, webkit]) {
         const targets = width === 375 || width === 390 ? pages : ['index.html','guided-tour.html'];
         for (const name of targets) {
           await page.goto(site.origin+'/'+name,{waitUntil:'domcontentloaded',timeout:15000});
-          const logo=page.locator('footer .aria-footer-hrtechify-logo');
+          const logo=page.locator('footer :is(.aria-footer-hrtechify-logo,.aria-footer-logo)');
+          assert.equal(await logo.count(),1, name+' should have one footer logo');
           await logo.scrollIntoViewIfNeeded({timeout:5000});
           await logo.locator('img').evaluate(img=>{img.loading='eager'});
-          await page.waitForFunction(()=>{const img=document.querySelector('footer .aria-footer-hrtechify-logo img');return img?.complete&&img.naturalWidth>0},null,{timeout:5000});
+          await page.waitForFunction(()=>{const img=document.querySelector('footer :is(.aria-footer-hrtechify-logo,.aria-footer-logo) img');return img?.complete&&img.naturalWidth>0},null,{timeout:5000});
           const result=await logo.evaluate(el=>{
             const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height}};
             const footer=el.closest('footer'),img=el.querySelector('img');

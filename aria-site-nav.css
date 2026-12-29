@@ -107,7 +107,7 @@ body.aria-global-enabled footer :is(h1,h2,h3,h4,p,small,strong,span,nav,a,li){co
 body.aria-global-enabled footer{background:linear-gradient(130deg,#fff4a2 0%,#b8f2e5 38%,#c6e4ff 72%,#ffe1b6 100%)!important;color:#173c53!important;border-top:4px solid #ff7a1a!important}
 body.aria-global-enabled footer :is(p,small,strong,span,nav,a){color:#173c53!important}
 body.aria-global-enabled footer a:hover{color:#b02e34!important}
-body.aria-global-enabled footer .aria-footer-logo{background:#fff!important;border:2px solid #ff7a1a!important;border-radius:50%;padding:5px}
+body.aria-global-enabled footer .aria-footer-logo{background:#fff!important;border:2px solid #ff7a1a!important;border-radius:50%;padding:5px;box-sizing:border-box;width:84px;height:84px;margin-inline:auto!important;display:flex!important;align-items:center;justify-content:center}
 body.aria-global-enabled footer .aria-footer-bottom{border-top:1px solid #0b929955}
 #aria-global-nav .aria-global-link:focus-visible,#aria-global-nav .aria-contact-menu summary:focus-visible{outline:3px solid #f0444d;outline-offset:2px}
 /* Five-section ARIA homepage; isolated from archived research experience. */
@@ -164,7 +164,7 @@ body.aria-global-enabled footer .aria-footer-bottom{border-top:1px solid #0b9299
 .aria43-orbit-two{right:-25%;top:-34%;width:105vw;border-color:#f0444d80}
 .aria43-grid{position:absolute;inset:55% -30% -30%;background-image:linear-gradient(#007f873c 1px,transparent 1px),linear-gradient(90deg,#007f873c 1px,transparent 1px);background-size:62px 62px;transform:perspective(600px) rotateX(62deg);mask-image:linear-gradient(transparent,#000 35%,transparent)}
 .aria43-cinema .aria42-film{margin:36px 0 0;width:min(820px,100%);background:#ffffffeb;backdrop-filter:blur(16px);border:1px solid #007f879c;box-shadow:0 30px 95px #000b,0 0 90px #44d9cc70}
-.aria-refined-footer .aria-footer-logo{display:inline-flex;align-items:center;justify-content:center}
+.aria-refined-footer .aria-footer-logo{display:inline-flex;align-items:center;justify-content:center}.aria-refined-footer .aria-footer-logo img{width:100%!important;height:100%!important;object-fit:contain}
 @keyframes aria43-turn{to{transform:rotate(405deg)}}
 @keyframes aria43-pulse{50%{transform:scale(1.15);opacity:.65}}
 @media(max-width:700px){.aria42-home #discover.aria43-cinema{padding:90px 18px 65px;min-height:0}.aria43-core{width:100vw;top:3%;right:-38%;opacity:.52}.aria43-cinema h1{font-size:clamp(36px,10vw,52px)}}

@@ -230,15 +230,15 @@ body.aria-cosmic .aria-learning-guide .notice p {color:var(--cosmic-muted)}
 /* Legacy components retain their intentional dark scenes but must not inherit
    the light-canvas foreground. Bright content cards use the converse pairing. */
 body.aria-cosmic :is(.aria-advanced-banner,.beginner-banner) :is(h2,h3,.beginner-tag) {color:var(--cosmic-on-dark)}
-body.aria-cosmic .aria-advanced-banner .tag {color:var(--cosmic-ink)}
+body.aria-cosmic .aria-advanced-banner .tag {background:#fff4c7;color:var(--cosmic-ink)}
 body.aria-cosmic :is(.aria4-intro,.aria-film-side,.quality-boundary,.simple-help,.landing-end,.landing-hero) :is(h1,h2,h3,p,.eyebrow):not(.btn) {color:var(--cosmic-on-dark)}
 body.aria-cosmic :is(.path,.showcase,.learn) > :is(h1,h2,h3,p,.eyebrow),
 body.aria-cosmic :is(.path,.showcase,.learn) > div:not(.sample):not(.steps) > :is(h1,h2,h3,p,.eyebrow,small,a:not(.btn)) {color:var(--cosmic-on-dark)}
 body.aria-cosmic :is(.sample,.card,.panel,.landing-card) :is(.case-id,.category,.sample-row strong,.line strong,.status) {color:var(--cosmic-warning-ink)}
 body.aria-cosmic :is(.sample,.card,.panel) :is(.case-id,.category) {color:var(--cosmic-mint)}
 body.aria-cosmic .landing-card b {color:var(--cosmic-mint)}
-body.aria-cosmic :is(.step,.num) > b {color:var(--cosmic-ink)}
-body.aria-cosmic .num {background:#5b49a4;color:#fff}
+body.aria-cosmic .step > b {color:var(--cosmic-ink)}
+body.aria-cosmic .step .num {background:#5b49a4;color:#fff}
 body.aria-cosmic .step b:first-child {background:#fff0bd;color:var(--cosmic-ink)}
 body.aria-cosmic main details:not(.aria-start-explain):not(.term):not(.advanced) {background:#fff;color:var(--cosmic-ink)}
 body.aria-cosmic main details:not(.aria-start-explain):not(.term):not(.advanced) > summary {color:var(--cosmic-ink)}
@@ -282,3 +282,41 @@ body.aria-cosmic .hero:has(.hero-visual) {background:#173c53;color:var(--cosmic-
 body.aria-cosmic .hero:has(.hero-visual) :is(h1,h1 span,p,.eyebrow) {color:var(--cosmic-on-dark)}
 body.aria-cosmic .aria-learning-guide .btn.alt {background:#173c53;color:#fff}
 body.aria-cosmic .aria42-home #discover .actions .btn.primary:hover {background:#b4fff0!important;color:#092432!important}
+
+body.aria-cosmic .aria-evidence-row {background:#173c53;color:#fff;padding-inline:15px;border-radius:10px}
+body.aria-cosmic .aria-evidence-row :is(.aria-check-status,.aria-scope-note) {color:#fff4c7!important}
+body.aria-cosmic .aria-evidence-limits {background:#173c53;color:#fff}
+body.aria-cosmic .aria4-intro h1 {color:var(--cosmic-on-dark)!important}
+body.aria-cosmic .aria-transparency small,body.aria-cosmic .aria-transparency time {color:var(--cosmic-muted-on-dark)}
+body.aria-cosmic :is(.case-id,.case .category) {color:var(--cosmic-mint)!important}
+body.aria-cosmic :is(.notice,.sample-banner,.fineprint) {background:#fff4c7;color:var(--cosmic-ink)}
+body.aria-cosmic :is(.notice,.sample-banner,.fineprint) strong {color:var(--cosmic-warning-ink)}
+body.aria-cosmic .aria-owner-privacy {background:#173c53!important;color:var(--cosmic-on-dark)}
+body.aria-cosmic .aria-owner-privacy p {color:var(--cosmic-muted-on-dark)}
+body.aria-cosmic .availability {color:var(--cosmic-mint)!important}
+body.aria-cosmic .pill {background:#d9f7ee;color:var(--cosmic-ink)}
+body.aria-cosmic .tiny {color:var(--cosmic-muted)}
+body.aria-cosmic .hero:has(.hero-visual) h1 {color:var(--cosmic-on-dark)!important}
+body.aria-cosmic #aria-global-nav .aria-global-brand {background:#fff8d9!important}
+body.aria-cosmic :is(.stats,.stepper) strong {color:var(--cosmic-mint)}
+body.aria-cosmic :is(.stats,.stepper) :is(span,small) {color:var(--cosmic-muted)}
+body.aria-cosmic .pending {color:var(--cosmic-warning-ink)!important}
+body.aria-cosmic .brand-header :is(.brand-main,.brand-sub) {color:var(--cosmic-ink)}
+body.aria-cosmic .chip {background:#fff4c7;color:var(--cosmic-ink)}
+body.aria-cosmic .panel em {color:var(--cosmic-warning-ink)}
+body.aria-cosmic :is(.landing-card,.landing-hero) .card :is(b,h3,p) {color:var(--cosmic-ink)}
+body.aria-cosmic .landing-hero :is(.sample-reco,.result-note) {color:var(--cosmic-ink)}
+/* Workforce intelligence: separate readable semantic colors from vivid visual bars. */
+body.aria-cosmic:has(.wi-hero) {
+  --wi-mint:#00676e;--wi-gold:#76370c;--wi-red:#a72b3c;--wi-muted:#345165;
+}
+body.aria-cosmic :is(.wi-hero,.wi-section) {color:var(--cosmic-ink)}
+body.aria-cosmic .wi-hero {background:#fff4c7}
+body.aria-cosmic :is(.wi-node,.wi-core,.wi-donut>div) {
+  --wi-mint:#a1f3dc;--wi-muted:#d5eaf3;color:var(--cosmic-on-dark)
+}
+body.aria-cosmic :is(#wi-form,.wi-output) {background:#fff;color:var(--cosmic-ink)}
+body.aria-cosmic .wi-check {color:var(--cosmic-ink)!important}
+body.aria-cosmic .wi-decision[data-kind=delegate] {color:#154a83}
+body.aria-cosmic .wi-callout {background:#fff4c7}
+body.aria-cosmic .wi-cta {background:var(--cosmic-action)!important}
