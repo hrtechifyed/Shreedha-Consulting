@@ -39,15 +39,15 @@
 <section class="wi-section" id="planning">
 <div class="wi-section-head"><h2>Who can cover the next assignment?</h2><p>Compare four fictional agents over three periods. Change the assignment size to see where backup coverage disappears.</p></div>
 <div class="wi-input-pair">
-<label>Work units needed <output id="units-value"></output><input type="range" min="1" max="50" value="12" id="units"></label>
-<label>Potential value put to use <output id="real-value"></output><input type="range" min="0" max="100" value="65" id="realization"></label>
+<label for="units">Work units needed <output id="units-value"></output><input type="range" min="1" max="50" value="12" id="units"></label>
+<label for="realization">Potential value put to use <output id="real-value"></output><input type="range" min="0" max="100" value="65" id="realization"></label>
 </div>
 <div id="portfolio-results" aria-live="polite"></div>
 <p class="wi-note">Each skill is a separate what-if. Capacity cannot be counted twice. Listed skills and approvals are fictional claims. High performance cannot override a missing owner, approval, independence, permission or reviewed quality sample.</p>
 <details><summary>Adjust fictional agent records and costs</summary>
 <p>Use only synthetic data. Edit the monthly figures below, then apply. Changes stay in this page until reload. The sliders control demand and value realization.</p>
 <textarea id="portfolio-data" aria-label="Synthetic agent records" rows="12" spellcheck="false"></textarea>
-<button type="button" class="wi-cta" id="portfolio-apply">Apply records</button> <button type="button" class="wi-cta" id="portfolio-reset">Restore example</button></details>
+<button aria-label="Apply records" type="button" class="wi-cta" id="portfolio-apply">Apply records</button> <button aria-label="Restore example" type="button" class="wi-cta" id="portfolio-reset">Restore example</button></details>
 <details><summary>How scores and financial estimates work</summary>
 <p>Illustrative weights are 25% quality, 20% completion, 20% value against target, 15% budget against cost, 10% on-time work and 10% accepted handoffs. Each contribution is capped at 100%. Missing denominators withhold the score. A zero cost with a positive budget earns the full cost component. These weights and skill assumptions need independent validation.</p>
 <p>Three consecutive periods above effective capacity flag sustained overload. Eligible agents are ranked by reviewed quality, then spare capacity. Quality is an agent-wide proxy. Check the sample size and obtain task-specific evidence before relying on it.</p>

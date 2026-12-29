@@ -5,13 +5,13 @@
 <section><h2>Choose a made-up situation</h2><p>New to ARIA? <a href="hr-leadership-cases.html">Start with HR leadership cases</a> instead of editing technical data.</p><div class="row"><button id="team" aria-pressed="true">Team health</button><button id="task" aria-pressed="false">Cancelled access to a task</button></div><p id="intro"></p><label for="fixture">Optional technical data — the example is ready to use</label><details><summary>Edit example data (advanced)</summary><textarea spellcheck="false" id="fixture"></textarea></details><p class="hint">No credentials, personal information, live requests or third-party signing material. The assessment runs locally; data is not submitted.</p><button id="run">Check this example</button></section>
 <section id="results" tabindex="-1" aria-live="polite"><h2>What should a leader review?</h2><div id="summary"></div><div id="findings"></div><details><summary>Technical output and limitations</summary><pre id="raw"></pre></details></section><section id="receipt" style="scroll-margin-top:16px"><details><summary>Check a digital receipt (advanced)</summary>
 <p>A digital receipt is a record of an AI response. This check compares the saved content and its verification information. It runs locally and does not prove the work was completed.</p>
-<button id="loadReceipt">Load unsigned example</button>
+<button aria-label="Load unsigned example" id="loadReceipt">Load unsigned example</button>
 <label for="receiptText">Synthetic receipt JSON · schema 0.4</label>
 <textarea id="receiptText" spellcheck="false" autocomplete="off" placeholder="Paste a single receipt without secrets or personal data"></textarea>
 <label for="expected">Expected ID from another source (optional)</label>
 <input id="expected" style="width:100%;padding:10px;font:inherit" autocomplete="off" spellcheck="false" placeholder="Independent receipt UUID">
 <p class="hint">Leave blank if the only ID you have is inside this receipt. ARIA cannot confirm where you obtained the ID.</p>
-<div class="row"><button id="check" style="background:#006b58;color:white">Check receipt</button><button id="clearReceipt">Clear</button></div>
+<div class="row"><button aria-label="Check receipt" id="check" style="background:#006b58;color:white">Check receipt</button><button aria-label="Clear" id="clearReceipt">Clear</button></div>
 <div role="status" id="verdict"></div>
 <details id="report" hidden><summary>View local report</summary><pre id="reportText"></pre></details>
 <p class="hint">The producer supplies the stored status. This local check cannot establish authorship, permission or completed work. Local checks make no network requests. External anchors are unevaluated.</p>
@@ -19,7 +19,7 @@
 <h2>Verify a public run</h2>
 <p>Check a signed observation of ARIA’s fictional onboarding exercise. The GitHub runner witnessed the response. It did not verify that any onboarding work happened.</p>
 <p class="hint">Use the expected ID above to look up a published ARIA receipt, or try the signed example. Only registered IDs go to GitHub. Pasted text stays here. The example clears the current inputs.</p>
-<div class="row"><button id="resolve">Look up expected ID</button><button id="witness">Try signed example</button></div>
+<div class="row"><button aria-label="Look up expected ID" id="resolve">Look up expected ID</button><button aria-label="Try signed example" id="witness">Try signed example</button></div>
 <div id="online" role="status" style="overflow-wrap:anywhere"></div>
 </details></section></main>
 <script type="module" src="receipt-panel.mjs"></script>

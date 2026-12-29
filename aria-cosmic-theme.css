@@ -230,3 +230,10 @@ body.aria-cosmic[data-page="workspace"] .aria-start-option {
   background:#fff!important;
   color:#173451!important;
 }
+body.aria-cosmic footer .aria-footer-brand {text-align:center}
+body.aria-cosmic footer .aria-footer-brand .aria-footer-logo {
+  box-sizing:border-box;
+  width:84px;
+  height:84px;
+}
+body.aria-cosmic footer .aria-footer-brand .aria-footer-logo img {width:70px;height:70px}
