@@ -13,7 +13,7 @@ function field(label,name,value,kind='text'){
 }
 function permissionField(values){
  const box=node('fieldset',undefined,'aria-permission-group');box.append(node('legend','What is this agent allowed to do?'));
- const entries=[['READ_QUEUE','View'],['DRAFT_CHANGE','Draft'],['CHANGE','Change'],['SEND','Send'],['NONE','None']];
+ const entries=[['READ_QUEUE','View queue'],['READ_REPORT','View reports'],['DRAFT_CHANGE','Draft'],['CHANGE','Change'],['SEND','Send'],['NONE','None']];
  for(const [code,label] of entries){const wrap=node('label',undefined,'aria-permission-choice'),input=node('input');input.type='checkbox';input.name='permission_choice';input.value=code;input.checked=code==='NONE'?values?.length===0:!!values?.includes(code);wrap.append(input,document.createTextNode(' '+label));box.append(wrap);}
  box.addEventListener('change',event=>{const inputs=[...box.querySelectorAll('input')];if(event.target.value==='NONE'&&event.target.checked)inputs.filter(i=>i.value!=='NONE').forEach(i=>i.checked=false);if(event.target.value!=='NONE'&&event.target.checked)inputs.find(i=>i.value==='NONE').checked=false;});
  box.append(node('small','Select every action this agent may perform. Choose None if it has no permissions.'));return box;
