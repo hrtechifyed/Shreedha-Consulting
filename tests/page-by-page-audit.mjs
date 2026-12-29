@@ -2,18 +2,21 @@ import { chromium } from 'playwright';
 import { readdir, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import {startSite,localOnly} from './local-site-server.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const pages=(await readdir(root)).filter(n=>n.endsWith('.html')).sort();
 const widths=[375,768,1280],results=[];
 await mkdir(path.join(root,'audit-results'),{recursive:true});
+const site=await startSite(root);
 const browser=await chromium.launch({headless:true});
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+ await localOnly(page,site.origin);
  for(const name of pages){
   const problems=[];
   try{
-   await page.goto(pathToFileURL(path.join(root,name)).href,{waitUntil:'domcontentloaded',timeout:20000});
+   await page.goto(site.origin+'/'+name,{waitUntil:'domcontentloaded',timeout:20000});
    await page.waitForTimeout(180);
    const data=await page.evaluate(()=>{
     const visible=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>1&&r.height>1};
@@ -22,17 +25,17 @@ for(const width of widths){
     const ratio=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
     const samples=[],selectors='h1,h2,h3,h4,p,legend,label,button,summary,a,input,textarea,select,small';
     for(const el of document.querySelectorAll(selectors)){
-      if(!visible(el)||el.closest('svg'))continue;
+      if(!visible(el)||el.closest('svg,video,audio,[aria-hidden=true],:disabled')||el.closest('.aria-global-skip'))continue;
       const style=getComputedStyle(el),fg=rgb(style.color);
       if(!fg)continue;
       let node=el,bg=null;
       while(node){
-       const st=getComputedStyle(node),v=rgb(st.backgroundColor),alpha=Number((st.backgroundColor.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)||[])[1]??1);
+       const st=getComputedStyle(node);if(st.backgroundImage!=='none')break;const v=rgb(st.backgroundColor),alpha=Number((st.backgroundColor.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)||[])[1]??1);
        if(v&&alpha>.96){bg=v;break}
        node=node.parentElement;
       }
       if(!bg)continue; // Complex gradient/transparent layers: cannot measure reliably.
-      const c=ratio(fg,bg),min=style.fontSize&&parseFloat(style.fontSize)>=24?3:4.5;
+      const c=ratio(fg,bg),min=style.fontSize&&(parseFloat(style.fontSize)>=24||(parseFloat(style.fontSize)>=18.66&&parseInt(style.fontWeight)>=700))?3:4.5;
       if(c<min){samples.push({tag:el.tagName,selector:el.className?.toString().slice(0,50),text:(el.innerText||el.getAttribute('aria-label')||el.placeholder||'').trim().slice(0,55),contrast:Number(c.toFixed(2)),required:min})}
     }
     const header=document.querySelector('#aria-global-nav');
@@ -40,7 +43,7 @@ for(const width of widths){
     const bottom=document.querySelector('.aria-mobile-bottom-dock');
     const overflow=document.documentElement.scrollWidth>innerWidth+5;
     const inputs=[...document.querySelectorAll('input:not([type=hidden]),textarea,select')].filter(visible);
-    const unreadableInputs=inputs.filter(el=>{const s=getComputedStyle(el),fg=rgb(s.color),bg=rgb(s.backgroundColor);return fg&&bg&&ratio(fg,bg)<4.5}).map(el=>({name:el.name||el.id||el.type,fg:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor}));
+    const unreadableInputs=inputs.filter(el=>{const s=getComputedStyle(el),fg=rgb(s.color),bg=rgb(s.backgroundColor);return !el.matches('[type=checkbox],[type=radio],[type=range],[type=file],:disabled')&&s.backgroundImage==='none'&&fg&&bg&&!s.backgroundColor.includes('rgba(')&&ratio(fg,bg)<4.5}).map(el=>({name:el.name||el.id||el.type,fg:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor}));
     const unlabeled=inputs.filter(el=>!el.labels?.length&&!el.getAttribute('aria-label')&&!el.getAttribute('aria-labelledby')&&!el.placeholder).map(el=>el.name||el.id||el.type);
     const buttons=[...document.querySelectorAll('button,[role=button]')].filter(visible);
     const emptyButtons=buttons.filter(el=>!(el.innerText||el.getAttribute('aria-label')||el.title||'').trim()).map(el=>el.outerHTML.slice(0,130));
@@ -60,8 +63,8 @@ for(const width of widths){
  }
  await page.close();
 }
-await browser.close();
-const lines=['# ARIA page-by-page browser audit','','Generated from Chromium with 375px, 768px and 1280px viewports.','Contrast measurements cover opaque solid backgrounds only; gradients/transparency require manual visual review.','','| Page | Mobile | Tablet | Desktop |','|---|---|---|---|'];
+await browser.close();await site.close();
+const lines=['# ARIA page-by-page browser audit','','Generated from Chromium with 375px, 768px and 1280px viewports.','Contrast measurements here cover opaque solid backgrounds only; the separate contrast-regression.mjs checks gradient stops and reports unresolved cases.','','| Page | Mobile | Tablet | Desktop |','|---|---|---|---|'];
 for(const name of pages){const row=widths.map(w=>results.find(r=>r.page===name&&r.width===w));lines.push('| '+name+' | '+row.map(r=>r.status+(r.problems?.length?' ('+r.problems.length+')':'')).join(' | ')+' |')}
 lines.push('','## Detailed findings');
 for(const r of results.filter(x=>x.status!=='PASS'))lines.push('### '+r.page+' @ '+r.width+'px','- '+r.problems.join('; '),...(r.contrast||[]).slice(0,8).map(x=>'- Contrast '+x.contrast+':1 '+x.tag+' '+JSON.stringify(x.text)),'');

@@ -320,3 +320,15 @@ body.aria-cosmic .wi-check {color:var(--cosmic-ink)!important}
 body.aria-cosmic .wi-decision[data-kind=delegate] {color:#154a83}
 body.aria-cosmic .wi-callout {background:#fff4c7}
 body.aria-cosmic .wi-cta {background:var(--cosmic-action)!important}
+
+body.aria-cosmic main #status[role=status] {color:var(--cosmic-ink)}
+body.aria-cosmic .aria-owner-mini {background:#173c53;color:var(--cosmic-on-dark)}
+body.aria-cosmic .aria-owner-mini p {color:var(--cosmic-muted-on-dark)}
+body.aria-cosmic .aria-transparency details a {color:var(--cosmic-mint)}
+body.aria-cosmic .hero-sample :is(h3,p.result-note),body.aria-cosmic .workflow-tile b {color:var(--cosmic-ink)}
+body.aria-cosmic .hero-sample .sample-reco {background:#fff4c7;color:var(--cosmic-ink)}
+body.aria-cosmic .hero-sample .sample-reco b {color:var(--cosmic-warning-ink)}
+body.aria-cosmic #aria-global-nav .aria-global-links {background:transparent}
+body.aria-cosmic #aria-global-nav {background:linear-gradient(105deg,#fff4a2,#9cece2 42%,#b5ddff 78%,#ffd8a2)!important}
+body.aria-cosmic #leadership {background:linear-gradient(130deg,#173c53,#101e34)}
+body.aria-cosmic #leadership .ld-visual {background:#173c53}
