@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {assessInput,assessWorkforce} from '../cloudflare-worker/src/workforce.mjs';
 const make=(i,overrides={})=>({worker_id:'agent-'+i,role:'Support',primary_responsibilities:['password reset'],utilization_pct:75,delegated_permissions:['READ_QUEUE'],human_approval_required:false,reporting_to:'service lead',...overrides});
 test('ordinary password-reset duty is not mistaken for a secret',()=>{
@@ -21,4 +22,13 @@ test('actual credential-like key value is blocked',()=>{
 });
 test('non-read action is still flagged for review',()=>{
  assert.ok(assessWorkforce([make(1,{delegated_permissions:['SEND']})]).findings.length>0);
+});
+
+test('all pre-filled sample permissions are represented in the form',()=>{
+ const source=readFileSync(new URL('../aria-leader-assessment.mjs',import.meta.url),'utf8');
+ const example=source.match(/const example=\[([\s\S]*?)\];/)[1];
+ const choices=source.match(/const entries=\[([\s\S]*?)\];/)[1];
+ for(const group of example.matchAll(/delegated_permissions:\[([^\]]*)\]/g)){
+  for(const code of group[1].matchAll(/'([^']+)'/g)) assert.ok(choices.includes("['"+code[1]+"',"),'missing choice '+code[1]);
+ }
 });

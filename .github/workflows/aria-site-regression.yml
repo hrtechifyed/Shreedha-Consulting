@@ -8,7 +8,10 @@ on:
       - '*.js'
       - 'aria-*.mjs'
       - 'tests/aria-roi.test.mjs'
+      - 'tests/assess-agents-usability.test.mjs'
+      - 'tests/ui-contract.test.mjs'
       - 'tests/aria-site-regression.test.mjs'
+      - 'tests/aria4-navigation.test.mjs'
       - 'tests/aria-workforce-contract.test.mjs'
       - 'cloudflare-worker/src/workforce.mjs'
       - '.github/workflows/aria-site-regression.yml'
@@ -25,4 +28,4 @@ jobs:
         with:
           node-version: '24'
       - name: Validate site assets, scripts and design consistency
-        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs
+        run: node --test tests/aria4-navigation.test.mjs tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs tests/assess-agents-usability.test.mjs tests/ui-contract.test.mjs

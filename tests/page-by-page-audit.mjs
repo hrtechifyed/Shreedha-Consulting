@@ -1,22 +1,32 @@
 import { chromium } from 'playwright';
 import { readdir, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import {startSite,localOnly} from './local-site-server.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const pages=(await readdir(root)).filter(n=>n.endsWith('.html')).sort();
 const widths=[375,768,1280],results=[];
 await mkdir(path.join(root,'audit-results'),{recursive:true});
+const site=await startSite(root);
 const browser=await chromium.launch({headless:true});
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+ await localOnly(page,site.origin);
  for(const name of pages){
   const problems=[];
   try{
-   await page.goto(pathToFileURL(path.join(root,name)).href,{waitUntil:'domcontentloaded',timeout:20000});
+   await page.goto(site.origin+'/'+name,{waitUntil:'domcontentloaded',timeout:20000});
    await page.waitForTimeout(180);
    const data=await page.evaluate(()=>{
-    const visible=el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>1&&r.height>1};
+    const visible=el=>{
+     if(el.closest('[hidden],[inert],[aria-hidden="true"]'))return false;
+     for(let d=el.closest('details:not([open])');d;d=d.parentElement?.closest('details:not([open])')){
+       const summary=d.querySelector(':scope > summary');if(!summary?.contains(el))return false;
+     }
+     const s=getComputedStyle(el),r=el.getBoundingClientRect();
+     return s.visibility!=='hidden'&&s.display!=='none'&&r.width>1&&r.height>1&&(!el.checkVisibility||el.checkVisibility({checkVisibilityCSS:true,contentVisibilityAuto:true}));
+    };
     const rgb=str=>{const m=str.match(/rgba?\\(([^)]+)\\)/);return m?m[1].split(',').slice(0,3).map(Number):null};
     const L=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
     const ratio=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
@@ -41,11 +51,19 @@ for(const width of widths){
     const overflow=document.documentElement.scrollWidth>innerWidth+5;
     const inputs=[...document.querySelectorAll('input:not([type=hidden]),textarea,select')].filter(visible);
     const unreadableInputs=inputs.filter(el=>{const s=getComputedStyle(el),fg=rgb(s.color),bg=rgb(s.backgroundColor);return fg&&bg&&ratio(fg,bg)<4.5}).map(el=>({name:el.name||el.id||el.type,fg:getComputedStyle(el).color,bg:getComputedStyle(el).backgroundColor}));
-    const unlabeled=inputs.filter(el=>!el.labels?.length&&!el.getAttribute('aria-label')&&!el.getAttribute('aria-labelledby')&&!el.placeholder).map(el=>el.name||el.id||el.type);
+    const name=el=>[el.getAttribute('aria-label'),...(el.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean).map(id=>document.getElementById(id)?.textContent),...Array.from(el.labels||[],l=>l.textContent),el.title].map(v=>(v||'').trim()).find(Boolean)||'';
+    const unlabeled=inputs.filter(el=>!name(el)&&!el.placeholder).map(el=>el.name||el.id||el.type);
     const buttons=[...document.querySelectorAll('button,[role=button]')].filter(visible);
-    const emptyButtons=buttons.filter(el=>!(el.innerText||el.getAttribute('aria-label')||el.title||'').trim()).map(el=>el.outerHTML.slice(0,130));
+    const emptyButtons=buttons.filter(el=>!name(el)&&!el.textContent?.trim()).map(el=>el.outerHTML.slice(0,130));
     return {title:document.title,header:!!header,footer:!!footer,bottom:!!bottom,overflow,contrast:samples.slice(0,30),contrastCount:samples.length,inputs:inputs.length,unreadableInputs,unlabeled:unlabeled.slice(0,10),emptyButtons:emptyButtons.slice(0,10)};
    });
+   const expanded=await page.evaluate(()=>{
+    for(const details of document.querySelectorAll('details:not([hidden]):not(.aria-contact-menu):not(.aria-menu-advanced):not(.aria-menu-group)'))details.open=true;
+    const visible=el=>!el.closest('[hidden],[inert],[aria-hidden="true"]')&&el.getBoundingClientRect().width>1&&el.getBoundingClientRect().height>1&&(!el.checkVisibility||el.checkVisibility({checkVisibilityCSS:true,contentVisibilityAuto:true}));
+    const name=el=>[el.getAttribute('aria-label'),...(el.getAttribute('aria-labelledby')||'').split(/\s+/).filter(Boolean).map(id=>document.getElementById(id)?.textContent),...Array.from(el.labels||[],l=>l.textContent),el.title].map(v=>(v||'').trim()).find(Boolean)||'';
+    return {inputs:[...document.querySelectorAll('main input:not([type=hidden]),main textarea,main select')].filter(el=>visible(el)&&!name(el)&&!el.placeholder).map(el=>el.id||el.name||el.type),buttons:[...document.querySelectorAll('main button,main [role=button]')].filter(el=>visible(el)&&!name(el)&&!el.textContent?.trim()).map(el=>el.outerHTML.slice(0,130))};
+   });
+   data.unlabeled=[...new Set([...data.unlabeled,...expanded.inputs])];data.emptyButtons=[...new Set([...data.emptyButtons,...expanded.buttons])];
    if(!data.header)problems.push('Missing shared header');
    if(!data.footer)problems.push('Missing footer');
    if(width===375&&!data.bottom)problems.push('Missing mobile dock');
@@ -61,6 +79,7 @@ for(const width of widths){
  await page.close();
 }
 await browser.close();
+await site.close();
 const lines=['# ARIA page-by-page browser audit','','Generated from Chromium with 375px, 768px and 1280px viewports.','Contrast measurements cover opaque solid backgrounds only; gradients/transparency require manual visual review.','','| Page | Mobile | Tablet | Desktop |','|---|---|---|---|'];
 for(const name of pages){const row=widths.map(w=>results.find(r=>r.page===name&&r.width===w));lines.push('| '+name+' | '+row.map(r=>r.status+(r.problems?.length?' ('+r.problems.length+')':'')).join(' | ')+' |')}
 lines.push('','## Detailed findings');

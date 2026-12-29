@@ -12,7 +12,7 @@ Use the supplied example only. Record what you expect before each test. A partia
 4. Open the planner. Compare demand of 12 with 26 units. Identify a skill with no cover and one owner or review gap.
 5. Restore the example. Estimate what share of value covers the cost. Lower realization to 40%. Would you recommend proceeding? Explain one limitation.
 
-Reply in the [pilot discussion](https://github.com/hrtechifyed/Shreedha-Consulting/issues?q=is%3Aissue+%22Workforce+pilot%22) with the version shown in decision evidence, tasks attempted, expected and observed outcomes, any blocker, approximate minutes, clarity from 1 to 5 and one improvement. Indicate any AI assistance. Please confirm you personally attempted the tasks and agree to inclusion of anonymized findings in a public summary. No actual work, agent requests or ledger writes.
+Reply in the [pilot discussion](https://github.com/hrtechifyed/Shreedha-Consulting/issues/17) with the version shown in decision evidence, tasks attempted, expected and observed outcomes, any blocker, approximate minutes, clarity from 1 to 5 and one improvement. Indicate any AI assistance. Please confirm you personally attempted the tasks and agree to inclusion of anonymized findings in a public summary. No actual work, agent requests or ledger writes.
 
 ## Independent HR review
 

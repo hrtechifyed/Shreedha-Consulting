@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
 export async function testHRLeadership(browser,widths){
- const files=new Set(['hr-leadership-cases.html','hr-leadership-cases.js','aria-site-nav.js','aria-site-nav.css','aria-cosmic-theme.css','aria-cosmic-init.js','data/hr-leadership-cases.v1.json','assets/hrtechify-logo.png']);
+ const files=new Set(['hr-leadership-cases.html','hr-leadership-cases.js','aria-site-nav.js','aria-site-nav.css','aria-cosmic-theme.css','aria-workspace-quality.css','aria-cosmic-init.js','data/hr-leadership-cases.v1.json','assets/hrtechify-logo.png']);
  for(const width of widths){
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
   const unexpected=[];
@@ -18,7 +18,14 @@ export async function testHRLeadership(browser,widths){
     await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('92 matching cases'));
     assert.equal(await page.locator('#case-list article').count(),8);
     assert.equal(await page.locator('#topic option').count(),24);
-    assert.equal(await page.locator('#aria-global-nav a[aria-current=location]').innerText(),'Explore ARIA');
+    await page.locator('#aria-global-nav .aria-contact-menu > summary').click();
+    await page.locator('#aria-global-nav .aria-menu-advanced > summary').click();
+    await page.locator('#aria-global-nav .aria-menu-group').filter({has:page.getByText('Learn & assess',{exact:true})}).locator('summary').click();
+    const current=page.locator('#aria-global-nav a[aria-current=page]');
+    assert.equal(await current.innerText(),'HR leadership cases');
+    assert.equal(await current.getAttribute('href'),'hr-leadership-cases.html');
+    assert.ok(await current.isVisible());
+    await page.keyboard.press('Escape');
     await page.locator('#next').click();
     assert.match(await page.locator('#page-info').innerText(),/Page 2/);
     await page.locator('#topic').selectOption('HR-TRW');

@@ -38,7 +38,7 @@ test('ARIA 4 navigation supports mobile, reduced motion and keyboard',()=>{
  assert.match(js,/aria-mobile-bottom-dock/);
 });
 test('illustrative carousel data and validation claims stay qualified',()=>{
- const html=read('index.html'),js=read('leadership.js');
+ const html=read('legacy-explore.html'),js=read('leadership.js');
  assert.match(html,/Illustrative data/);
  assert.match(js,/illustrativeInrPerUsd = 92/);
  assert.match(html,/TECHNICAL-VALIDATION-HISTORY\.md/);
@@ -52,7 +52,7 @@ test('one shared navigation suppresses redundant page-level headers',()=>{
  assert.match(js,/aria-global-links/);
 });
 test('carousel does not reserve height for inactive slides',()=>{
- const css=read('leadership.css'),html=read('index.html');
+ const css=read('leadership.css'),html=read('legacy-explore.html');
  assert.match(css,/ld-slide\[aria-hidden="true"\]\{display:none!important\}/);
  assert.match(css,/ld-slide\[aria-hidden="false"\]\{display:grid!important/);
  assert.match(html,/leadership\.css\?v=20261221-compact/);
@@ -104,7 +104,7 @@ test('phase 3 status is reachable and does not expose arbitrary live send contro
 });
 
 test('leader journey keeps evidence before economics and custom assessment',()=>{
- const home=read('index.html'),nav=read('aria-site-nav.js'),a=read('assess-agents.html');
+ const home=read('legacy-explore.html'),nav=read('aria-site-nav.js'),a=read('assess-agents.html');
  assert.ok(home.indexOf('id="leader-evidence"')<home.indexOf('id="leader-value"'));
  assert.ok(home.indexOf('id="leader-value"')<home.indexOf('id="leader-assess"'));
  for(const page of ['business-value.html','assess-agents.html','aria-explore.html','collaborate.html'])assert.ok(existsSync(page));
@@ -145,4 +145,23 @@ test('ARIA-HAR public authorization flow is complete, reachable, and qualified',
  assert.match(section,/P6 and P7 are unchanged/);
  assert.doesNotMatch(section,/private-review\.zip|experiments\/aria-har|BEGIN PRIVATE KEY/);
  assert.match(html,/#trust-authorization \.har-outcomes\{grid-template-columns:1fr\}/);
+});
+
+test('simplified home follows Discover, Experience, Understand, Trust, Participate; archive remains reachable',()=>{
+ const home=read('index.html');
+ const ids=['discover','experience','understand','trust','participate'];
+ const positions=ids.map(id=>home.indexOf('id="'+id+'"'));
+ assert.ok(positions.every(x=>x>=0));assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
+ assert.match(home,/id="aria42-sim"/);
+ assert.match(home,/Illustrative scenarios only; no real agents or permissions are controlled/);
+ assert.match(home,/not a certified production system/);
+ assert.match(home,/Read evidence and limitations/);assert.match(home,/legacy-explore\.html/);
+ assert.match(home,/Shreedha-Consulting\/issues\/17/);
+ assert.match(home,/GitHub feedback is public/);
+});
+test('planner sliders have explicit associated labels separate from labelable outputs',()=>{
+ const page=read('workforce-intelligence.html');
+ for(const [id,out] of [['units','units-value'],['realization','real-value']]){
+  assert.match(page,new RegExp('<label for="'+id+'">[^<]+</label> *<output id="'+out+'" for="'+id+'"></output><input[^>]+id="'+id+'"'));
+ }
 });
