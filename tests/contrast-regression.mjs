@@ -11,6 +11,10 @@ const channels=color=>{const m=color.match(/rgba?\(([^)]+)\)/);return m?m[1].spl
 const lum=rgb=>rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const surfaces=[
+ {selector:'[data-page=technology-explained] .top .brand, [data-page=technology-explained] .top .brand span',background:[255,248,212],minimum:4.5,description:'guide wordmark and subtitle'},
+ {selector:'.aria-cosmic-intro',background:[18,56,74],minimum:4.5,description:'intro text'},
+ {selector:'.wi-output .wi-note, .wi-output summary, .wi-bars span',background:[33,49,65],minimum:4.5,description:'simulator results'},
+ {selector:'.wi-finding-grid article span, .wi-maturity span, .wi-flow span',background:[170,235,219],minimum:4.5,description:'workforce labels'},
  {selector:'.leader-card h2, .leader-card h3',background:[19,44,58],minimum:4.5,description:'dark card heading'},
  {selector:'.leader-card p, .leader-card .leader-note',background:[19,44,58],minimum:4.5,description:'dark card description'},
  {selector:'.leader-card strong.metric',background:[19,44,58],minimum:3,description:'dark card metric'},
