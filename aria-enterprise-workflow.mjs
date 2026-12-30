@@ -3,6 +3,7 @@
 import {assessWorkforce} from './cloudflare-worker/src/workforce.mjs';
 import {utilization,explainAssignment,scopes} from './workforce-intelligence.mjs';
 import {plan} from './workforce-intelligence-planning.mjs';
+import {validateReport} from './aria-founder-connect.mjs';
 export const schema='aria.enterprise.workflow.v1';
 export const actions=Object.keys(scopes);
 export const permissionCodes=Object.values(scopes);
@@ -37,8 +38,12 @@ export function reviewRoster(rows){
  return {summaries,assessment,assessmentWithheld:canAssess?null:'Missing permission or approval claims; basic assessment withheld rather than assuming values.'};
 }
 const eligible=(w,skill,action)=>({authorized:w.scopes===null?null:w.scopes.includes(scopes[action]),qualified:w.skills.includes(skill),independent:w.independent,primary_responsibilities:w.skills,load:w.history.at(-1),capacity:w.capacity,reserve:w.reserve});
-export function assessWorkflow(rows,s){
+export function assessWorkflow(rows,s,{dataMode='fictional',ownerEvidence=[]}={}){
  rows=validateRoster(rows);const review=reviewRoster(rows);
+ requireThat(['fictional','owner_reported'].includes(dataMode)&&Array.isArray(ownerEvidence)&&ownerEvidence.length<=30,'Invalid data basis or evidence.');
+ requireThat(dataMode==='owner_reported'||ownerEvidence.length===0,'Do not mix owner evidence with fictional roster data.');
+ const evidence=ownerEvidence.map(validateReport);
+ requireThat(new Set(evidence.map(r=>r.planId)).size===evidence.length&&evidence.every(r=>rows.some(w=>w.id===r.agent)),'Owner report must match a unique registered agent alias.');
  requireThat(s&&actions.includes(s.action)&&['new','transfer'].includes(s.mode)&&['whole','partial','prohibited'].includes(s.transferMode)&&int(s.demand)&&s.demand>0&&safeText(s.skill)&&safeText(s.escalation,true),'Choose a valid assignment and nonzero whole work units.');
  requireThat(['not_required','missing','simulated_valid','denied','unknown'].includes(s.approval)&&booleanClaim(s.comparable)&&booleanClaim(s.deadlineAllowsQueue)&&booleanClaim(s.transferAuthority),'Supply explicit scenario claims or unknown.');
  requireThat(int(s.setup)&&int(s.realization)&&s.realization<=100,'Check setup and value realization assumptions.');
@@ -74,7 +79,7 @@ export function assessWorkflow(rows,s){
  const planningMissing=rows.flatMap(w=>[w.metrics===null?w.id+' metrics':null,w.scopes===null?w.id+' permission':null,w.independent===null?w.id+' independence':null,w.approvalRequired===null?w.id+' approval requirement':null]).filter(Boolean);
  const skillSet=[...new Set(rows.flatMap(w=>w.skills))];
  const planning=planningMissing.length?null:plan({workers:rows.map(w=>({id:w.id,owner:w.owner,skills:w.skills,history:w.history,capacity:w.capacity,reserve:w.reserve,authorized:w.scopes.includes(scopes[s.action]),independent:w.independent&&!w.skills.some(d=>['audit','independent_review'].includes(d.trim().toLowerCase().replace(/[ -]+/g,'_'))),approved:w.approvalRequired===false&&s.action!=='execute',...w.metrics})),skills:skillSet,demand:s.demand,setup:s.setup,realization:s.realization});
- return {schema,scope:'synthetic_advisory_only',roster:rows,scenario:structuredClone(s),review,decision,planning,planningMissing,limitations:['Input claims and estimates are fictional and not verified telemetry.','Planner coverage is action-scope specific; approval-required agents are conservatively excluded from reusable cover.','Skills are reported duties, not certified qualifications; scope and approval are simulated.','Costs and value are assumptions, not measured savings. No actual assignment, permission, approval or execution occurs.'],actionsTaken:0};
+ return {schema,scope:dataMode==='fictional'?'synthetic_advisory_only':'owner_reported_advisory_only',dataMode,ownerEvidence:evidence,roster:rows,scenario:structuredClone(s),review,decision,planning,planningMissing,limitations:[dataMode==='fictional'?'Input claims and estimates are fictional and not verified telemetry.':'Anonymized operational inputs and test results are owner-reported, not independently verified. Existing rule engines remain illustrative; the evidence does not change authority, identity, metrics or load assumptions.','Planner coverage is action-scope specific; approval-required agents are conservatively excluded from reusable cover.','Skills are reported duties, not certified qualifications; scope and approval are simulated.','Costs and value are assumptions, not measured savings. No actual assignment, permission, approval or execution occurs.'],actionsTaken:0};
 }
 export function sampleRoster(){
  const base=(id,role,owner,skills,history,capacity,reserve,permission,independent,approvalRequired,metrics)=>({id,role,owner,skills,history,capacity,reserve,scopes:permission,independent,approvalRequired,metrics});
