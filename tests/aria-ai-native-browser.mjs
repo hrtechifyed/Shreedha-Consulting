@@ -15,7 +15,12 @@ try{
    assert.equal(await homeLink.isVisible(),true);
    assert.ok(await ratio(homeLink)>=4.5,'home CTA contrast');
    assert.ok(await ratio(p.locator('#ai-native-intro h2'))>=4.5,'home intro heading');
-   await homeLink.click();await p.locator('#anc-choices').waitFor();
+   const topShortcut=p.getByRole('link',{name:'Explore the company simulation →',exact:true});
+   assert.equal(await topShortcut.isVisible(),true);
+   assert.equal(await topShortcut.getAttribute('href'),'ai-native-company.html#how-to-simulate');
+   if(width===320){await topShortcut.click();assert.match(p.url(),/ai-native-company.html#how-to-simulate$/);}
+   else await homeLink.click();
+   await p.locator('#anc-choices').waitFor();
    assert.equal(await p.locator('h1').innerText(),'The AI-Native Company Experiment');
    assert.equal(await p.locator('.anc-chapters article').count(),6);
    assert.match(await p.locator('#snapshot').innerText(),/\$3,056\s*₹2.75L/);

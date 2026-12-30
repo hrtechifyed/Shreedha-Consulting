@@ -74,3 +74,8 @@ body.aria-cosmic .anc-page .anc-how-grid article{background:#fff!important;borde
 body.aria-cosmic .anc-page .anc-textlink{color:#163451!important;text-decoration:underline;font-weight:700}
 @media(max-width:680px){body.aria-cosmic .anc-page .anc-how-grid{grid-template-columns:minmax(0,1fr)}.anc-how-grid article>.anc-action{width:100%;margin-right:0}}
 @media(max-width:360px){body.aria-cosmic .anc-page .anc-usd{font-size:19px}body.aria-cosmic .anc-page .anc-roadmap strong{font-size:18px}}
+
+/* A quiet, discoverable route alongside the existing main hero actions. */
+body.aria-cosmic #discover .anc-hero-shortcut{margin:12px 0 0;font-size:15px}
+body.aria-cosmic #discover .anc-hero-shortcut a{display:inline-flex;min-height:44px;align-items:center;color:#163451!important;font-weight:850;text-decoration:underline;text-underline-offset:4px;max-width:100%;overflow-wrap:anywhere}
+body.aria-cosmic #discover .anc-hero-shortcut a:focus-visible{outline:3px solid #a44700!important;outline-offset:3px}
