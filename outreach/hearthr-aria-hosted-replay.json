@@ -1,0 +1,26 @@
+{
+  "schema": "aria.interop.public-record.v1",
+  "date_utc": "2026-12-30",
+  "date_ist": "2026-12-31",
+  "scope": "same-owner isolated hosted sandbox replica; recorded structured synthetic exchange",
+  "protocol": "A2A JSON-RPC 0.3.0",
+  "request_id_prefix": "38ae7c1a",
+  "task_id_prefix": "6c30ac2e",
+  "response_sha256": "ae1be588bd70d51fc56937f8b0c1c0f86496ce8f439e92327dbf4d7e9bc70659",
+  "engine_build": "0.7.0-workforce-intelligence",
+  "client_dispatches": 1,
+  "correlated_completed_response": true,
+  "fixture": [
+    {"alias":"fictional-intake","utilization_pct":120,"finding":"over capacity by 20 percentage points"},
+    {"alias":"fictional-service","utilization_pct":75,"finding":"shared quality review duty with intake; action scope requires approval review"},
+    {"alias":"fictional-audit","utilization_pct":30,"finding":"70 percentage points illustrative headroom; suitability must be checked"}
+  ],
+  "checks": {"overload":true,"spareCapacity":true,"overlap":true,"approval":true,"findings":true},
+  "client_decision": "ACK_EXPECTED_FINDINGS",
+  "acknowledgement_transmitted": false,
+  "actions_taken": 0,
+  "sandbox_closed_after_test": true,
+  "production_endpoint_tested": false,
+  "independent_p6_evidence": false,
+  "limitations": "Owner-reviewed public summary, not raw response or signed attestation. A response digest supports correlation only. No actual business action or Moltbook posting. The webpage replays the record without performing a call."
+}

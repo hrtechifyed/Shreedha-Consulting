@@ -22,6 +22,8 @@ on:
       - "aria-ai-native*"
       - "tests/aria-ai-native-browser.mjs"
       - "tests/aria-simulation-nav-browser.mjs"
+      - "aria-hearthr-replay*"
+      - "tests/aria-hearthr-replay-browser.mjs"
       - "aria-company*"
       - "tests/aria-company-browser.mjs"
       - "aria-corporate*"
@@ -62,6 +64,8 @@ on:
       - "aria-ai-native*"
       - "tests/aria-ai-native-browser.mjs"
       - "tests/aria-simulation-nav-browser.mjs"
+      - "aria-hearthr-replay*"
+      - "tests/aria-hearthr-replay-browser.mjs"
       - "aria-company*"
       - "tests/aria-company-browser.mjs"
       - "aria-corporate*"
@@ -145,3 +149,6 @@ jobs:
         run: node tests/aria-corporate-browser.mjs
       - name: Verify autonomous fictional company dashboard
         run: node tests/aria-company-browser.mjs
+
+      - name: Verify recorded HeartHR agent interaction
+        run: node tests/aria-hearthr-replay-browser.mjs

@@ -157,3 +157,25 @@ test('each page uses the current contrast theme and plain ARIA wordmark',()=>{
   assert.doesNotMatch(read('aria-cosmic-theme.css'),/aria-cosmic-intro::before\s*\{[^}]*[✨✧✦★]/u);
   assert.doesNotMatch(read('technology-explained.html'),/class="brand"[^>]*>[^<]*<span[^>]*color:/);
 });
+
+test('HeartHR hosted replay is a redacted, read-only same-owner record',()=>{
+ const home=read('index.html'),page=read('agent-connector.html'),replay=read('aria-hearthr-replay.js'),record=JSON.parse(read('outreach/hearthr-aria-hosted-replay.json'));
+ assert.match(home,/href="agent-connector\.html#hearthr-exchange"/);
+ assert.match(page,/id="hearthr-exchange"/);
+ assert.match(page,/5 of 5 checks passed/);
+ assert.match(page,/acknowledgement was local, not another transmitted message/);
+ assert.match(page,/not a live chat/);
+ assert.match(page,/no production connection, public posting, real task execution or independent P6 validation/);
+ assert.deepEqual(record.fixture.map(x=>x.utilization_pct),[120,75,30]);
+ assert.equal(record.client_dispatches,1);
+ assert.equal(record.correlated_completed_response,true);
+ assert.equal(Object.values(record.checks).filter(Boolean).length,5);
+ assert.equal(record.acknowledgement_transmitted,false);
+ assert.equal(record.sandbox_closed_after_test,true);
+ assert.equal(record.production_endpoint_tested,false);
+ assert.equal(record.independent_p6_evidence,false);
+ assert.equal(record.actions_taken,0);
+ assert.doesNotMatch(replay,/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage/);
+ assert.doesNotMatch(JSON.stringify(record),/supabase\.co|workers\.dev|api[_-]?key|bearer|hearthr-agent\/blob/i);
+ execFileSync(process.execPath,['--check','aria-hearthr-replay.js']);
+});
