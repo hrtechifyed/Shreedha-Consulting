@@ -1,0 +1,57 @@
+/* Scoped experiment styles; no effect on existing workflows. */
+body.aria-cosmic .anc-page{max-width:1160px;margin:auto;padding:clamp(16px,4vw,44px);width:100%;color:#163451;line-height:1.65}
+body.aria-cosmic .anc-page :is(h1,h2,h3,p,li,dt,dd,small,summary,strong,span),body.aria-cosmic #ai-native-intro :is(h2,p,strong,span){color:#163451!important}
+.anc-page h1{font-size:clamp(36px,5.8vw,70px);line-height:1.03;letter-spacing:-.045em;margin:10px 0 18px}
+.anc-page h2{font-size:clamp(27px,3.8vw,40px);line-height:1.15;letter-spacing:-.035em;margin:6px 0 13px}
+.anc-page h3{font-size:21px;line-height:1.25;margin:12px 0 7px}
+.anc-page p{margin:8px 0 15px}
+body.aria-cosmic .anc-hero,body.aria-cosmic #ai-native-intro{background:#fff4a2!important;border:1px solid #d29023;border-radius:24px;padding:clamp(18px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:clamp(20px,4vw,40px)}
+body.aria-cosmic #ai-native-intro{width:min(1120px,calc(100% - 32px));margin:30px auto!important;padding:clamp(18px,3vw,28px)!important;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(180px,.6fr)}
+.anc-kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:850}
+.anc-lead{font-size:clamp(17px,2vw,21px)}
+body.aria-cosmic .anc-page .anc-disclosure{background:#fff;border:1px solid #cb993b;border-radius:12px;padding:12px!important;font-size:14px}
+.anc-hero-art{min-width:0;display:grid;place-items:center;gap:8px}
+.anc-hero-art svg{width:100%;max-width:360px;height:auto;display:block}
+.anc-hero-art>div,.anc-intro-target{display:grid;text-align:center;gap:3px;background:#b3eee2;border:1px solid #21766a;border-radius:18px;padding:14px;width:100%}
+.anc-hero-art strong,.anc-intro-target strong{font-size:clamp(35px,5vw,58px);line-height:1.1;letter-spacing:-.05em}
+.anc-hero-art span,.anc-intro-target span{font-weight:700;font-size:14px}
+.anc-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px}
+body.aria-cosmic .anc-action,body.aria-cosmic #ai-native-intro .anc-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center;padding:12px 17px;background:#163451!important;color:#fff!important;border:2px solid #163451;border-radius:11px;font-weight:800;text-decoration:none!important;line-height:1.25;max-width:100%;white-space:normal}
+body.aria-cosmic .anc-secondary{background:#fff!important;color:#163451!important}
+body.aria-cosmic .anc-action:focus-visible,body.aria-cosmic .anc-page button:focus-visible,body.aria-cosmic .anc-page summary:focus-visible{outline:3px solid #a44700!important;outline-offset:3px}
+.anc-section{scroll-margin-top:110px;margin:clamp(24px,5vw,54px) 0}
+.anc-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+body.aria-cosmic .anc-metrics>div,body.aria-cosmic .anc-chapters article,body.aria-cosmic .anc-roadmap>li{background:#fff!important;border:1px solid #278c81;border-radius:16px;padding:clamp(12px,2vw,20px);min-width:0;overflow-wrap:anywhere}
+.anc-metrics dt{font-size:13px;font-weight:730;line-height:1.4}
+.anc-metrics dd{margin:6px 0 0;font-size:clamp(24px,3vw,36px);font-weight:850;line-height:1.2;letter-spacing:-.035em}
+.anc-note{font-size:14px;background:#e1f6ff!important;border-left:4px solid #1683b8;padding:12px;border-radius:7px}
+.anc-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.anc-chapters article:nth-child(3n+1){border-top:5px solid #e4a600}
+.anc-chapters article:nth-child(3n+2){border-top:5px solid #13bca9}
+.anc-chapters article:nth-child(3n+3){border-top:5px solid #e87028}
+.anc-number{display:inline-grid;place-items:center;background:#ffd329;font-size:15px;font-weight:800;width:44px;height:44px;border-radius:12px}
+.anc-takeaway{font-weight:700;border-top:1px solid #72b8b0;padding-top:10px;font-size:14px}
+body.aria-cosmic .anc-scenario{background:#c9f5ed!important;border:1px solid #21766a;border-radius:22px;padding:clamp(16px,3vw,32px)}
+.anc-views{font-size:15px}.anc-views ul{padding-left:22px}
+.anc-views li{margin:6px 0}
+#anc-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.aria-cosmic .anc-page #anc-choices button,body.aria-cosmic .anc-page #anc-reset{background:#fff!important;color:#163451!important;border:2px solid #21766a;border-radius:12px;padding:14px;cursor:pointer;min-height:48px;font:700 15px/1.4 system-ui;white-space:normal;overflow-wrap:anywhere}
+body.aria-cosmic .anc-page #anc-choices button[aria-pressed=true]{background:#ffd329!important;color:#163451!important;border-color:#163451;box-shadow:inset 0 0 0 2px #163451}
+.anc-results{display:grid;gap:12px;margin:12px 0}
+body.aria-cosmic .anc-results article{background:#fff!important;border:1px solid #368c7e;border-radius:12px;padding:16px;min-width:0}
+.anc-page [hidden]{display:none!important}
+.anc-roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:24px 0}
+.anc-roadmap li{display:grid;gap:4px;align-content:start}
+.anc-roadmap li:last-child{background:#fff4a2!important;border:2px solid #d29023}
+.anc-roadmap strong{font-size:clamp(22px,2.4vw,31px);line-height:1.2}
+.anc-roadmap span{font-size:13px;font-weight:800}
+.anc-roadmap small{font-size:13px;line-height:1.5}
+body.aria-cosmic .anc-portfolio{background:#fff!important;border:1px solid #278c81;border-radius:14px;padding:14px}
+.anc-portfolio summary{font-weight:800;cursor:pointer;min-height:44px;display:list-item;padding:8px 0}
+.anc-portfolio dl{margin:6px 0}
+.anc-portfolio dl>div{display:flex;gap:12px;justify-content:space-between;border-top:1px solid #99c6be;padding:9px 0}
+.anc-portfolio dd{margin:0;white-space:nowrap;font-weight:800}
+.anc-gates{padding-left:23px}.anc-gates li{margin:6px 0}
+@media(max-width:850px){.anc-metrics,.anc-roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.anc-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body.aria-cosmic .anc-page{padding:14px}body.aria-cosmic .anc-hero,body.aria-cosmic #ai-native-intro{grid-template-columns:minmax(0,1fr)}.anc-hero-art svg{max-width:220px}.anc-chapters,#anc-choices{grid-template-columns:1fr}.anc-actions .anc-action{width:100%}.anc-roadmap li:last-child{grid-column:1/-1}.anc-section{scroll-margin-top:94px}}
+@media(prefers-reduced-motion:reduce){.anc-page *,#ai-native-intro *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
