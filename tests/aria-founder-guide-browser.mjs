@@ -1,0 +1,16 @@
+import {chromium,webkit} from 'playwright';import assert from 'node:assert/strict';import {startSite,localOnly} from './local-site-server.mjs';
+const site=await startSite(process.cwd());let passes=0;
+try{for(const engine of [chromium,webkit]){const options={headless:true};if(engine===webkit&&process.env.ARIA_WEBKIT_WPE)options.executablePath=process.env.ARIA_WEBKIT_WPE;const b=await engine.launch(options);try{for(const width of [320,390,768,1440]){const p=await b.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await localOnly(p,site.origin);const errors=[];p.on('pageerror',e=>errors.push(e.message));try{
+ await p.clock.install();await p.goto(site.origin+'/index.html');await p.locator('#founder-guide .fg-controls').waitFor();await p.locator('#founder-guide .fg-stage').scrollIntoViewIfNeeded();await p.mouse.move(0,0);await p.waitForTimeout(300);
+ const video=p.locator('#aria-founder-guide-video');await video.evaluate(v=>v.load());await p.waitForFunction(()=>{const v=document.querySelector('#aria-founder-guide-video');return v.readyState>=1&&v.duration>55&&v.duration<57&&v.videoWidth===1280&&v.videoHeight===720},{},{timeout:20000});assert.ok(await p.locator('#aria-film-local').count()===1);
+ // Auto advances without focus, then manual previous/next, video playback pause and touch navigation.
+ await p.waitForFunction(()=>document.querySelector('#founder-guide').dataset.autoRunning==='true',{},{timeout:10000});await p.clock.fastForward(13000);await p.waitForFunction(()=>document.querySelector('#founder-guide .fg-slide[aria-hidden=false]').dataset.title==='Quick start',{},{timeout:6000});await p.getByRole('button',{name:'Previous tutorial slide'}).click();assert.equal(await p.locator('.fg-slide[aria-hidden=false]').getAttribute('data-title'),'Video guide');
+ await video.evaluate(async v=>{v.muted=true;await v.play()});await p.waitForFunction(()=>!document.querySelector('#aria-founder-guide-video').paused);await p.locator('#founder-guide h2').click();await p.mouse.move(0,0);await p.clock.fastForward(13000);assert.equal(await p.locator('.fg-slide[aria-hidden=false]').getAttribute('data-title'),'Video guide');await video.evaluate(v=>v.pause());
+ await p.getByRole('button',{name:'Next tutorial slide'}).click();assert.equal(await p.locator('.fg-slide[aria-hidden=false]').getAttribute('data-title'),'Quick start');
+ await p.locator('.fg-slide[aria-hidden=false] h3').dispatchEvent('pointerdown',{pointerType:'touch',pointerId:1,clientX:210,clientY:100});await p.locator('.fg-slide[aria-hidden=false] h3').dispatchEvent('pointerup',{pointerType:'touch',pointerId:1,clientX:90,clientY:105}); // swipe left
+ assert.equal(await p.locator('.fg-slide[aria-hidden=false]').getAttribute('data-title'),'Understand results');
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));assert.equal(await p.locator('.fg-slide[aria-hidden=true]').count(),2);assert.deepEqual(errors,[]);
+ await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.querySelector('#founder-guide .fg-toggle').textContent.startsWith('Resume'));
+ console.log('PASS guide',engine.name(),width);passes++;
+ }finally{await p.close()}}}finally{await b.close()}}}finally{await site.close()}
+console.log('Guide browser checks:',passes);
