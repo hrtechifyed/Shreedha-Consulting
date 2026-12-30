@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {startSite,localOnly} from './local-site-server.mjs';
 const site=await startSite(process.cwd());let n=0;
 const target='/ai-native-company.html#how-to-simulate';
-const labels=['Simulation','Home','Start','Learn','Tools','Trust'];
+const labels=['','Simulation','Start','Learn','Tools','Trust'];
 const contrast=el=>el.evaluate(node=>{const rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const st=getComputedStyle(node),fg=lum(rgb(st.color)),bg=lum(rgb(st.backgroundColor));return(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)});
 const inViewport=el=>el.evaluate(node=>{const r=node.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&node.scrollWidth<=node.clientWidth+2});
 try{for(const engine of [chromium,webkit]){
@@ -17,14 +17,24 @@ try{
  const menu=p.locator('.aria-contact-menu');
  assert.deepEqual(await nav.locator('a').allTextContents(),labels);
  assert.deepEqual(await dock.locator('a span').allTextContents(),['Simulation','Start','More']);
+ const bar=width>860?nav:dock;
+ const home=bar.getByRole('link',{name:'Home',exact:true});
+ assert.ok(await home.locator('svg').isVisible());
+ assert.equal(await bar.locator('a').first().getAttribute('aria-label'),'Home');
+ const palette=a=>a.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color,s.borderTopColor]});
+ const expected=await palette(menu.locator('summary').first());
+ for(const button of await bar.locator('a').all()){
+   assert.deepEqual(await palette(button),expected);
+   assert.ok(await inViewport(button));
+ }
  const sim=width>860?nav.getByRole('link',{name:'Simulation',exact:true}):dock.getByRole('link',{name:'Simulation',exact:true});
  assert.equal(await sim.isVisible(),true);assert.ok(await contrast(sim)>=4.5);assert.ok(await inViewport(sim));
  if(width<=860){
    await menu.locator('summary').first().click();
    const menuLinks=menu.locator('.aria-contact-panel > .aria-menu-primary-link');
    assert.deepEqual(await menuLinks.allTextContents(),labels);
-   assert.equal(await menuLinks.nth(1).getAttribute('aria-current'),'page');
-   const direct=menuLinks.first();assert.ok(await inViewport(direct));assert.ok(await contrast(direct)>=4.5);
+   assert.equal(await menuLinks.first().getAttribute('aria-current'),'page');
+   const direct=menuLinks.nth(1);assert.ok(await inViewport(direct));assert.ok(await contrast(direct)>=4.5);
    await direct.click();
  } else{
    for(const item of await nav.locator('a').all())assert.ok(await inViewport(item),'desktop primary item inside viewport');
@@ -37,8 +47,8 @@ try{
  assert.equal(await dock.locator('[data-section-active=true]').count(),0);
  if(width<=860){
    await dock.getByRole('link',{name:'More',exact:true}).click();
-   assert.equal(await menu.locator('.aria-contact-panel > a').first().getAttribute('aria-current'),'page');
-   await menu.locator('.aria-contact-panel > a').nth(1).click();
+   assert.equal(await menu.locator('.aria-contact-panel > a').nth(1).getAttribute('aria-current'),'page');
+   await menu.locator('.aria-contact-panel > a').first().click();
    assert.match(p.url(),/127\.0\.0\.1:\d+\/$/);
    await dock.getByRole('link',{name:'Simulation',exact:true}).click();
    await p.locator('#anc-how-heading').waitFor();
@@ -47,10 +57,10 @@ try{
  }
  await p.locator('#aria-global-nav .aria-global-brand').click();await p.locator('#discover').waitFor();
  assert.match(p.url(),/127\.0\.0\.1:\d+\/$/);
- assert.equal(await nav.locator('[aria-current=page]').innerText(),'Home');
+ assert.equal(await nav.locator('[aria-current=page]').getAttribute('aria-label'),'Home');
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'no overflow');
- console.log('PASS Simulation-first navigation',engine.name(),width);n++;
+ console.log('PASS Home-first navigation',engine.name(),width);n++;
 }finally{await p.close()}
 }}finally{await browser.close()}
 }}finally{await site.close()}
-console.log('Simulation-first navigation journeys:',n);
+console.log('Home-first navigation journeys:',n);

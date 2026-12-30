@@ -13,7 +13,6 @@ body.aria-global-enabled :where(main,section,[id]){scroll-margin-top:calc(var(--
 #aria-global-nav .aria-global-brandcopy small{display:block;font-size:11px;font-weight:750;color:#234457!important;margin-top:4px;letter-spacing:.01em}
 #aria-global-nav .aria-global-links{display:flex;align-items:center;gap:4px;margin-left:auto}
 #aria-global-nav .aria-global-link{display:inline-flex;align-items:center;justify-content:center;padding:11px 12px;border-radius:10px;color:#173c53;text-decoration:none;white-space:nowrap;font-size:14px;font-weight:650}
-#aria-global-nav .aria-global-link:hover,#aria-global-nav .aria-global-link[aria-current=page]{background:#ffd329;color:#173c53}
 #aria-global-nav .aria-contact-menu{position:relative;margin-left:0;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;min-width:0}
 #aria-global-nav .aria-contact-menu summary{cursor:pointer;list-style:none;border:2px solid #d35a10;border-radius:12px;padding:10px 16px;min-height:44px;display:flex;align-items:center;justify-content:center;background:#ffd329!important;color:#102b42!important;font-weight:850;box-shadow:none!important}
 #aria-global-nav .aria-contact-menu summary::-webkit-details-marker{display:none}
@@ -47,7 +46,7 @@ body.aria-global-enabled :where(main,section,[id]){scroll-margin-top:calc(var(--
 .aria4-intro .aria4-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .aria4-intro .aria4-choices a{background:#0c1e32;border:1px solid #a1f3dc42;color:#e7f9f4;display:block;padding:17px;min-width:0}
 .aria4-intro .aria4-choices a span{display:block;color:#b9d5da;font-size:13px;font-weight:450;margin-top:6px}
-@media(max-width:860px){:root{--aria-mobile-dock-height:70px}body.aria-global-enabled{padding-bottom:calc(var(--aria-mobile-dock-height) + env(safe-area-inset-bottom))!important}#aria-global-nav .aria-nav-inner{min-height:62px}#aria-global-nav .aria-global-links{display:none}#aria-global-nav .aria-global-brandcopy{font-size:18px}#aria-global-nav .aria-contact-menu{margin-left:auto}.aria-mobile-bottom-dock{position:fixed;z-index:999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(6px + env(safe-area-inset-bottom));min-height:var(--aria-mobile-dock-height);background:linear-gradient(100deg,#fff4a2,#9cece2 50%,#b5ddff);border-top:2px solid #ff8a22;gap:4px}.aria-mobile-bottom-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:50px;text-decoration:none;color:#173c53;font:650 12px/1.25 system-ui,sans-serif;border-radius:10px}.aria-mobile-bottom-dock a[aria-current=page]{background:#ffd329;color:#173c53}.aria-mobile-bottom-dock svg{width:20px;height:20px}.aria4-intro .aria4-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){:root{--aria-mobile-dock-height:70px}body.aria-global-enabled{padding-bottom:calc(var(--aria-mobile-dock-height) + env(safe-area-inset-bottom))!important}#aria-global-nav .aria-nav-inner{min-height:62px}#aria-global-nav .aria-global-links{display:none}#aria-global-nav .aria-global-brandcopy{font-size:18px}#aria-global-nav .aria-contact-menu{margin-left:auto}.aria-mobile-bottom-dock{position:fixed;z-index:999;left:0;right:0;bottom:0;display:grid;grid-template-columns:48px 1.35fr 1fr 1fr;padding:6px 8px calc(6px + env(safe-area-inset-bottom));min-height:var(--aria-mobile-dock-height);background:linear-gradient(100deg,#fff4a2,#9cece2 50%,#b5ddff);border-top:2px solid #ff8a22;gap:4px}.aria-mobile-bottom-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:50px;text-decoration:none;color:#173c53;font:650 12px/1.25 system-ui,sans-serif;border-radius:10px}.aria-mobile-bottom-dock a[aria-current=page]{background:#ffd329;color:#173c53}.aria-mobile-bottom-dock svg{width:20px;height:20px}.aria4-intro .aria4-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){#aria-global-nav .aria-nav-inner{width:calc(100% - 22px)}#aria-global-nav .aria-global-brandcopy small{font-size:9px}.aria4-intro{width:calc(100% - 24px);padding:20px}.aria4-intro .aria4-choices{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
@@ -169,8 +168,6 @@ body.aria-global-enabled footer .aria-footer-bottom{border-top:1px solid #0b9299
 @media(max-width:700px){.aria42-home #discover.aria43-cinema{padding:90px 18px 65px;min-height:0}.aria43-core{width:100vw;top:3%;right:-38%;opacity:.52}.aria43-cinema h1{font-size:clamp(36px,10vw,52px)}}
 @media(prefers-reduced-motion:reduce){.aria43-stage *{animation:none!important}}
 /* Canonical task-first navigation and footer. */
-#aria-global-nav .aria-global-link[aria-current=location],.aria-mobile-bottom-dock a[aria-current=location],.aria-mobile-bottom-dock a[data-section-active=true]{background:#ffd329;color:#173c53!important}
-#aria-global-nav .aria-primary-nav:not([aria-current]){background:#e0f5f0;border:1px solid #1d8390;color:#173c53!important}
 @media(min-width:861px){#aria-global-nav .aria-menu-primary-link{display:none!important}}
 body.aria-global-enabled footer[data-aria-unified=true]{width:100%!important;max-width:100%!important;margin:26px 0 0!important;padding:16px 12px 20px!important;box-sizing:border-box;text-align:center!important}
 .aria-unified-footer{width:min(100%,1050px);margin:auto;text-align:center;box-sizing:border-box;padding:0 12px;overflow-wrap:anywhere}
@@ -189,10 +186,28 @@ body.aria-global-enabled .aria-tool-orientation{position:static!important;width:
 body.aria-global-enabled .aria-tool-orientation a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;background:#ffd329;color:#173451!important;border-radius:8px;font-weight:700;text-decoration:none}
 @media(max-width:640px){.aria-unified-footer-links{gap:0 5px}.aria-unified-footer-links a{font-size:12px;padding:4px 6px}.aria-tool-orientation{align-items:flex-start}.aria-tool-orientation a{width:100%;justify-content:center}}
 
-/* Simulation first: one direct destination, distinct emphasis, no additional dock slot. */
-#aria-global-nav .aria-simulation-link:not([aria-current]),.aria-mobile-bottom-dock .aria-simulation-link:not([aria-current]){background:#e0f5f0!important;border:1px solid #16838c;color:#173c53!important;font-weight:850}
-#aria-global-nav .aria-simulation-link[aria-current],.aria-mobile-bottom-dock .aria-simulation-link[aria-current]{background:#ffd329!important;border:1px solid #a36c00;color:#173c53!important;font-weight:850}
-#aria-global-nav .aria-contact-panel>.aria-simulation-link{min-height:44px;margin-bottom:2px}
-#aria-global-nav .aria-simulation-link:hover,.aria-mobile-bottom-dock .aria-simulation-link:hover{background:#fff2aa!important}
-#aria-global-nav .aria-simulation-link:focus-visible,.aria-mobile-bottom-dock .aria-simulation-link:focus-visible{outline:3px solid #9b3700;outline-offset:2px}
 @media(min-width:861px) and (max-width:1020px){#aria-global-nav .aria-nav-inner{gap:12px;width:calc(100% - 24px)}#aria-global-nav .aria-global-links{gap:2px}#aria-global-nav .aria-global-link{padding:10px 9px;font-size:13px}#aria-global-nav .aria-global-brandcopy{font-size:18px}#aria-global-nav .aria-global-brandcopy small{font-size:10px}#aria-global-nav .aria-contact-menu>summary{padding:9px 13px}}
+
+/* Shared primary controls. Location and keyboard focus never change the palette. */
+#aria-global-nav .aria-global-links a,
+#aria-global-nav .aria-contact-menu > summary,
+#aria-global-nav .aria-contact-panel > .aria-menu-primary-link,
+body .aria-mobile-bottom-dock a {
+  background:#ffd329!important;
+  color:#102b42!important;
+  border:2px solid #d35a10;
+  border-radius:12px;
+  min-height:44px;
+  font-weight:800;
+}
+#aria-global-nav .aria-global-links a {height:44px}
+#aria-global-nav .aria-global-links a[aria-label="Home"] {width:46px;padding:0}
+#aria-global-nav .aria-menu-primary-link {text-align:center;margin-bottom:4px}
+#aria-global-nav .aria-menu-primary-link svg {display:block;margin:auto}
+#aria-global-nav .aria-global-links a:is(:hover,[aria-current]),
+#aria-global-nav .aria-contact-menu > summary:is(:hover,details[open]>summary),
+#aria-global-nav .aria-menu-primary-link[aria-current],
+body .aria-mobile-bottom-dock a:is([aria-current],[data-section-active]) {
+  box-shadow:inset 0 -3px #102b42;
+}
+body .aria-mobile-bottom-dock a:focus-visible {outline:3px solid #102b42;outline-offset:1px}
