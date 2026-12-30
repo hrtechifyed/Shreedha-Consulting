@@ -10,7 +10,7 @@ Original HR consulting tools are available at [hr.html](hr.html) and [studio.htm
 
 ## Enterprise workflow pilot
 
-[Start the guided workflow](https://hrtechifyed.github.io/Shreedha-Consulting/enterprise-workflow.html): register fictional roles, review workload and permissions, model a proposed assignment and export one advisory decision brief. Existing tools remain available. See [workflow boundaries](docs/ENTERPRISE-WORKFLOW.md). No live fleet access or enforcement.
+[Start the guided workflow](https://hrtechifyed.github.io/Shreedha-Consulting/enterprise-workflow.html): connect and test your own authorized A2A sandbox using the owner-operated runner; register fictional or anonymized roles, review workload and permissions, model a proposed assignment and export one advisory decision brief. Existing tools remain available. See [workflow boundaries](docs/ENTERPRISE-WORKFLOW.md). See [owner-agent testing](docs/OWNER-AGENT-TESTING.md). No central live fleet access or enforcement.
 
 ## HR leadership case library
 
