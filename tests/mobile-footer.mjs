@@ -24,14 +24,23 @@ for (const engine of [chromium, webkit]) {
         for (const name of targets) {
           await page.goto(site.origin+'/'+name,{waitUntil:'domcontentloaded',timeout:15000});
           const logo=page.locator('footer :is(.aria-footer-hrtechify-logo,.aria-footer-logo)');
-          await logo.scrollIntoViewIfNeeded({timeout:5000});
-          await logo.locator('img').evaluate(img=>{img.loading='eager'});
+          // A dynamically inserted, initially offscreen footer can make WebKit's
+          // actionability scroll wait indefinitely even with stable geometry.
+          // Use a real scroll and assert visible placement + stable geometry.
+          await logo.waitFor({state:'visible',timeout:5000});
+          assert.equal(await logo.count(),1,engine.name()+' '+name+' '+width+' duplicate footer logo');
+          await logo.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+          await page.waitForFunction(()=>{const el=document.querySelector('footer :is(.aria-footer-hrtechify-logo,.aria-footer-logo)');if(!el)return false;const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.width>0},null,{timeout:5000});
           await page.waitForFunction(()=>{const img=document.querySelector('footer :is(.aria-footer-hrtechify-logo,.aria-footer-logo) img');return img?.complete&&img.naturalWidth>0},null,{timeout:5000});
-          const result=await logo.evaluate(el=>{
+          const measure=()=>logo.evaluate(el=>{
             const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height}};
             const footer=el.closest('footer'),img=el.querySelector('img');
             return {logo:box(el),image:box(img),footer:box(footer),naturalWidth:img.naturalWidth,layoutWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,visualWidth:window.visualViewport?.width??window.innerWidth,visualScale:window.visualViewport?.scale??1};
           });
+          const result=await measure();
+          await page.waitForTimeout(150);
+          const settled=await measure();
+          assert.deepEqual(settled,result,engine.name()+' '+name+' '+width+' unstable footer geometry');
           const context=engine.name()+' '+name+' '+width+' '+JSON.stringify(result);
           assert.ok(result.naturalWidth>0,context);
           assert.ok(Math.abs(result.logo.width-84)<1 && Math.abs(result.logo.height-84)<1,context);
