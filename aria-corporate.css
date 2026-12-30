@@ -61,3 +61,71 @@ body.aria-cosmic .corp-final{background:#fff4a2!important;border:2px solid #c088
 @media(max-width:860px){.corp-role-grid,.corp-agents,.corp-divisions,.corp-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}body.aria-cosmic .corp-case{grid-template-columns:1fr}}
 @media(max-width:540px){.corp-agents,.corp-divisions,.corp-milestones{grid-template-columns:1fr}.corp-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.corp-shell .corp-role{grid-template-columns:1fr!important;gap:4px!important}.corp-role small{grid-column:1}.corp-round>button,.corp-shell>.corp-next,#corp-next,.corp-final .anc-actions button{width:100%}.corp-case-metrics strong{font-size:20px}.corp-case-metrics article{padding:9px!important}}
 @media(prefers-reduced-motion:reduce){.corp-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Game-first shell: concise defaults, detailed source notes a tap away. */
+body.aria-cosmic .corp-shell{margin-top:14px!important;padding-top:0!important}
+.corp-shell .corp-lead{margin:4px 0 10px;line-height:1.45}
+body.aria-cosmic .corp-case{display:block;padding:clamp(10px,2vw,16px);border-radius:15px}
+.corp-case-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body.aria-cosmic .corp-case-metrics article{padding:9px!important;gap:2px;border-radius:10px}
+.corp-case-metrics strong{font-size:clamp(19px,2.6vw,25px)}
+.corp-case-metrics article span,.corp-case-metrics small{font-size:12px;line-height:1.3}
+body.aria-cosmic .corp-shell .corp-detail{background:transparent!important;border:0!important;padding:0!important;margin:5px 0!important;min-width:0;box-shadow:none!important}
+body.aria-cosmic .corp-shell .corp-detail>summary{color:#163451!important;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:7px 2px!important;cursor:pointer;min-height:34px;line-height:1.35}
+body.aria-cosmic .corp-shell .corp-detail[open]>:not(summary){margin:5px 0 9px;font-size:14px;line-height:1.5}
+body.aria-cosmic .corp-shell .corp-detail[open]>p{font-size:13px!important;margin:4px 0 6px}
+body.aria-cosmic .corp-case .corp-detail[open]{background:#fff!important;border:1px solid #d29e25!important;border-radius:10px;padding:10px!important}
+body.aria-cosmic .corp-boundary,.corp-gate{padding:9px 12px!important;margin:9px 0!important;font-size:12px!important;line-height:1.45}
+.corp-role-select{margin:14px 0}
+.corp-role-select h3{margin:8px 0;font-size:20px}
+.corp-role-grid{gap:7px;margin:8px 0}
+body.aria-cosmic .corp-shell button.corp-role{padding:9px!important;gap:3px 6px}
+.corp-role .corp-role-icon{width:26px;height:26px;font-size:16px}
+.corp-role small{font-size:11px}
+body.aria-cosmic .corp-role-info,.corp-context{padding:9px 11px!important;margin:8px 0!important;line-height:1.4;font-size:13px}
+body.aria-cosmic .corp-round{padding:9px!important;margin:10px 0 6px!important;gap:8px}
+.corp-round h3{font-size:clamp(18px,3vw,24px);margin:2px 0}
+.corp-round .anc-kicker{margin:0;font-size:11px}
+.corp-round progress{width:min(150px,100%);height:11px}
+body.aria-cosmic .corp-shell .corp-round .corp-utility{padding:7px 10px!important;font-size:12px;min-height:38px}
+body.aria-cosmic .corp-decision,.corp-board,.corp-status,.corp-final{padding:clamp(11px,2vw,18px)!important;margin:10px 0!important;border-radius:13px}
+.corp-shell h3{margin:4px 0 8px;font-size:clamp(19px,2.5vw,23px)}
+.corp-shell h4{margin:7px 0 5px;font-size:16px}
+body.aria-cosmic .corp-jump{display:inline-flex;color:#163451!important;text-decoration:underline;font-size:12px;font-weight:750;min-height:30px;align-items:center}
+.corp-options{gap:7px;margin:6px 0}
+body.aria-cosmic .corp-shell button.corp-option{min-height:46px;padding:9px!important;font:750 15px/1.35 system-ui}
+.corp-option-key{width:25px;height:25px}
+.corp-full-option{padding:6px 0;border-top:1px solid #8ebbb5}
+.corp-full-option p{font-size:13px;margin:3px 0}
+body.aria-cosmic .corp-result{padding:10px!important;margin-top:8px}
+.corp-result h4{margin:0 0 4px}.corp-result p{font-size:13px!important;line-height:1.45;margin:0 0 5px!important}
+body.aria-cosmic #corp-next{min-height:42px;padding:8px 12px!important;margin-top:5px}
+.corp-vote-summary{font-size:12px;line-height:1.4;margin:5px 0!important}
+.corp-agents,.corp-divisions{gap:7px}
+body.aria-cosmic .corp-agents article,.corp-divisions article{padding:9px!important;border-radius:10px;min-width:0}
+.corp-agent-name{gap:5px}
+.corp-agent-icon{min-width:24px;width:24px;height:24px;font-size:15px}
+.corp-agent-name h4,.corp-divisions h4{font-size:12px;line-height:1.3;margin:0 0 2px}
+.corp-vote{font-size:11px;padding:3px 6px;margin-top:4px;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+body.aria-cosmic .corp-agent p.corp-agent-quick{font-size:12px;line-height:1.35;margin:5px 0 1px}
+.corp-divisions strong{font-size:clamp(13px,1.75vw,17px);line-height:1.3;overflow-wrap:anywhere}
+.corp-divisions .corp-delta{display:block;font-size:12px;font-weight:650;line-height:1.35;margin-top:3px}
+.corp-milestones{gap:5px;margin:7px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.corp-badge{padding:7px;border-radius:8px}.corp-badge strong{font-size:11px;line-height:1.35}.corp-badge small{font-size:10px;margin-top:2px}
+.corp-mini-note{font-size:12px!important;line-height:1.45;margin:7px 0!important}
+.corp-final #corp-final-summary{font-weight:750;font-size:14px;line-height:1.5}
+body.aria-cosmic .corp-final .anc-actions{margin:8px 0}
+@media(max-width:680px){
+ .corp-case-metrics,.corp-agents,.corp-divisions,.corp-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .corp-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .corp-round>button{width:auto}.corp-round progress{width:90px}
+ .corp-role .corp-role-icon{width:24px;height:24px}
+}
+@media(max-width:360px){
+ body.aria-cosmic .corp-shell button.corp-role{grid-template-columns:24px minmax(0,1fr)!important;gap:3px!important}
+ .corp-role small{grid-column:2;font-size:10px}
+ .corp-role strong{font-size:13px}
+ .corp-agent-name h4{font-size:11px}.corp-agent-icon{min-width:20px;width:20px;height:20px;flex-shrink:0}
+ .corp-case-metrics strong{font-size:18px}
+ .corp-divisions strong{font-size:13px}
+}
