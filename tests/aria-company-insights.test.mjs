@@ -5,7 +5,7 @@ test('intervention is pending until decision and day close; no future facts leak
  let s=initialState();s=advanceDay(s);const day2=advanceDay(s),events=day2.events,ins=events.find(e=>e.project==='NOR'&&e.kind==='insight'),hold=events.find(e=>e.project==='NOR'&&e.kind==='hold');
  assert.equal(interventions(events.filter(e=>e.seq<ins.seq),s.day).length,0);
  const detected=interventions(events.filter(e=>e.seq<=ins.seq),s.day)[0];
- assert.match(detected.detected,/120% vs 100%/);assert.match(detected.advice,/Hold; free capacity/);assert.match(detected.decision,/Awaiting/);assert.equal(detected.status,'pending');
+ assert.match(detected.detected,/120% vs 100%/);assert.match(detected.advice,/Hold; COO frees capacity/);assert.match(detected.decision,/Awaiting/);assert.equal(detected.status,'pending');
  const pending=interventions(events.filter(e=>e.seq<=hold.seq),s.day)[0];assert.match(pending.decision,/CEO held/);assert.match(pending.consequence,/day close pending/);
  const closed=interventions(events,day2.day)[0];assert.equal(closed.status,'held');assert.match(closed.consequence,/\$0 \(₹0\)/);
 });

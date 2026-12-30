@@ -5,8 +5,8 @@ export function interventions(events,closedDay){
  for(const e of events){
   const f=e.facts||{},prior=records.get(e.project);
   if(e.kind==='insight'&&['capacity','authorization','quality','financial'].includes(f.type)){
-   const detected=f.type==='capacity'?'Projected workload '+f.capacity+'% vs '+f.limit+'% limit':f.type==='authorization'?'Authorization missing · '+money(f.value)+' prospect':f.type==='quality'?'Quality check failed · delivery late':'Financial or delegation boundary flagged';
-   const advice=f.type==='capacity'?'Hold; free capacity, then re-review.':f.type==='authorization'?'Hold; CTO needs independently approved scope.':f.type==='quality'?'COO: repair before accepting work.':'CFO review; hold outside policy.';
+   const detected=f.type==='capacity'?'Projected workload '+f.capacity+'% vs '+f.limit+'% limit':f.type==='authorization'?'Authorization missing · '+money(f.value)+' prospect':f.type==='quality'?'Quality evidence check failed · delivery late':'Financial or delegation boundary flagged';
+   const advice=f.type==='capacity'?'Hold; COO frees capacity, Growth re-reviews.':f.type==='authorization'?'Hold; CTO needs independently approved scope.':f.type==='quality'?'COO: repair before accepting work.':'CFO review; hold outside policy.';
    records.set(e.project,{id:e.project,name:f.name,type:f.type,day:e.day,latest:e.day,seq:e.seq,detected,advice,decision:'Awaiting executive response',consequence:'Pending — no outcome observed',status:'pending',before:f});continue;
   }
   if(!prior)continue;
@@ -17,7 +17,7 @@ export function interventions(events,closedDay){
    prior.status=e.day<=closedDay?'held':'pending';
   }
   if(e.kind==='insight'&&f.type==='cleared'&&prior.type==='capacity'){
-   prior.latest=e.day;prior.seq=e.seq;prior.advice='Day '+prior.day+': hold and free capacity. Day '+e.day+': re-review at '+f.capacity+'% projected.';
+   prior.latest=e.day;prior.seq=e.seq;prior.advice='Day '+prior.day+': COO frees capacity; hold. Day '+e.day+': Growth re-review at '+f.capacity+'% projected.';
    prior.consequence='Re-review underway; no new contract observed yet.';
    prior.status='pending';
   }
