@@ -47,7 +47,7 @@ test('all currency conversions are USD-first and numerically consistent with the
 test('explicit guided paths preserve both a local example and the existing own-team tools',()=>{
   assert.match(page,/href="#how-to-simulate">Start simulation/);assert.match(read('index.html'),/href="ai-native-company.html#how-to-simulate">Explore the company simulation →/);
   assert.match(page,/How to simulate/);assert.match(page,/No signup/);
-  assert.match(page,/Choose a role/);assert.match(page,/Simulate your own company/);
+  assert.match(page,/Watch agents work/);assert.match(page,/Optional: Play as an executive/);assert.match(page,/Simulate your own company/);
   for(const link of ['href="#snapshot">See the starting dashboard','href="#chairman">Try the Chairman case','href="enterprise-workflow.html?mode=team">Assess my team','href="strategy.html">Compare operating models','href="enterprise-workflow.html?mode=connect#ew-connect">Test my agent (optional)'])assert.ok(page.includes(link),link);
   assert.match(page,/Replay another role/);
   assert.match(page,/they do not create a live company ledger/);
