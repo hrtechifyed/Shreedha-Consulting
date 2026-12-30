@@ -34,7 +34,7 @@ function ensureFooterIdentity(){for(const footer of document.querySelectorAll('f
  if(footer.dataset.ariaUnified==='true'&&footer.querySelector('.aria-footer-hrtechify-logo'))continue;
  const prior=[...footer.querySelectorAll('a[href]')].map(a=>({href:a.getAttribute('href'),text:a.textContent.trim()})).filter(x=>x.text&&x.href);
  const wrap=document.createElement('div');wrap.className='aria-unified-footer';
- const logo=document.createElement('a');logo.className='aria-footer-hrtechify-logo';logo.href='https://hrtechifyed.github.io/HRTECHIFY/';logo.target='_blank';logo.rel='noopener noreferrer';logo.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.width=76;img.height=76;img.loading='lazy';logo.append(img);wrap.append(logo);
+ const logo=document.createElement('a');logo.className='aria-footer-hrtechify-logo';logo.href='https://hrtechifyed.github.io/HRTECHIFY/';logo.target='_blank';logo.rel='noopener noreferrer';logo.setAttribute('aria-label','HRTechify website');const img=document.createElement('img');img.src='assets/hrtechify-logo.png';img.alt='HRTechify logo';img.width=76;img.height=76;img.loading='eager';logo.append(img);wrap.append(logo);
  const title=document.createElement('strong');title.textContent='ARIA by Shreedha Consulting';wrap.append(title);
  const sub=document.createElement('p');sub.textContent='HRTechify · People • Technology • Growth';wrap.append(sub);
  const desc=document.createElement('p');desc.textContent='Free decision-support pilot. No production controls or certified results.';desc.className='aria-footer-brief';wrap.append(desc);
