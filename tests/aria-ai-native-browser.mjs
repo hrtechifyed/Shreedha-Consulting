@@ -51,7 +51,7 @@ try{
    assert.ok(await ratio(p.locator('.anc-portfolio dt').first())>=4.5,'portfolio contrast');
    assert.ok(await ratio(p.locator('.anc-chapters h3').first())>=4.5,'chapter contrast');
    assert.ok(await ratio(p.locator('.anc-metrics dd').first())>=4.5,'metric contrast');
-   assert.ok(await ratio(p.locator('.anc-roadmap li:last-child small'))>=4.5,'target milestone contrast');
+   assert.ok(await ratio(p.locator('.anc-roadmap li:last-child small.anc-inr'))>=4.5,'target milestone contrast');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'no document overflow');
    const financial=await p.locator('.anc-usd:visible,.anc-roadmap strong:visible').evaluateAll(els=>els.map(el=>({amount:el.textContent,clipped:el.scrollWidth>el.clientWidth+2,within:el.getBoundingClientRect().right<=innerWidth+2})));
    assert.ok(financial.length>=20,'all dashboard, case, portfolio and growth metrics');
