@@ -3,12 +3,12 @@
 <style>*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}main{min-width:0}footer{text-align:center;padding:2rem}</style>
 <link rel="stylesheet" href="aria-cosmic-theme.css?v=aria415-ink"><script defer src="aria-cosmic-init.js?v=20261222-ui6"></script>
 <link rel="stylesheet" href="aria-site-nav.css?v=aria419-home"><script defer src="aria-site-nav.js?v=aria419-home"></script>
-<link rel="stylesheet" href="aria-workspace-quality.css?v=aria414-contrast"><link rel="stylesheet" href="aria-ai-native.css?v=4"><script defer src="aria-ai-native.js?v=2"></script><link rel="stylesheet" href="aria-corporate.css?v=2"><script type="module" src="aria-corporate-ui.mjs?v=2"></script><link rel="stylesheet" href="aria-company.css?v=4"><script type="module" src="aria-company-ui.mjs?v=4"></script></head>
+<link rel="stylesheet" href="aria-workspace-quality.css?v=aria414-contrast"><link rel="stylesheet" href="aria-ai-native.css?v=4"><script defer src="aria-ai-native.js?v=2"></script><link rel="stylesheet" href="aria-corporate.css?v=2"><script type="module" src="aria-corporate-ui.mjs?v=2"></script><link rel="stylesheet" href="aria-company.css?v=4"><script type="module" src="aria-company-ui.mjs?v=4"></script><link rel="stylesheet" href="fleet.css"><script type="module" src="fleet-ui.mjs"></script></head>
 <body class="aria-cosmic" data-page="ai-native-company">
 <main class="anc-page" id="aria-main-content">
 <section class="anc-hero" aria-labelledby="anc-title">
 <div><p class="anc-kicker">ARIA presents · a living learning experiment</p>
-<h1 id="anc-title">The AI-Native Company Experiment</h1><p class="anc-lead">Could an AI workforce run a company under human leadership? Watch Shreedha Consulting’s digital executive team operate a fictional business under a human Chairman.</p>
+<h1 id="anc-title">The AI-Native Company Experiment</h1><p class="anc-lead">Model your AI workforce, compare costs and investigate overlapping work. Then watch Shreedha Consulting’s fictional executive team run a company.</p>
 <p class="anc-disclosure"><strong>Fictional company · Simulated operations</strong><br>Scripted agents, fictional financial values and no real actions. Free; no signup.</p>
 <div class="anc-actions"><a class="anc-action" href="#how-to-simulate">Start simulation</a><a class="anc-action anc-secondary" href="#story">Explore the six chapters</a></div></div>
 <div class="anc-hero-art"><svg viewBox="0 0 360 280" role="presentation" aria-hidden="true">
@@ -19,7 +19,54 @@
 </svg><div><strong>$1M</strong><span class="anc-inr">₹9 crore</span><span>18-month simulated contract target</span></div></div>
 </section>
 <section id="how-to-simulate" class="anc-section anc-how corp-play" aria-labelledby="anc-how-heading">
-<p class="anc-kicker">Free · No signup</p><h2 id="anc-how-heading">How to simulate</h2>
+<p class="anc-kicker">Founder simulator · Synthetic data · No signup</p>
+<h2 id="anc-how-heading">What does your AI workforce cost?</h2>
+<div id="fleet">
+<p>Imagine ARIA connected to your company’s agent registry and usage logs. Start with 5,000 employees and 1,000 agents. Can you lower the monthly bill without leaving more work unfinished?</p>
+<div class="f-actions"><a href="#company-dashboard">Company case study ↓</a><a href="#role-simulation">Boardroom challenge ↓</a><a id="f-source" href="#f-method">Sources &amp; assumptions</a></div>
+<div class="f-grid">
+<div class="f-panel">
+<h3>1 · Set business demand</h3>
+<label>Company profile<select id="f-industry"><option>Software</option><option>Retail</option><option>Financial services</option></select></label>
+<div id="f-core"></div>
+<details><summary>Why fewer agents may cost the same</summary>
+<p>Employee asks plus customer and automated requests set demand. The agent slider redistributes that work. Each ask plus assumed repeats generates the selected number of calls. Fewer agents can mean longer queues even when the LLM bill stays flat.</p>
+<p>For a real baseline, count unique work requests in a representative month. Divide by participating employees and operating days, or use an average across all employees including zero users. Enter external and automated requests separately, excluding work already counted as employee asks.</p>
+<p>Link each request to model calls, retries and a successful outcome. Count a repeat as avoidable only after checking that suppressing it preserves the outcome. A licence saves money only if it can be cancelled. Idle agents have no request traffic here. If calls go unserved the estimate represents the budget needed to handle all demand, not the invoiced amount.</p></details>
+<details><summary>Model, tokens &amp; workload</summary>
+<label>Primary LLM<select id="f-model"><option>GPT-6.2 Sol</option><option>GPT-6.1 Terra</option><option>GPT-6 Luna</option></select></label>
+<div id="f-work"></div></details>
+<details><summary>Budget, costs &amp; exchange rate</summary><div id="f-fin"></div></details>
+<button id="f-reset">Reset scenario</button>
+</div>
+<div class="f-panel f-mint">
+<h3>2 · Inspect the baseline</h3>
+<div id="f-bill" aria-live="polite"></div>
+<div id="f-chart"></div>
+<details><summary>Trace the monthly bill</summary><div id="f-lines"></div></details>
+</div></div>
+<div class="f-panel"><h3>3 · Find agents that need attention</h3>
+<p>Filter the synthetic inventory. Compare creator, accountable owner and reach before deciding what to change.</p>
+<div id="f-counts"></div><p id="f-insight"></p>
+<div class="f-actions"><label>Show agents<select id="f-filter"></select></label><button id="f-prev">Previous</button><button id="f-next">Next</button><span id="f-range"></span></div>
+<div id="f-list"></div></div>
+<div class="f-grid">
+<div class="f-panel"><h3>4 · Test ARIA’s recommendations</h3>
+<p>Select changes to preview their combined effect. No live agents are modified.</p><div id="f-plan"></div></div>
+<div class="f-panel f-mint"><h3>5 · Compare the outcome</h3><div id="f-result" aria-live="polite"></div><button id="f-export">Download founder report</button></div></div>
+<details id="f-method"><summary>Sources &amp; assumptions</summary>
+<p>Move a slider to change the baseline. Select recommendations to compare the same underlying business demand. The report includes both cases. All processing stays in your browser.</p>
+<h3>What would a real integration need?</h3>
+<ol><li><a href="https://backstage.io/docs/features/software-catalog/faq/">Backstage catalog</a> illustrates owner records. Match a stable agent ID with its creator, accountable team, deployment workspace and distinct teams served. An employee can create a centrally managed agent. Missing ownership is unknown. Agents outside connected systems remain invisible.</li>
+<li><a href="https://opentelemetry.io/blog/2026/genai-observability/">OpenTelemetry</a> describes model and token telemetry. Join calls to business request IDs. Compare task, audience and input queue, then check equivalent outputs and timing before suppressing a repeat. Similar agents may provide resilience. No prompts or employee records are collected here.</li>
+<li><a href="https://developers.openai.com/api/docs/pricing/">OpenAI standard short-context pricing</a>, reference snapshot 30 Dec 2026. Rates below are per million uncached tokens, input then output. Verify current terms before budgeting.</li></ol>
+<div id="f-prices"></div>
+<p>Calls × (input tokens × input rate + output tokens × output rate) ÷ 1,000,000, weighted by model share. Add agent subscriptions and shared infrastructure once. This estimates API consumption, not physical GPU hours. Excludes cache discounts, taxes, negotiated rates and unentered fees. Reconcile against invoices using <a href="https://focus.finops.org/docs/specification/v1-4/columns/cost-and-usage/billed-cost/">FOCUS BilledCost</a>.</p>
+<p><a href="https://www.finops.org/framework/capabilities/unit-economics/">FinOps unit economics</a> informs cost per successful task. Employees × asks × working days plus customer and system requests gives monthly demand. Profiles weight Support, Finance, People, Engineering and Operations respectively at 2/1/1/4/2, 4/1/1/1/3 or 1/4/1/2/2. Active agents receive a repeating 1×, 2× or 3× load factor. Idle agents receive no work. Repeat requests are a separate percentage of business asks, independent of agent count or similar capabilities. The bill prices all requested calls. Excess requests above individual capacity reduce on-time completions conservatively before the success rate is applied.</p>
+<p>All ownership patterns, demand weights, repeated work, capacity and success rates are invented for learning. No industry benchmarks or guaranteed savings. Review data access, quality and fallback coverage before changing assignments. Model switches assume equal quality until evaluated. The case studies below retain their separate fixed planning rate.</p></details>
+</div>
+<h3>How to simulate</h3><p>Optional case study · Shreedha Consulting</p>
+
 <ol class="corp-play-steps"><li><span>1</span><strong>Watch agents work</strong></li><li><span>2</span><strong>See decisions</strong></li><li><span>3</span><strong>Track business</strong></li></ol>
 <a class="anc-action" href="#company-dashboard">Watch the company run</a>
 <p class="corp-mini-note">Local fictional company · Scripted agents · No real actions · Planning FX ₹90/$, not live rates.</p>

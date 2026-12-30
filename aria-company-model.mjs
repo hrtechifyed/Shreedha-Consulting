@@ -19,7 +19,7 @@ const active=p=>['active','qa','rework'].includes(p.stage);
 const push=(s,role,text,kind='talk',project=null,facts=null)=>s.events.push({day:s.day,seq:s.events.length+1,role,text,kind,project,...(facts?{facts}:{})});
 export function initialState(){
  const s={day:0,cash:532000,projects:SEED.map(p=>({...p,stage:'active',contracted:true,estimated:p.est,accepted:false,receivable:0,collected:0,gate:'baseline contract'})),events:[],history:[]};
- push(s,'chair','Run within the fictional delegation: ₹5L per deal, ≥35% quoted margin, ≤100% capacity; never bypass authorization.','policy');
+ push(s,'chair','Run within the fictional delegation: '+money(500000)+' per deal, ≥35% quoted margin, ≤100% capacity; never bypass authorization.','policy');
  push(s,'ceo','Three commitments are in progress. Let us protect delivery and win viable work.','talk');
  s.history.push({day:0,...metrics(s)});return s;
 }

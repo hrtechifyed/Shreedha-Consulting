@@ -1,0 +1,37 @@
+#how-to-simulate{scroll-margin-top:100px}
+#fleet{font:16px/1.5 system-ui,sans-serif;color:#102b42;text-align:left;overflow-wrap:anywhere;margin-bottom:3rem}
+#fleet :is(h3,h4,p,small,label,strong,b,span,li,summary){color:#102b42!important}
+#fleet :is(h3,h4,p){margin:0 0 12px}
+#fleet h3{font-size:1.28rem;line-height:1.25}
+#fleet h4{margin-top:22px}
+#fleet .f-grid,#f-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#fleet .f-panel,#fleet article,#fleet details{min-width:0;background:white!important;border:1px solid #38968f;border-radius:18px;padding:clamp(14px,2vw,24px);margin:8px 0}
+#fleet .f-mint{background:linear-gradient(145deg,#c0f5ed,#f4fffd)!important}
+#fleet .f-value{display:block;font-size:clamp(21px,2vw,29px);font-weight:850;line-height:1.24;margin-bottom:18px;font-variant-numeric:tabular-nums}
+#fleet .f-actions,#f-counts,#fleet .f-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#fleet .f-row{justify-content:space-between;border-top:1px solid #98c9c7;padding:8px 0;font-size:14px}
+#fleet .f-row strong{font-variant-numeric:tabular-nums}
+#fleet :is(button,.f-actions a){display:inline-flex;align-items:center;min-height:44px;background:#ffd329!important;color:#102b42!important;padding:9px 14px;border-radius:12px;border:2px solid #bd4c0d;font-weight:750;text-decoration:none;cursor:pointer}
+#fleet button:disabled{background:#41586b!important;color:white!important;border-color:#41586b;cursor:default}
+#fleet label{display:block;font-weight:650;margin:12px 0;font-size:15px}
+#fleet label b{color:#005652!important;margin-left:5px}
+#fleet input[type=range]{display:block;width:100%;padding:0;min-height:30px;accent-color:#00645e;cursor:pointer}
+#fleet select{display:block;max-width:100%;font-size:15px;background:white;color:#102b42;border:1px solid #287b80;padding:8px}
+#fleet summary{cursor:pointer;background:transparent!important;font-weight:750}
+#fleet details{padding:13px}
+#fleet details[open] summary{margin-bottom:12px}
+#fleet a{color:#004f67!important;text-decoration:underline}
+#fleet .f-track{background:#fff;height:9px;border-radius:8px;margin-bottom:8px;overflow:hidden}
+#fleet .f-track div{height:100%;background:#006a68}
+#f-counts span{background:#ccf7ec;padding:7px 10px;border-radius:9px;font-size:14px}
+#fleet article{font-size:14px;padding:14px;margin:0;background:#f1faff!important}
+#fleet article p{margin:7px 0}
+#fleet .f-check{padding:14px;border-radius:12px;border:1px solid #559897;cursor:pointer}
+#fleet .f-check:has(:checked){background:#fff3ac}
+#fleet .f-check small{display:block;margin-top:6px;font-weight:450;font-size:14px}
+#fleet input[type=checkbox]{width:18px;height:18px;min-height:0;vertical-align:middle;margin:0 8px 0 0;accent-color:#005764}
+#fleet :focus-visible{outline:3px solid #005764!important;outline-offset:3px}
+@media(min-width:980px){#f-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#fleet .f-grid,#f-list{grid-template-columns:1fr;gap:8px}#fleet .f-actions{gap:6px}#fleet .f-actions a{font-size:14px}}
+#f-method,#company-dashboard,#role-simulation{scroll-margin-top:100px}
+#fleet #f-insight{margin:14px 0}
