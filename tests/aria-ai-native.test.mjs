@@ -49,6 +49,6 @@ test('explicit guided paths preserve both a local example and the existing own-t
   assert.match(page,/How to simulate/);assert.match(page,/No signup/);
   assert.match(page,/Try the example/);assert.match(page,/Simulate your own company/);
   for(const link of ['href="#snapshot">See the starting dashboard','href="#chairman">Try the Chairman case','href="enterprise-workflow.html?mode=team">Assess my team','href="strategy.html">Compare operating models','href="enterprise-workflow.html?mode=connect#ew-connect">Test my agent (optional)'])assert.ok(page.includes(link),link);
-  assert.match(page,/Reset and compare the other choices/);
+  assert.match(page,/Replay as another role to compare strategies/);
   assert.match(page,/they do not create a live company ledger/);
 });

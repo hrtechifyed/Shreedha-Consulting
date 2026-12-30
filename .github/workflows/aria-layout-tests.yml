@@ -22,6 +22,8 @@ on:
       - "aria-ai-native*"
       - "tests/aria-ai-native-browser.mjs"
       - "tests/aria-simulation-nav-browser.mjs"
+      - "aria-corporate*"
+      - "tests/aria-corporate-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -58,6 +60,8 @@ on:
       - "aria-ai-native*"
       - "tests/aria-ai-native-browser.mjs"
       - "tests/aria-simulation-nav-browser.mjs"
+      - "aria-corporate*"
+      - "tests/aria-corporate-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -104,7 +108,7 @@ jobs:
 
   mobile-footer:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -132,3 +136,6 @@ jobs:
 
       - name: Verify Simulation-first shared navigation
         run: node tests/aria-simulation-nav-browser.mjs
+
+      - name: Verify corporate role-based executive boardroom
+        run: node tests/aria-corporate-browser.mjs

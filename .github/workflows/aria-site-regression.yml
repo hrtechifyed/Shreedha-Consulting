@@ -13,6 +13,7 @@ on:
       - 'tests/aria-founder-guide.test.mjs'
       - 'tests/aria-simple-journey.test.mjs'
       - 'tests/aria-ai-native.test.mjs'
+      - 'tests/aria-corporate.test.mjs'
       - 'assets/aria-founder-connect-guide.mp4'
       - 'tests/aria-site-regression.test.mjs'
       - 'tests/aria-workforce-contract.test.mjs'
@@ -31,4 +32,4 @@ jobs:
         with:
           node-version: '24'
       - name: Validate site assets, scripts and design consistency
-        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs tests/aria-enterprise-workflow.test.mjs tests/aria-founder-connect.test.mjs tests/aria-founder-guide.test.mjs tests/aria-simple-journey.test.mjs tests/aria-ai-native.test.mjs
+        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs tests/aria-enterprise-workflow.test.mjs tests/aria-founder-connect.test.mjs tests/aria-founder-guide.test.mjs tests/aria-simple-journey.test.mjs tests/aria-ai-native.test.mjs tests/aria-corporate.test.mjs
