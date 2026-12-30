@@ -13,6 +13,8 @@ on:
       - "tests/leader-journey.mjs"
       - "aria-enterprise-workflow*"
       - "tests/aria-enterprise-browser.mjs"
+      - "aria-founder-connect.mjs"
+      - "tests/aria-founder-connect-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -40,6 +42,8 @@ on:
       - "tests/leader-journey.mjs"
       - "aria-enterprise-workflow*"
       - "tests/aria-enterprise-browser.mjs"
+      - "aria-founder-connect.mjs"
+      - "tests/aria-founder-connect-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -102,3 +106,5 @@ jobs:
         run: node tests/leader-journey.mjs
       - name: Verify integrated enterprise workflow in Chromium and WebKit
         run: node tests/aria-enterprise-browser.mjs
+      - name: Verify owner-operated agent connect and redacted result import in Chromium and WebKit
+        run: node tests/aria-founder-connect-browser.mjs
