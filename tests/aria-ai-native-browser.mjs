@@ -20,7 +20,7 @@ try{
    assert.equal(await topShortcut.getAttribute('href'),'ai-native-company.html#how-to-simulate');
    if(width===320){await topShortcut.click();assert.match(p.url(),/ai-native-company.html#how-to-simulate$/);}
    else await homeLink.click();
-   await p.locator('#corp-roles').waitFor();
+   await p.locator('#run-feed li').first().waitFor();assert.equal(await p.locator('#anc-detail-role').getAttribute('open'),null);
    for(const id of ['snapshot','story','growth','chairman'])assert.equal(await p.locator('#anc-detail-'+id).getAttribute('open'),null);
    await p.locator('#anc-detail-snapshot > summary').click();
    await p.locator('#anc-detail-story > summary').click();
