@@ -11,6 +11,8 @@ on:
       - "aria-workspace-quality.css"
       - "tests/mobile-footer.mjs"
       - "tests/leader-journey.mjs"
+      - "aria-enterprise-workflow*"
+      - "tests/aria-enterprise-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -36,6 +38,8 @@ on:
       - "tests/ui-layout.mjs"
       - "tests/mobile-footer.mjs"
       - "tests/leader-journey.mjs"
+      - "aria-enterprise-workflow*"
+      - "tests/aria-enterprise-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -96,3 +100,5 @@ jobs:
         run: node tests/mobile-footer.mjs
       - name: Verify local leader journey, custom case and ROI in Chromium and WebKit
         run: node tests/leader-journey.mjs
+      - name: Verify integrated enterprise workflow in Chromium and WebKit
+        run: node tests/aria-enterprise-browser.mjs
