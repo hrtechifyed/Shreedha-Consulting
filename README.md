@@ -8,6 +8,10 @@ See [ARIA.md](ARIA.md) for the scoring contract, telemetry schema and integratio
 
 Original HR consulting tools are available at [hr.html](hr.html) and [studio.html](studio.html). All services are free-first, with hosted inference subject to available free quotas.
 
+## Enterprise workflow pilot
+
+[Start the guided workflow](https://hrtechifyed.github.io/Shreedha-Consulting/enterprise-workflow.html): register fictional roles, review workload and permissions, model a proposed assignment and export one advisory decision brief. Existing tools remain available. See [workflow boundaries](docs/ENTERPRISE-WORKFLOW.md). No live fleet access or enforcement.
+
 ## HR leadership case library
 
 Explore [92 HR leadership situations across 23 HR topics](https://hrtechifyed.github.io/Shreedha-Consulting/hr-leadership-cases.html) in plain language, from workforce strategy and hiring to pay, employee relations, offboarding and responsible AI. Each fictional case contains a proposed next action, business impact and responsible human role. The original [100 AI agent technical cases](governance-lab.html) and identifiers remain separate and unchanged. No live AI call, login or employee records are needed for the case exercises. HR cases are review proposals, not legal advice, production policy or official automated tests.

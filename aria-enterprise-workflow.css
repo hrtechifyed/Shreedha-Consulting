@@ -1,0 +1,23 @@
+body.aria-cosmic .enterprise {max-width:1120px;color:#173451}
+.enterprise .ew-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:22px 0;font-weight:750}
+.enterprise .ew-steps li{min-width:0;padding:12px 8px;text-align:center;background:#e2f5f0;color:#173451;border:1px solid #8cbcba;border-radius:10px;font-size:14px}
+.enterprise .ew-steps li[aria-current=step]{background:#ffd329;color:#172636;border-color:#af9000}
+.enterprise .ew-notice{background:#fff5c4;color:#243b49;padding:14px 16px;border:1px solid #c4a541;border-radius:12px}
+.enterprise .ew-error{color:#8c1735!important;font-weight:700;margin:10px 0}
+.enterprise .ew-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.enterprise .ew-record,.enterprise .ew-import,.enterprise .ew-panel{min-width:0;background:#fff;color:#173451;border:1px solid #81b2b1;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.enterprise .ew-record legend{font-weight:800;color:#173451!important}
+.enterprise .ew-record h3,.enterprise .ew-panel h3,.enterprise .ew-panel h4,.enterprise .ew-record label,.enterprise .ew-import label,.enterprise .ew-fields label,.enterprise .ew-confirm{color:#173451!important}
+.enterprise .ew-record p,.enterprise .ew-panel p,.enterprise .ew-panel li,.enterprise .ew-import p{color:#254961!important}
+.enterprise .ew-fields{background:#fff;padding:16px;border:1px solid #81b2b1;border-radius:14px}
+.enterprise .ew-panel strong{color:#13696d;font-size:1.1em}
+.enterprise .ew-panel .ew-block{color:#831b38}
+.enterprise .ew-panel ul{padding-left:20px}
+.enterprise .ew-confirm{display:block;background:#edf8f5;border:1px solid #91b9b6;padding:12px;border-radius:8px}
+.enterprise .ew-record details{margin-top:14px}
+.enterprise .ew-record summary,.enterprise .ew-import summary{cursor:pointer;color:#12555e!important;font-weight:700}
+.enterprise .ew-record input,.enterprise .ew-record select,.enterprise .ew-fields input,.enterprise .ew-fields select,.enterprise .ew-import textarea{color:#173451!important;background:#fff!important;min-height:44px}
+.enterprise .ew-panel pre{overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%}
+.enterprise :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #885100;outline-offset:3px}
+.enterprise [hidden]{display:none!important}
+@media(max-width:640px){.enterprise .ew-grid{grid-template-columns:minmax(0,1fr)}.enterprise .ew-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.enterprise .ew-steps li{font-size:13px}.enterprise .ew-panel,.enterprise .ew-record,.enterprise .ew-fields{padding:12px}}

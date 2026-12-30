@@ -1,9 +1,9 @@
 (()=>{'use strict';if(document.getElementById('aria-global-nav'))return;
 const page=location.pathname.split('/').pop()||'index.html';
-const links=[['Home','./'],['Learn','technology-explained.html'],['Assess','assess-agents.html'],['Plan & Govern','strategy.html'],['Transparency','transparency.html']];
-const menuPrimary=[['Explore ARIA','aria-explore.html'],['Getting started','guided-tour.html'],['Assess agents','assess-agents.html'],['Plan & govern','strategy.html'],['Transparency','transparency.html'],['Contact & collaborate','collaborate.html']];
+const links=[['Home','./'],['Learn','technology-explained.html'],['Assess','enterprise-workflow.html'],['Plan & Govern','strategy.html'],['Transparency','transparency.html']];
+const menuPrimary=[['Explore ARIA','aria-explore.html'],['Getting started','guided-tour.html'],['Enterprise workflow','enterprise-workflow.html'],['Plan & govern','strategy.html'],['Transparency','transparency.html'],['Contact & collaborate','collaborate.html']];
 const menuGroups=[
- ['Learn & assess',[['Technology explained','technology-explained.html'],['Business value','business-value.html'],['Workforce intelligence','workforce-intelligence.html'],['Workforce assessment','workforce-assessment.html'],['HR leadership cases','hr-leadership-cases.html'],['Case study','case-study.html']]],
+ ['Learn & assess',[['Quick assessment','assess-agents.html'],['Technology explained','technology-explained.html'],['Business value','business-value.html'],['Workforce intelligence','workforce-intelligence.html'],['Workforce assessment','workforce-assessment.html'],['HR leadership cases','hr-leadership-cases.html'],['Case study','case-study.html']]],
  ['Governance & connections',[['Governance lab','governance-lab.html'],['Agent connections','agent-connector.html'],['Agent network','agent-network.html'],['Agent access','agent-access.html']]],
  ['Advanced workspaces',[['Advanced workspace','workspace.html'],['Founder control room','founder-command-centre.html'],['Mission control','mission-control.html'],['Studio','studio.html'],['Operations','operations.html'],['Pilot','pilot.html']]],
  ['More resources',[['Collaboration','collaborate.html'],['HR consulting','hr.html'],['Explore technology','explore.html']]]

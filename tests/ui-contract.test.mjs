@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const pages=['index.html','guided-tour.html','technology-explained.html','case-study.html','transparency.html','assess-agents.html','business-value.html','collaborate.html','explore.html','workspace.html','mission-control.html','strategy.html','hr-leadership-cases.html','governance-lab.html','workforce-assessment.html','workforce-intelligence.html'];
+const pages=['index.html','guided-tour.html','technology-explained.html','case-study.html','transparency.html','assess-agents.html','business-value.html','collaborate.html','explore.html','workspace.html','mission-control.html','strategy.html','hr-leadership-cases.html','governance-lab.html','workforce-assessment.html','workforce-intelligence.html','enterprise-workflow.html'];
 test('all audited pages load the shared UI quality layer',()=>{
  for(const page of pages)assert.match(read(page),/aria-workspace-quality\.css/,page);
 });
@@ -15,7 +15,7 @@ test('shared layer retains keyboard focus, mobile sizing and reduced-motion supp
 test('mobile navigation is anchored to bottom and accounts for safe area',()=>{
  const css=read('aria-site-nav.css');
  assert.match(css,/aria-mobile-bottom-dock/);
- assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+ assert.match(css,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
  assert.match(css,/env\(safe-area-inset-bottom/);
 });
 test('first-time journey retains a guided entry and advanced opt-in',()=>{
@@ -34,7 +34,7 @@ test('workload protocol explicitly rejects unsupported global standards',()=>{
 test('homepage invites review without claiming pilot completion',()=>{
  const html=read('index.html');
  assert.match(html,/aria-review-invitation/);
- assert.match(html,/Five consenting human pilot attempts are being sought; they have not been completed/);
+ assert.match(html,/Five consenting human pilot attempts and a separate independent HR\/OD review are being sought; qualifying completion evidence remains unverified/);
  assert.match(html,/assess-agents\.html\?mode=example/);
  assert.match(html,/collaborate\.html/);
 });
