@@ -4,8 +4,8 @@ const c={...defaults}, plan={};
 const fmt=(n,d=0,locale='en-US')=>n.toLocaleString(locale,{maximumFractionDigits:d});
 const cash=n=>'₹'+fmt(n*c.fx,n<1?4:2,'en-IN')+' / $'+fmt(n,n<1?5:2);
 const fields={
- core:[['people','Employees',100,50000,100],['agents','AI agents',10,5000,10],['managed','Enterprise-managed %',0,100],['asks','Daily asks per employee',1,100]],
- work:[['mix','Primary share % · remainder on Luna',0,100],['calls','LLM calls per ask',1,10],['input','Input tokens per call',100,20000,100],['output','Output tokens per call',100,5000,100],['days','Operating days',1,31],['capacity','Daily asks per active agent',10,1000,10],['success','Task success %',0,100],['dormant','Idle share %',0,80],['repeats','Extra asks on paired work %',0,50],['shift','Eligible primary calls to reroute %',0,100]],
+ core:[['people','Employees',100,50000,100],['agents','AI agents',10,5000,10],['managed','Enterprise-managed %',0,100],['asks','Daily asks per employee',0,100],['automated','Monthly customer and system asks',0,10000000,10000]],
+ work:[['mix','Primary share % · remainder on Luna',0,100],['calls','LLM calls per ask',1,10],['input','Input tokens per call',100,20000,100],['output','Output tokens per call',100,5000,100],['days','Operating days',1,31],['capacity','Daily asks per active agent',10,1000,10],['success','Task success %',0,100],['dormant','Idle share %',0,80],['repeats','Avoidable repeats per 100 asks',0,50],['shift','Eligible primary calls to reroute %',0,100]],
  fin:[['fx','INR per USD',50,150],['budget','Monthly budget',0,50000000,50000],['seat','Monthly licence per agent',0,100],['fixed','Shared monthly infrastructure & tools',0,50000,100],['migration','One-time transition cost',0,100000,100]]
 };
 const filters={
@@ -42,7 +42,7 @@ function render(){
  const count=k=>rows.filter(filters[k]).length;
  const pressure=count('Over capacity'),pairs=count('Possible overlap')/2;
  const bill=[['Estimated monthly operating cost',cash(a.total)],['Monthly budget',cash(budget)],[a.total>budget?'Over budget':'Budget remaining',cash(Math.abs(a.total-budget))],
- ['Monthly LLM calls',fmt(a.calls)],['Agents over capacity',fmt(pressure)],['Possible overlap',pairs+' pairs'],['Cost per successful task',cost(a)]];
+ ['Business asks',fmt(c.people)+' × '+c.asks+' × '+c.days+' + '+fmt(c.automated)+' = '+fmt(a.demand)],['Assumed repeat asks',fmt(a.demand*c.repeats/100)],['Monthly LLM calls',fmt(a.calls)],['Agents over capacity',fmt(pressure)],['Possible overlap',pairs+' pairs'],['Cost per successful task',cost(a)]];
  el('bill').innerHTML='<p>'+bill[0][0]+'</p><strong class="f-value">'+bill[0][1]+'</strong>'+lines(bill.slice(1));
  const teams=[...new Set(rows.map(r=>r.team))].map(t=>[t,rows.filter(r=>r.team===t).reduce((n,r)=>n+r.cost,0)]).sort((x,y)=>y[1]-x[1]);
  el('chart').innerHTML='<h4>Monthly cost by team</h4>'+teams.map(([team,value])=>line(team,cash(value))+'<div class="f-track"><div style="width:'+100*value/(teams[0][1]||1)+'%"></div></div>').join('')+'<small>Excludes shared overhead. Bars scale to the largest team.</small>';
@@ -57,7 +57,7 @@ function render(){
  const notes={
  balance:pressure+' agents exceed capacity. Preserve team demand and check access before moving tasks.',
  retire:rows.filter(r=>r.idle&&r.scope==='Individual').length+' eligible. '+(c.seat?'Only paid licences generate savings.':'Licences are free here, so retirement saves no money.'),
- dedupe:pairs+' candidate pairs share task, queue and reach. Only the assumed '+c.repeats+'% extra asks are removed.',
+ dedupe:pairs+' candidate pairs share task, queue and reach. Independent of pair count, the assumed '+c.repeats+'% extra asks are removed. Validate with request IDs first.',
  route:'Test '+c.shift+'% of eligible primary calls. Validate quality first. '+(c.model===2||!c.mix?'Already on Luna.':'')
  };
  for(const k in notes)el('note-'+k).textContent=notes[k];

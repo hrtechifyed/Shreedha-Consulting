@@ -29,6 +29,10 @@
 <h3>1 · Set business demand</h3>
 <label>Company profile<select id="f-industry"><option>Software</option><option>Retail</option><option>Financial services</option></select></label>
 <div id="f-core"></div>
+<details><summary>Why fewer agents may cost the same</summary>
+<p>Employee asks plus customer and automated requests set demand. The agent slider redistributes that work. Each ask plus assumed repeats generates the selected number of calls. Fewer agents can mean longer queues even when the LLM bill stays flat.</p>
+<p>For a real baseline, count unique work requests in a representative month. Divide by participating employees and operating days, or use an average across all employees including zero users. Enter external and automated requests separately, excluding work already counted as employee asks.</p>
+<p>Link each request to model calls, retries and a successful outcome. Count a repeat as avoidable only after checking that suppressing it preserves the outcome. A licence saves money only if it can be cancelled. Idle agents have no request traffic here. If calls go unserved the estimate represents the budget needed to handle all demand, not the invoiced amount.</p></details>
 <details><summary>Model, tokens &amp; workload</summary>
 <label>Primary LLM<select id="f-model"><option>GPT-6.2 Sol</option><option>GPT-6.1 Terra</option><option>GPT-6 Luna</option></select></label>
 <div id="f-work"></div></details>
@@ -58,7 +62,7 @@
 <li><a href="https://developers.openai.com/api/docs/pricing/">OpenAI standard short-context pricing</a>, reference snapshot 30 Dec 2026. Rates below are per million uncached tokens, input then output. Verify current terms before budgeting.</li></ol>
 <div id="f-prices"></div>
 <p>Calls × (input tokens × input rate + output tokens × output rate) ÷ 1,000,000, weighted by model share. Add agent subscriptions and shared infrastructure once. This estimates API consumption, not physical GPU hours. Excludes cache discounts, taxes, negotiated rates and unentered fees. Reconcile against invoices using <a href="https://focus.finops.org/docs/specification/v1-4/columns/cost-and-usage/billed-cost/">FOCUS BilledCost</a>.</p>
-<p><a href="https://www.finops.org/framework/capabilities/unit-economics/">FinOps unit economics</a> informs cost per successful task. Employees × asks × working days gives monthly demand. Profiles weight Support, Finance, People, Engineering and Operations respectively at 2/1/1/4/2, 4/1/1/1/3 or 1/4/1/2/2. Active agents receive a repeating 1×, 2× or 3× load factor. Idle agents receive no work. Each paired agent adds the assumed repeat share. The bill prices all requested calls. Excess requests above individual capacity reduce on-time completions conservatively before the success rate is applied.</p>
+<p><a href="https://www.finops.org/framework/capabilities/unit-economics/">FinOps unit economics</a> informs cost per successful task. Employees × asks × working days plus customer and system requests gives monthly demand. Profiles weight Support, Finance, People, Engineering and Operations respectively at 2/1/1/4/2, 4/1/1/1/3 or 1/4/1/2/2. Active agents receive a repeating 1×, 2× or 3× load factor. Idle agents receive no work. Repeat requests are a separate percentage of business asks, independent of agent count or similar capabilities. The bill prices all requested calls. Excess requests above individual capacity reduce on-time completions conservatively before the success rate is applied.</p>
 <p>All ownership patterns, demand weights, repeated work, capacity and success rates are invented for learning. No industry benchmarks or guaranteed savings. Review data access, quality and fallback coverage before changing assignments. Model switches assume equal quality until evaluated. The case studies below retain their separate fixed planning rate.</p></details>
 </div>
 <h3>How to simulate</h3><p>Optional case study · Shreedha Consulting</p>

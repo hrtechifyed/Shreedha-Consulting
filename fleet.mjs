@@ -1,7 +1,7 @@
 // Scenario inputs, never customer measurements. Rates are USD per million uncached tokens.
 export const rates = [[2,10],[1,5],[0.1,0.5]];
 export const defaults = {
-  people:5000, agents:1000, managed:30, asks:20, days:22, calls:1,
+  automated:0, people:5000, agents:1000, managed:30, asks:20, days:22, calls:1,
   input:3000, output:1000, mix:50, model:0, fx:90, budget:2500000,
   seat:0, fixed:0, migration:0, capacity:160, success:90, industry:0,
   dormant:10, repeats:5, shift:25
@@ -37,7 +37,7 @@ export function simulate(c, plan={}){
     }else if(!idle) groups.set(key,a);
     rows.push(a);
   }
-  const demand=c.people*c.asks*c.days;
+  const demand=c.people*c.asks*c.days+c.automated;
   const pool=rows.filter(a=>a.weight);
   const volume=pool.length?demand:0;
   const [hi,lo]=[rates[c.model],rates[2]];
@@ -48,7 +48,7 @@ export function simulate(c, plan={}){
     const jobs=weight?volume*a.weight/weight:0;
     // Rebalance within a department, preserving its demand.
     a.jobs=jobs;
-    a.repeat=a.peer?jobs*c.repeats/100:0;
+    a.repeat=jobs*c.repeats/100;
   }
   const totals=new Map();
   for(const a of pool){

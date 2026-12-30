@@ -35,3 +35,16 @@ test('balancing preserves the full call volume and FX only changes display',()=>
  near(a.calls,b.calls);near(a.total,b.total);
  assert.ok(b.excess<=a.excess);
 });
+test('agent count alone does not change requested compute even with repeat work',()=>{
+ const a=simulate(c),b=simulate({...c,agents:500});
+ near(a.calls,2310000);near(a.total,19404);
+ near(b.calls,a.calls);near(b.total,a.total);
+ assert.ok(b.completed<a.completed);
+ const paid={...c,seat:5};
+ const before=simulate(paid),after=simulate(paid,{retire:true});
+ near(before.total-after.total,after.retired*5);near(before.calls,after.calls);
+});
+test('automated requests are independent of staffing',()=>{
+ const input={...c,asks:0,automated:800000};
+ near(simulate(input).demand,800000);near(simulate({...input,people:200}).calls,840000);
+});
