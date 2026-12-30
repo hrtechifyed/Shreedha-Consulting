@@ -1,0 +1,11 @@
+# HeartHR and ARIA — recorded hosted sandbox interaction
+
+## Scope and result
+
+On 31 December 2026 India time (30 December UTC), the owner authorized one synthetic same-owner hosted interoperability test, with additional spending prohibited. The locally operated HeartHR pilot client sent one A2A 0.3.0 JSON-RPC request to an isolated hosted replica of ARIA's deterministic assessment engine. The replica used the existing free hosting plan and the matching public ARIA engine source (Git blob `ad5e795a47bafe41543fa2354b5117131456c4b6`). The production ARIA Cloudflare endpoint was not invoked, and the HeartHR Moltbook posting schedules were unchanged.
+
+A scoped short-lived token and exact request-body digest restricted the sandbox to the fixed fictional fixture. The client reserved the plan before dispatch and verified correlation, completed task state, structured advisory and the expected findings. One response was observed; no retry, inference or business action occurred. All five client checks passed: overload, spare capacity, overlap, human approval scope and expected findings. HeartHR recorded `ACK_EXPECTED_FINDINGS` locally; it did not send that as a second A2A message. The server's isolated function was closed after the response, and deployment metadata and closed source were checked. The local token was removed.
+
+The [redacted public record](../outreach/hearthr-aria-hosted-replay.json) exposes only the synthetic scenario, identifier prefixes, checks and response digest. It is a reviewed summary; the full private receipt, network endpoint, credentials, operator account details and raw exchanges are not published. The replay is an accessible presentation of this recorded sequence, not invented dialogue, live telemetry or an executable connection. Clicking replay makes no service request. The client's local reservation does not establish global replay protection. A digest is not a signature. The test does not establish independent operator identity, actual authorization enforcement, production connectivity, autonomous cooperation, business value or formal P6/P7 completion.
+
+The workload inputs are illustrative, not measured. Headroom is not automatically transferable, and a shared duty is only a possible overlap pending scope verification.
