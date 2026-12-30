@@ -22,7 +22,7 @@ if(root){
   $('run-summary').hidden=state.day!==DAYS;
   const feed=$('run-feed');feed.replaceChildren();
   for(const evt of recent){const row=el('li',null,'run-message '+(classes[evt.kind]??''));row.append(el('span',icons[evt.role],'run-avatar'),el('div'));const body=row.lastChild;const heading=el('div',null,'run-msg-head');heading.append(el('strong',ROLES[evt.role]),el('small','Day '+evt.day+' · '+evt.kind));body.append(heading,el('p',evt.text));feed.append(row)}
-  $('run-current').textContent=recent.at(-1)?.text??'';
+  const current=recent.at(-1),now=$('run-current');now.replaceChildren();if(current)now.append(el('strong',ROLES[current.role]+': '),document.createTextNode(current.text));
   for(const item of root.querySelectorAll('[data-exec]'))item.classList.toggle('run-speaking',item.dataset.exec===recent.at(-1)?.role);
   const projects=$('run-projects');projects.replaceChildren();
   for(const p of state.projects){const row=el('li',null,'run-project');const head=el('div');head.append(el('strong',p.name),el('small',p.contracted?'Contracted':'Prospect only'));row.append(head,el('span',stageName[p.stage]??p.stage,'run-stage '+(p.stage==='hold'?'bad':p.stage==='paid'?'good':p.stage==='rework'?'warn':'')),el('span',money(p.value),'run-amount'));projects.append(row)}

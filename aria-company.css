@@ -24,3 +24,5 @@
 @media(prefers-reduced-motion:reduce){.run-message{animation:none!important}}
 
 .run-aria{border:2px solid #163451;background:#fff2a1;border-radius:12px;padding:10px 13px;margin:12px 0}.run-aria header{font-weight:900}.run-aria p{margin:3px 0!important}.run-message.run-insight{background:#fff2a1;border-color:#163451}.run-aria small{font-size:.8rem;font-weight:750}.run-summary{border:2px solid #187d72;background:#fff;padding:12px;border-radius:12px;margin:12px 0}.run-summary ul{margin:6px 0!important;padding-left:20px}.run-summary[hidden]{display:none!important}
+
+body.aria-cosmic .anc-page .anc-section.run-company{padding:clamp(12px,2.2vw,28px)!important}.run-now{border:1px solid #187d72;border-radius:10px;background:#fff;padding:8px 10px;margin:8px 0!important;font-size:.88rem;line-height:1.4;min-height:46px;overflow-wrap:anywhere}.run-now strong{font-weight:900}
