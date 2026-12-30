@@ -19,3 +19,20 @@
   status.hidden = false;
   choose(null);
 })();
+// Reveal old secondary sections for direct links and #snapshot/#chairman deep links.
+(() => {
+  function reveal(hash, scroll) {
+    if (!hash || !hash.startsWith('#')) return;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+    if (!target) return;
+    let opened=false;
+    for (let node=target.parentElement;node;node=node.parentElement) {
+      if(node.matches('details.anc-secondary-details')&&!node.open){node.open=true;opened=true;}
+    }
+    if(opened&&scroll)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  document.addEventListener('click',event=>{const link=event.target.closest?.('a[href^="#"]');if(link)reveal(link.getAttribute('href'),false);});
+  window.addEventListener('hashchange',()=>reveal(location.hash,true));
+  reveal(location.hash,true);
+})();

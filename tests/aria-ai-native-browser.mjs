@@ -20,7 +20,11 @@ try{
    assert.equal(await topShortcut.getAttribute('href'),'ai-native-company.html#how-to-simulate');
    if(width===320){await topShortcut.click();assert.match(p.url(),/ai-native-company.html#how-to-simulate$/);}
    else await homeLink.click();
-   await p.locator('#anc-choices').waitFor();
+   await p.locator('#corp-roles').waitFor();
+   for(const id of ['snapshot','story','growth','chairman'])assert.equal(await p.locator('#anc-detail-'+id).getAttribute('open'),null);
+   await p.locator('#anc-detail-snapshot > summary').click();
+   await p.locator('#anc-detail-story > summary').click();
+   await p.locator('#anc-detail-growth > summary').click();
    assert.equal(await p.locator('h1').innerText(),'The AI-Native Company Experiment');
    assert.equal(await p.locator('.anc-chapters article').count(),6);
    assert.match(await p.locator('#snapshot').innerText(),/\$3,056\s*₹2.75L/);
@@ -30,11 +34,12 @@ try{
    assert.match(p.url(),/#how-to-simulate$/);
    const how=p.locator('#how-to-simulate');
    assert.equal(await how.getByRole('heading',{name:'How to simulate'}).isVisible(),true);
-   assert.equal(await how.getByRole('heading',{name:'Simulate your own company'}).isVisible(),true);
-   assert.equal(await how.getByRole('link',{name:'Assess my team',exact:true}).getAttribute('href'),'enterprise-workflow.html?mode=team');
-   assert.equal(await how.getByRole('link',{name:'Compare operating models',exact:true}).getAttribute('href'),'strategy.html');
-   assert.equal(await how.getByRole('link',{name:'Test my agent (optional)',exact:true}).getAttribute('href'),'enterprise-workflow.html?mode=connect#ew-connect');
-   await how.getByRole('link',{name:'Try the Chairman case',exact:true}).click();assert.match(p.url(),/#chairman$/);
+   const own=p.locator('#anc-own-company');assert.equal(await own.getAttribute('open'),null);await own.locator('summary').click();
+   assert.equal(await own.getByRole('heading',{name:'Own-company tools'}).isVisible(),true);
+   assert.equal(await own.getByRole('link',{name:'Assess my team',exact:true}).getAttribute('href'),'enterprise-workflow.html?mode=team');
+   assert.equal(await own.getByRole('link',{name:'Compare operating models',exact:true}).getAttribute('href'),'strategy.html');
+   assert.equal(await own.getByRole('link',{name:'Test my agent (optional)',exact:true}).getAttribute('href'),'enterprise-workflow.html?mode=connect#ew-connect');
+   await p.locator('#corp-more').getByRole('link',{name:'Try the Chairman case',exact:true}).click();assert.match(p.url(),/#chairman$/);await p.locator('#anc-choices').waitFor();assert.notEqual(await p.locator('#anc-detail-chairman').getAttribute('open'),null);
    assert.equal(await p.locator('#anc-results article:visible').count(),0);
    for(const id of ['approve','conditional','rescope','reject']){
     const button=p.locator('[data-decision="'+id+'"]');
