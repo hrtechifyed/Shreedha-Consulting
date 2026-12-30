@@ -108,7 +108,7 @@ test('leader journey keeps evidence before economics and custom assessment',()=>
  assert.ok(home.indexOf('id="leader-evidence"')<home.indexOf('id="leader-value"'));
  assert.ok(home.indexOf('id="leader-value"')<home.indexOf('id="leader-assess"'));
  for(const page of ['business-value.html','assess-agents.html','aria-explore.html','collaborate.html'])assert.ok(existsSync(page));
- assert.match(nav,/Business value/);assert.match(nav,/Assess/);assert.match(nav,/Explore ARIA/);
+ assert.match(nav,/business-value\.html/);assert.match(nav,/enterprise-workflow\.html/);assert.match(nav,/aria-explore\.html/);
  assert.match(home,/Gartner, June 2025 · forecast, not observed/);
  assert.match(a,/Step 1 — Add agents/);assert.match(a,/Step 2 — Check your answers/);assert.match(a,/Step 3 — Your AI team results/);assert.match(a,/does not infer facts/);
  for(const p of ['aria-leader-assessment.mjs','aria-roi-ui.mjs','aria-roi.mjs']){execFileSync(process.execPath,['--check',p]);assert.doesNotMatch(read(p),/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage/)}

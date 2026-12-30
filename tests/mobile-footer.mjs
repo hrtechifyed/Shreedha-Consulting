@@ -13,7 +13,7 @@ try {
 // Mobile browser mode is important: desktop viewport tests can hide a zoom-out
 // caused by an oversized intrinsic image. WebKit covers the iOS rendering engine.
 for (const engine of [chromium, webkit]) {
-  const browser = await engine.launch({headless:true});
+  const browser = await engine.launch({headless:true,...(engine===webkit&&process.env.ARIA_WEBKIT_WPE?{executablePath:process.env.ARIA_WEBKIT_WPE}:{})});
   try {
     for (const width of [320, 375, 390, 430]) {
       const page = await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,reducedMotion:'reduce'});

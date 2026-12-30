@@ -18,6 +18,7 @@ on:
       - "aria-founder-guide*"
       - "assets/aria-founder-connect-guide.mp4"
       - "tests/aria-founder-guide-browser.mjs"
+      - "tests/aria-simple-journey-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -50,6 +51,7 @@ on:
       - "aria-founder-guide*"
       - "assets/aria-founder-connect-guide.mp4"
       - "tests/aria-founder-guide-browser.mjs"
+      - "tests/aria-simple-journey-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -116,3 +118,5 @@ jobs:
         run: node tests/aria-founder-connect-browser.mjs
       - name: Verify founder guide video, auto rotation, manual swipe and playback pause
         run: node tests/aria-founder-guide-browser.mjs
+      - name: Verify first-time sample, own-team and test-agent journeys
+        run: node tests/aria-simple-journey-browser.mjs
