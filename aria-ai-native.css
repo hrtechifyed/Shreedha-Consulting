@@ -55,3 +55,22 @@ body.aria-cosmic .anc-portfolio{background:#fff!important;border:1px solid #278c
 @media(max-width:850px){.anc-metrics,.anc-roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.anc-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){body.aria-cosmic .anc-page{padding:14px}body.aria-cosmic .anc-hero,body.aria-cosmic #ai-native-intro{grid-template-columns:minmax(0,1fr)}.anc-hero-art svg{max-width:220px}.anc-chapters,#anc-choices{grid-template-columns:1fr}.anc-actions .anc-action{width:100%}.anc-roadmap li:last-child{grid-column:1/-1}.anc-section{scroll-margin-top:94px}}
 @media(prefers-reduced-motion:reduce){.anc-page *,#ai-native-intro *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* The founder target is USD-denominated; retain the exact INR ledger alongside. */
+body.aria-cosmic .anc-page .anc-usd{display:block;font-size:clamp(21px,2.8vw,34px);line-height:1.12;letter-spacing:-.035em;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+body.aria-cosmic .anc-page .anc-inr{display:block;font-size:14px;line-height:1.4;margin-top:5px;letter-spacing:0;font-weight:720;overflow-wrap:anywhere}
+body.aria-cosmic .anc-page .anc-money-inr{font-size:.9em;white-space:normal;font-weight:inherit}
+body.aria-cosmic .anc-page .anc-roadmap strong{font-size:clamp(19px,2.3vw,30px);font-variant-numeric:tabular-nums;overflow-wrap:normal}
+body.aria-cosmic .anc-page .anc-roadmap .anc-inr{margin-top:0}
+body.aria-cosmic .anc-page .anc-portfolio dd{text-align:right;white-space:normal;flex-shrink:0}
+body.aria-cosmic .anc-page .anc-portfolio dd .anc-usd{font-size:clamp(18px,2vw,23px)}
+body.aria-cosmic .anc-page .anc-portfolio dd .anc-inr{font-size:13px}
+body.aria-cosmic .anc-page .anc-how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+body.aria-cosmic .anc-page .anc-how-grid article{background:#fff!important;border:1px solid #278c81;border-radius:16px;padding:clamp(15px,2.5vw,25px);min-width:0}
+.anc-how-grid ol{padding-left:23px;margin:8px 0 18px}
+.anc-how-grid li{margin:9px 0}
+.anc-how-grid article>.anc-action{margin:5px 8px 5px 0}
+.anc-how-grid article .anc-actions{margin-top:12px}
+body.aria-cosmic .anc-page .anc-textlink{color:#163451!important;text-decoration:underline;font-weight:700}
+@media(max-width:680px){body.aria-cosmic .anc-page .anc-how-grid{grid-template-columns:minmax(0,1fr)}.anc-how-grid article>.anc-action{width:100%;margin-right:0}}
+@media(max-width:360px){body.aria-cosmic .anc-page .anc-usd{font-size:19px}body.aria-cosmic .anc-page .anc-roadmap strong{font-size:18px}}

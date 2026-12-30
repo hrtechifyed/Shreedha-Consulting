@@ -10,7 +10,7 @@ try{
  try{for(const width of [320,390,768,1440]){
   const p=await b.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await localOnly(p,site.origin);
   try{
-   await p.goto(site.origin+'/index.html');await p.locator('#aria-global-nav').waitFor();
+   await p.goto(site.origin+'/index.html',{waitUntil:'domcontentloaded'});await p.locator('#aria-global-nav').waitFor();
    const homeLink=p.getByRole('link',{name:'Explore the company experiment',exact:true});
    assert.equal(await homeLink.isVisible(),true);
    assert.ok(await ratio(homeLink)>=4.5,'home CTA contrast');
@@ -18,9 +18,18 @@ try{
    await homeLink.click();await p.locator('#anc-choices').waitFor();
    assert.equal(await p.locator('h1').innerText(),'The AI-Native Company Experiment');
    assert.equal(await p.locator('.anc-chapters article').count(),6);
-   assert.match(await p.locator('#snapshot').innerText(),/₹2.75L/);
-   assert.match(await p.locator('#snapshot').innerText(),/₹5.32L/);
-   assert.match(await p.locator('#growth').innerText(),/₹9Cr \/ \$1M/);
+   assert.match(await p.locator('#snapshot').innerText(),/\$3,056\s*₹2.75L/);
+   assert.match(await p.locator('#snapshot').innerText(),/\$5,911\s*₹5.32L/);
+   assert.match(await p.locator('#growth').innerText(),/\$1,000,000\s*₹9Cr/);
+   const start=p.getByRole('link',{name:'Start simulation',exact:true});await start.click();
+   assert.match(p.url(),/#how-to-simulate$/);
+   const how=p.locator('#how-to-simulate');
+   assert.equal(await how.getByRole('heading',{name:'How to simulate'}).isVisible(),true);
+   assert.equal(await how.getByRole('heading',{name:'Simulate your own company'}).isVisible(),true);
+   assert.equal(await how.getByRole('link',{name:'Assess my team',exact:true}).getAttribute('href'),'enterprise-workflow.html?mode=team');
+   assert.equal(await how.getByRole('link',{name:'Compare operating models',exact:true}).getAttribute('href'),'strategy.html');
+   assert.equal(await how.getByRole('link',{name:'Test my agent (optional)',exact:true}).getAttribute('href'),'enterprise-workflow.html?mode=connect#ew-connect');
+   await how.getByRole('link',{name:'Try the Chairman case',exact:true}).click();assert.match(p.url(),/#chairman$/);
    assert.equal(await p.locator('#anc-results article:visible').count(),0);
    for(const id of ['approve','conditional','rescope','reject']){
     const button=p.locator('[data-decision="'+id+'"]');
@@ -36,7 +45,7 @@ try{
    await p.getByRole('button',{name:'Reset decision'}).click();
    assert.equal(await p.locator('#anc-results article:visible').count(),0);
    assert.equal(await p.locator('[data-decision=approve]').evaluate(el=>el===document.activeElement),true);
-   await p.getByText('Explore the proposed ₹47.25L pipeline',{exact:true}).click();
+   await p.getByText('Explore the proposed $52,500 (₹47.25L) pipeline',{exact:true}).click();
    assert.equal(await p.locator('.anc-portfolio dd').count(),8);
    assert.equal(await p.locator('.anc-portfolio [hidden]').count(),0);
    assert.ok(await ratio(p.locator('.anc-portfolio dt').first())>=4.5,'portfolio contrast');
@@ -44,9 +53,14 @@ try{
    assert.ok(await ratio(p.locator('.anc-metrics dd').first())>=4.5,'metric contrast');
    assert.ok(await ratio(p.locator('.anc-roadmap li:last-child small'))>=4.5,'target milestone contrast');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'no document overflow');
+   const financial=await p.locator('.anc-usd:visible,.anc-roadmap strong:visible').evaluateAll(els=>els.map(el=>({amount:el.textContent,clipped:el.scrollWidth>el.clientWidth+2,within:el.getBoundingClientRect().right<=innerWidth+2})));
+   assert.ok(financial.length>=20,'all dashboard, case, portfolio and growth metrics');
+   for(const metric of financial){assert.ok(!metric.clipped && metric.within,'unclipped metric '+metric.amount)}
+   assert.ok(await ratio(p.locator('.anc-metrics dd .anc-inr').first())>=4.5,'secondary INR contrast');
+   assert.ok(await ratio(how.locator('li').first())>=4.5,'guided instruction contrast');
    assert.equal(await p.locator('footer .aria-footer-hrtechify-logo').count(),1);
    await p.reload();await p.locator('#anc-choices').waitFor();assert.equal(await p.locator('#anc-results article:visible').count(),0);
-   await p.goto(site.origin+'/aria-explore.html');assert.equal(await p.getByRole('link',{name:'Explore the AI-Native Company Experiment',exact:true}).isVisible(),true);
+   await p.goto(site.origin+'/aria-explore.html',{waitUntil:'domcontentloaded'});assert.equal(await p.getByRole('link',{name:'Explore the AI-Native Company Experiment',exact:true}).isVisible(),true);
    console.log('PASS AI-native company founder story',engine.name(),width);n++;
   }finally{await p.close()}
  }}finally{await b.close()}
