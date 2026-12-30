@@ -80,3 +80,4 @@ $('ew-scenario').addEventListener('submit',e=>{e.preventDefault();try{if(!confir
 $('ew-copy').addEventListener('click',async()=>{if(!report)return;try{await navigator.clipboard.writeText($('ew-report-output').innerText);$('ew-export-status').textContent='Copied brief.'}catch{$('ew-export-status').textContent='Select the brief text manually to copy.'}});
 $('ew-export').addEventListener('click',()=>{if(!report)return;const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=make('a');a.href=url;a.download=rFilename(report);a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('ew-export-status').textContent='Evidence JSON prepared. Contains supplied role-level inputs and model results; no credentials or endpoint.'});
 load([blank(),blank()]);
+$('ew-register').removeAttribute('inert');$('ew-register').setAttribute('aria-busy','false');$('ew-loading').hidden=true;
