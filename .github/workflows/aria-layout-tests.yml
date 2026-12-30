@@ -21,6 +21,7 @@ on:
       - "tests/aria-simple-journey-browser.mjs"
       - "aria-ai-native*"
       - "tests/aria-ai-native-browser.mjs"
+      - "tests/aria-simulation-nav-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -56,6 +57,7 @@ on:
       - "tests/aria-simple-journey-browser.mjs"
       - "aria-ai-native*"
       - "tests/aria-ai-native-browser.mjs"
+      - "tests/aria-simulation-nav-browser.mjs"
       - "tests/local-site-server.mjs"
       - "aria-leader.css"
       - "aria-leader-assessment.mjs"
@@ -127,3 +129,6 @@ jobs:
 
       - name: Verify AI-native company founder experience
         run: node tests/aria-ai-native-browser.mjs
+
+      - name: Verify Simulation-first shared navigation
+        run: node tests/aria-simulation-nav-browser.mjs
