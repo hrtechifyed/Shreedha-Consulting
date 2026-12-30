@@ -11,7 +11,7 @@
 <ol class="ew-steps" aria-label="Workflow progress"><li aria-current="step">1 · Connect & register</li><li>2 · Review</li><li>3 · Decide</li><li>4 · Report</li></ol>
 <div class="ew-notice">Private to this page: entries are in memory, not uploaded or persisted. Reloading clears the case. This is advisory decision support, not production authorization.</div>
 <p id="ew-error" class="ew-error" role="alert"></p>
-<section id="ew-register">
+<p id="ew-loading" role="status">Loading the local workspace…</p><section id="ew-register" inert aria-busy="true">
 <h2 tabindex="-1">1. Connect and register agents</h2>
 <div class="leader-actions"><button type="button" id="ew-example" class="leader-action secondary">Load example</button><button type="button" id="ew-clear" class="leader-action secondary">Start fresh</button></div>
 <div class="ew-panel" id="ew-connect"><h3>Connect & test your own agent</h3><p>Use your authorized A2A 0.3.0 JSON-RPC sandbox with tools disabled. ARIA prepares one test file; you run it in your environment. The website never sends requests to the agent or receives credentials.</p>
