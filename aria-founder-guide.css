@@ -1,0 +1,35 @@
+/* Founder tutorial carousel. Uses the existing ARIA light palette. */
+body.aria-cosmic #founder-guide{max-width:1160px;margin:24px auto 38px;width:min(1160px,calc(100% - 44px));padding:0;color:#173451}
+#founder-guide .fg-kicker{font-size:12px;letter-spacing:.11em;font-weight:800;color:#12626a!important;text-transform:uppercase}
+#founder-guide h2{font-size:clamp(24px,3.4vw,40px);line-height:1.16;color:#173451!important;margin:4px 0 12px}
+#founder-guide .fg-intro{color:#365b71!important;max-width:780px}
+#founder-guide .fg-stage{display:grid;position:relative;touch-action:pan-y;border:1px solid #72b5b1;border-radius:22px;background:#fff;box-shadow:0 12px 35px #17345112;overflow:hidden;min-width:0}
+#founder-guide .fg-slide{grid-area:1/1;min-width:0;align-self:start;padding:clamp(14px,3vw,24px);background:#fff;color:#173451;overflow-wrap:anywhere}
+#founder-guide .fg-slide[aria-hidden="true"]{display:none!important;visibility:hidden;pointer-events:none}
+#founder-guide .fg-slide[aria-hidden="false"]{display:block;visibility:visible;animation:fg-reveal .3s ease-out}
+@keyframes fg-reveal{from{transform:translateX(12px);opacity:.45}to{transform:none;opacity:1}}
+#founder-guide .fg-slide h3{font-size:clamp(20px,3vw,30px);line-height:1.18;margin:0 0 8px;color:#173451!important}
+#founder-guide .fg-slide p,#founder-guide .fg-slide li{color:#2d4f63!important;line-height:1.55}
+#founder-guide .fg-video-wrap{position:relative;aspect-ratio:16/9;background:#143a4b;border-radius:14px;overflow:hidden;max-width:960px;margin:14px auto}
+#founder-guide video{display:block;width:100%;height:100%;object-fit:contain;background:#143a4b}
+#founder-guide .fg-steps{display:grid;gap:10px;list-style:none;margin:14px 0;padding:0;counter-reset:fg}
+#founder-guide .fg-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start;background:#e8f7f4;border:1px solid #9ecbc6;padding:12px;border-radius:12px;counter-increment:fg}
+#founder-guide .fg-steps li:before{content:counter(fg);display:grid;place-items:center;width:34px;height:34px;background:#ffd329;color:#173451;font-weight:800;border-radius:10px}
+#founder-guide .fg-command{display:block;border-radius:9px;padding:12px;background:#143a4b;color:#fff;font:clamp(12px,1.7vw,15px)/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#founder-guide .fg-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#founder-guide .fg-result article{padding:14px;background:#e8f7f4;border:1px solid #9ecbc6;border-radius:12px;min-width:0}
+#founder-guide .fg-result h4{color:#173451!important;margin:3px 0 6px;font-size:17px}
+#founder-guide .fg-result p{font-size:14px;margin:0}
+#founder-guide .fg-controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 14px}
+#founder-guide button,.fg-guide-start{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:9px 14px;border-radius:10px;border:1px solid #18495d;background:#143a4b;color:white!important;font:700 14px/1.25 system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#founder-guide .fg-dot{background:#e0f5f0;color:#173451!important;padding:8px 12px;border-color:#81b2b1}
+#founder-guide .fg-dot[aria-current="true"],#founder-guide .fg-guide-start{background:#ffd329;color:#173451!important;border-color:#a98900}
+#founder-guide .fg-status{text-align:center;color:#365b71!important;font-size:13px;min-height:22px}
+#founder-guide :is(button,a,video,summary):focus-visible{outline:3px solid #885100;outline-offset:4px}
+#founder-guide .fg-transcript{background:#fff;color:#173451!important;border:1px solid #81b2b1;padding:12px 15px;border-radius:10px;margin:12px 0}
+#founder-guide .fg-transcript summary{cursor:pointer;color:#173451!important;font-weight:750}
+#founder-guide .fg-transcript li,#founder-guide .fg-transcript p{color:#365b71!important}
+@media(max-width:640px){body.aria-cosmic #founder-guide{width:min(100% - 28px,1160px);margin:18px auto 30px}#founder-guide .fg-stage{border-radius:16px}#founder-guide .fg-result{grid-template-columns:1fr}#founder-guide .fg-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#founder-guide .fg-controls>button{width:100%;padding-inline:3px;font-size:12px;min-width:0}#founder-guide .fg-controls .fg-toggle{grid-column:1/-1}#founder-guide .fg-slide{padding:12px}#founder-guide .fg-steps li{grid-template-columns:30px minmax(0,1fr);padding:8px;font-size:14px}#founder-guide .fg-steps li:before{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){#founder-guide .fg-slide{animation:none!important}}
+
+@media(max-width:640px){#founder-guide .fg-slide p,#founder-guide .fg-slide li{font-size:14px}#founder-guide .fg-slide h3{font-size:21px}}

@@ -10,6 +10,8 @@ on:
       - 'tests/aria-roi.test.mjs'
       - 'tests/aria-enterprise-workflow.test.mjs'
       - 'tests/aria-founder-connect.test.mjs'
+      - 'tests/aria-founder-guide.test.mjs'
+      - 'assets/aria-founder-connect-guide.mp4'
       - 'tests/aria-site-regression.test.mjs'
       - 'tests/aria-workforce-contract.test.mjs'
       - 'cloudflare-worker/src/workforce.mjs'
@@ -27,4 +29,4 @@ jobs:
         with:
           node-version: '24'
       - name: Validate site assets, scripts and design consistency
-        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs tests/aria-enterprise-workflow.test.mjs tests/aria-founder-connect.test.mjs
+        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs tests/aria-enterprise-workflow.test.mjs tests/aria-founder-connect.test.mjs tests/aria-founder-guide.test.mjs
