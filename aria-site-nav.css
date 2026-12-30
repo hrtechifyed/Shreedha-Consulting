@@ -188,3 +188,11 @@ body.aria-global-enabled .aria-tool-orientation{position:static!important;width:
 .aria-tool-orientation span{font-size:13px;color:#365b71!important}
 body.aria-global-enabled .aria-tool-orientation a{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;background:#ffd329;color:#173451!important;border-radius:8px;font-weight:700;text-decoration:none}
 @media(max-width:640px){.aria-unified-footer-links{gap:0 5px}.aria-unified-footer-links a{font-size:12px;padding:4px 6px}.aria-tool-orientation{align-items:flex-start}.aria-tool-orientation a{width:100%;justify-content:center}}
+
+/* Simulation first: one direct destination, distinct emphasis, no additional dock slot. */
+#aria-global-nav .aria-simulation-link:not([aria-current]),.aria-mobile-bottom-dock .aria-simulation-link:not([aria-current]){background:#e0f5f0!important;border:1px solid #16838c;color:#173c53!important;font-weight:850}
+#aria-global-nav .aria-simulation-link[aria-current],.aria-mobile-bottom-dock .aria-simulation-link[aria-current]{background:#ffd329!important;border:1px solid #a36c00;color:#173c53!important;font-weight:850}
+#aria-global-nav .aria-contact-panel>.aria-simulation-link{min-height:44px;margin-bottom:2px}
+#aria-global-nav .aria-simulation-link:hover,.aria-mobile-bottom-dock .aria-simulation-link:hover{background:#fff2aa!important}
+#aria-global-nav .aria-simulation-link:focus-visible,.aria-mobile-bottom-dock .aria-simulation-link:focus-visible{outline:3px solid #9b3700;outline-offset:2px}
+@media(min-width:861px) and (max-width:1020px){#aria-global-nav .aria-nav-inner{gap:12px;width:calc(100% - 24px)}#aria-global-nav .aria-global-links{gap:2px}#aria-global-nav .aria-global-link{padding:10px 9px;font-size:13px}#aria-global-nav .aria-global-brandcopy{font-size:18px}#aria-global-nav .aria-global-brandcopy small{font-size:10px}#aria-global-nav .aria-contact-menu>summary{padding:9px 13px}}
