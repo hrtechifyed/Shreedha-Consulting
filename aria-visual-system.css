@@ -92,3 +92,51 @@ body.aria-cosmic[data-page] .corp-shell button.corp-role[aria-pressed=true],
 body.aria-cosmic[data-page] .corp-shell button.corp-option[data-selected=true],
 body.aria-cosmic[data-page] .anc-page #anc-choices button[aria-pressed=true]{background:#e1e8ff!important;color:var(--aria-v-ink)!important;border-color:var(--aria-v-accent)!important;box-shadow:inset 0 0 0 1px var(--aria-v-accent)!important}
 body.aria-cosmic[data-page] #fleet :is(button,.f-actions a):not(:disabled){background:var(--aria-v-accent)!important;color:#fff!important;border-color:var(--aria-v-accent)!important}
+/* Editorial consistency: a strong title, quiet spacing and one product identity on every page. */
+body.aria-cosmic[data-page] main .aria-cosmic-intro{display:none!important}
+body.aria-cosmic[data-page]:not([data-page="index"]) main h1{font-size:clamp(30px,4vw,52px)!important;line-height:1.1!important;letter-spacing:-.04em!important;font-weight:780!important}
+body.aria-cosmic[data-page] main :is(.leader-kicker,.anc-kicker,.eyebrow,.wi-kicker,.aria4-kicker){letter-spacing:.075em;font-weight:800}
+body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{background:radial-gradient(ellipse at 92% 0%,#dce5ff 0%,transparent 57%),linear-gradient(120deg,#f7f9ff,#f3f5fc)!important;border-bottom:1px solid #d5ddf0}
+body.aria-cosmic[data-page="index"] .founder-case{border-top:4px solid var(--aria-v-accent)!important;box-shadow:0 12px 32px #17274411}
+body.aria-cosmic[data-page="index"] .founder-direct{font-size:13px;line-height:1.45;margin:4px 0!important;color:var(--aria-v-muted)!important}
+body.aria-cosmic[data-page="index"] .founder-direct a{color:var(--aria-v-accent)!important;font-weight:800}
+body.aria-cosmic[data-page="enterprise-workflow"] .ew-notice{background:#e9efff!important;border-color:#bac7ec!important;color:var(--aria-v-ink)!important}
+body.aria-cosmic[data-page="enterprise-workflow"] .ew-choice-card .leader-action{background:var(--aria-v-accent)!important;color:white!important;border-color:var(--aria-v-accent)!important}
+body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .an-card{border:1px solid var(--aria-v-border)!important}
+body.aria-cosmic[data-page="aria-explore"] .leader-grid:not(.four) .leader-card h3{min-height:2.4em;line-height:1.2}
+body.aria-cosmic[data-page="aria-explore"] .leader-grid:not(.four) .leader-card .leader-action{width:100%;text-align:center;justify-content:center}
+@media(max-width:600px){body.aria-cosmic[data-page="aria-explore"] .leader-grid:not(.four) .leader-card h3{min-height:0}}
+/* A short, optional six-chapter journey with direct routes at every step. */
+body.aria-cosmic[data-page] main .aria-story-rail{display:block!important;width:100%;box-sizing:border-box;max-width:1360px;margin:0 auto 18px!important;padding:14px 16px!important;background:#fff;border:1px solid #c3cde6;border-radius:14px;box-shadow:0 3px 12px #17274408}
+body.aria-cosmic[data-page="index"] main .aria-story-rail{width:calc(100% - 64px);max-width:1336px;margin:24px auto 0!important}
+body.aria-cosmic[data-page] main .aria-story-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;list-style:none;margin:0!important;padding:0!important}
+body.aria-cosmic[data-page] .aria-story-track li{margin:0!important;padding:0!important;min-width:0}
+body.aria-cosmic[data-page] .aria-story-node{display:flex;align-items:center;gap:8px;min-height:48px;min-width:0;justify-content:center;padding:6px!important;font-size:13px;font-weight:750;line-height:1.2;text-decoration:none!important;border-radius:9px;border:1px solid #d6dff5;color:#223755!important;background:#f5f7fd}
+body.aria-cosmic[data-page] .aria-story-node[aria-current=step]{border-color:#254ac2;background:#e0e8ff;color:#203d9b!important;box-shadow:inset 0 -2px #254ac2}
+body.aria-cosmic[data-page] .aria-story-node.aria-story-earlier{background:#edf1ff}
+body.aria-cosmic[data-page] .aria-story-number{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;background:#e0e8ff;color:#203d9b!important;border-radius:50%;font-size:11px;font-weight:850}
+body.aria-cosmic[data-page] .aria-story-node[aria-current=step] .aria-story-number{background:#254ac2;color:#fff!important}
+body.aria-cosmic[data-page] .aria-story-context{display:flex;align-items:baseline;gap:12px;margin-top:12px;min-width:0}
+body.aria-cosmic[data-page] .aria-story-stage-title{font-size:14px;color:#203d9b!important;font-weight:800}
+body.aria-cosmic[data-page] .aria-story-stage-detail{font-size:13px!important;line-height:1.4;margin:0!important;color:#43546f!important;flex:1}
+body.aria-cosmic[data-page] .aria-story-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:5px 24px;align-items:center;border:1px solid #a9b9ec;border-radius:14px;padding:20px;margin:24px 0!important;background:linear-gradient(115deg,#e9efff,#f8faff);color:var(--aria-v-ink)}
+body.aria-cosmic[data-page] .aria-story-next-kicker{grid-column:1;font-size:11px;font-weight:850;letter-spacing:.08em;color:#203d9b!important;margin:0!important}
+body.aria-cosmic[data-page] .aria-story-next-title{grid-column:1;font-size:23px!important;line-height:1.2;margin:0!important;color:#172744!important}
+body.aria-cosmic[data-page] .aria-story-next-copy{grid-column:1;font-size:14px!important;line-height:1.5;margin:5px 0 0!important;color:#43546f!important}
+body.aria-cosmic[data-page] .aria-story-next-actions{grid-column:2;grid-row:1/4;display:grid;gap:8px}
+body.aria-cosmic[data-page] .aria-story-next-actions>a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:9px 13px!important;text-decoration:none!important;font-weight:800;font-size:14px;line-height:1.3;border-radius:9px}
+body.aria-cosmic[data-page] .aria-story-primary{background:#254ac2!important;color:#fff!important;border:1px solid #254ac2!important}
+body.aria-cosmic[data-page] .aria-story-secondary{background:white!important;color:#203d9b!important;border:1px solid #b9c8f1!important}
+body.aria-cosmic[data-page] .aria-story-chapter-lead{font-size:12px!important;font-weight:800;color:#203d9b!important;margin:0 0 12px!important;letter-spacing:.03em}
+@media(max-width:760px){
+ body.aria-cosmic[data-page] .aria-story-node{min-height:44px;padding:4px!important;gap:2px}
+ body.aria-cosmic[data-page] .aria-story-node-label{font-size:10px}
+ body.aria-cosmic[data-page] .aria-story-number{width:23px;height:23px;flex-basis:23px;font-size:10px}
+ body.aria-cosmic[data-page] main .aria-story-rail{padding:10px!important}
+ body.aria-cosmic[data-page] .aria-story-context{display:grid;gap:5px}
+ body.aria-cosmic[data-page] .aria-story-next{grid-template-columns:1fr;gap:8px;padding:16px}
+ body.aria-cosmic[data-page] .aria-story-next-actions{grid-column:1;grid-row:auto}
+ body.aria-cosmic[data-page="index"] main .aria-story-rail{width:calc(100% - 32px)}
+}
+@media(max-width:550px){body.aria-cosmic[data-page] .aria-story-node{flex-direction:column}.aria-story-node-label{white-space:nowrap}body.aria-cosmic[data-page] main .aria-story-track{gap:3px}}
+@media(max-width:350px){body.aria-cosmic[data-page] .aria-story-node-label{font-size:9px}}
