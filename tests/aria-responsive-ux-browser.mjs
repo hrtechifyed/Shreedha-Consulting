@@ -4,6 +4,7 @@ import {startSite,localOnly} from './local-site-server.mjs';
 const site=await startSite(process.cwd());
 const pages=['index.html','studio.html','transparency.html','founder-command-centre.html','workforce-assessment.html','mission-control.html','workspace.html','explore.html','technology-explained.html','agent-network.html','agent-access.html','operations.html','pilot.html'];
 const widths=[390,1024,1440,1920];let passed=0;
+const assertLightCardInk=async (loc)=>{const colors=await loc.evaluateAll(els=>els.map(el=>({ink:getComputedStyle(el).color,fill:getComputedStyle(el).webkitTextFillColor})));assert.ok(colors.length>0);for(const c of colors){assert.equal(c.ink,'rgb(23, 52, 81)');assert.equal(c.fill,c.ink);}};
 const isGrid=loc=>loc.evaluate(el=>getComputedStyle(el).display==='grid');
 try{
  for(const engine of [chromium,webkit]){
@@ -28,11 +29,13 @@ try{
        await page.locator('#aria42-next').click();assert.match(await page.locator('#aria42-count').innerText(),/Decision 2 of 3/);
       }else if(name==='studio.html'){
        assert.equal(await page.locator('.studio-guide-steps li').count(),3);
+       await assertLightCardInk(page.locator('.studio-guide-steps li'));
        assert.equal(await page.locator('#fillExample').isVisible(),true);
        await page.locator('#fillExample').click();assert.match(await page.locator('#exampleHelp').innerText(),/draft created/i);
       }else if(name==='transparency.html'){
        const trust=page.locator('.aria-trust-intro');assert.ok(await trust.isVisible());
        assert.equal(await trust.locator('.trust-intro-fact').count(),2);
+       await assertLightCardInk(trust.locator('.trust-intro-fact h2,.trust-intro-fact p'));
        assert.match(await trust.innerText(),/Independent live interoperability and formal human validation remain incomplete/);
        if(width>=900)assert.ok(await isGrid(trust),'desktop trust facts fill separate column');
        await trust.getByRole('link',{name:'Read technical evidence',exact:true}).click();assert.ok((await page.url()).endsWith('#trust-authorization'));
