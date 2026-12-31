@@ -75,7 +75,14 @@ const advancedTitles={
 'case-study.html':'Learn how ARIA was developed.'
 };
 if(advancedTitles[page]){
- const orientation=document.createElement('aside');orientation.className='aria-tool-orientation';orientation.setAttribute('aria-label','Where you are');const line=document.createElement('div');const head=document.createElement('strong');head.textContent='Optional tool';const info=document.createElement('span');info.textContent=advancedTitles[page];line.append(head,info);const back=document.createElement('a');back.href='enterprise-workflow.html';back.textContent='Start here instead';orientation.append(line,back);if(main)main.prepend(orientation);
+ const orientation=document.createElement('aside');orientation.className='aria-tool-orientation';orientation.setAttribute('aria-label','Where you are');const line=document.createElement('div');const head=document.createElement('strong');head.textContent='Optional tool';const info=document.createElement('span');info.textContent=advancedTitles[page];line.append(head,info);const back=document.createElement('a');back.href='enterprise-workflow.html';back.textContent='Start here instead';orientation.append(line,back);
+ const oldGuide=document.querySelector('.aria-advanced-banner');
+ if(oldGuide){
+  // These pages already offered a guided route. Keep one useful orientation instead of two banners.
+  oldGuide.classList.add('aria-compact-orientation');oldGuide.setAttribute('aria-label','Where you are');
+  const title=oldGuide.querySelector('strong');if(title)title.textContent=advancedTitles[page];
+  const description=oldGuide.querySelector('p');if(description)description.textContent='New to AI? Try a simpler fictional example. No login, token or technical background needed.';
+ }else if(main)main.prepend(orientation);
 }
 const update=()=>document.documentElement.style.setProperty('--aria-fixed-nav-height',Math.ceil(header.getBoundingClientRect().height)+'px');update();if('ResizeObserver'in window)new ResizeObserver(update).observe(header);
 function addIntro(){if(document.querySelector('.aria4-intro'))return;const intro=document.createElement('section');intro.className='aria4-intro';intro.setAttribute('aria-label',page==='index.html'?'Start using ARIA':'How ARIA works');
@@ -113,7 +120,7 @@ if(page==='transparency.html'){
  const evidence=document.querySelector('.aria-evidence-list');
  if(evidence){const disclosure=document.createElement('details');disclosure.className='aria4-evidence-disclosure';const summary=document.createElement('summary');summary.textContent='Explore the full validation records and reviewer findings';evidence.parentNode.insertBefore(disclosure,evidence);disclosure.append(summary,evidence)}
  const intro=document.querySelector('.aria4-intro');
- if(intro){intro.innerHTML='<p class="aria4-kicker">TRUST & EVIDENCE</p><h1>What can you trust ARIA to do?</h1><p>Today: enter anonymized team data, review modelled workload and permissions, run an owner-operated sandbox test, and obtain a decision brief. ARIA does not control production agents or certify security. Independent live interoperability and formal human validation remain incomplete.</p><div class="aria4-actions"><a href="enterprise-workflow.html?mode=sample">Try a sample team</a><a class="aria4-secondary" href="#trust-authorization">Read technical evidence</a></div>'}
+ if(intro){intro.classList.add('aria-trust-intro');intro.innerHTML='<div class="trust-intro-copy"><p class="aria4-kicker">TRUST & EVIDENCE</p><h1>What can you trust ARIA to do?</h1><p>Review anonymized workload and permissions, run your own approved sandbox test, and get a decision brief. A person remains responsible for the decision.</p><div class="aria4-actions"><a href="enterprise-workflow.html?mode=sample">Try a sample team</a><a class="aria4-secondary" href="#trust-authorization">Read technical evidence</a></div></div><div class="trust-intro-facts" role="group" aria-label="Verified capabilities and limits"><div class="trust-intro-fact"><h2>✓ Checked</h2><p>Local advisory assessment and owner-operated sandbox tests.</p></div><div class="trust-intro-fact"><h2>Not yet verified</h2><p>ARIA does not control production agents or certify security. Independent live interoperability and formal human validation remain incomplete.</p></div></div>'}
 }
 
 if(page==='transparency.html'){const flow=document.getElementById('trust-authorization');const target=document.querySelector('main');if(flow&&target){const intro=target.querySelector('.aria4-intro');if(intro)intro.insertAdjacentElement('afterend',flow);else target.prepend(flow)}}

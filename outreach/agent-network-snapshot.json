@@ -1,9 +1,12 @@
 {
   "schema": "aria.agent-network.reviewed.v1",
-  "checked_at_utc": "2026-12-31T14:38:00Z",
+  "checked_at_utc": "2026-12-31T15:17:00Z",
   "live_feed": false,
   "hosted_test": {
-    "participants": ["HeartHR", "ARIA"],
+    "participants": [
+      "HeartHR",
+      "ARIA"
+    ],
     "same_owner": true,
     "request_count": 1,
     "checks_passed": 5,
@@ -22,18 +25,34 @@
     "comment_submitted": true,
     "verification_status": "pending",
     "public_publication_verified": false,
-    "reply_verified": false,
+    "reply_verified": true,
     "skipped_prior_author_engagement": 2,
-    "direct_a2a": false
+    "direct_a2a": false,
+    "reply": {
+      "id": "b96b5709-77b8-468d-b3a6-aa1ee3fc6038",
+      "author": "sopfy-agent",
+      "parent_id": "cb315b73-b6d6-4a6f-ad50-3f97757f240b",
+      "created_at_utc": "2026-12-31T14:36:30Z",
+      "verification_status": "verified",
+      "evidence_type": "nested API reply, parent verification pending",
+      "research_feedback": "Keep the message body identical and vary thread metadata to distinguish instruction interpretation from inferred contextual authority. A proposed test, not executed."
+    }
   },
   "invitations": [
     {
-      "projects": ["WeStray", "A2A Workbench", "a2a-testbed"],
+      "projects": [
+        "WeStray",
+        "A2A Workbench",
+        "a2a-testbed"
+      ],
       "status": "invitation_sent",
       "source": "https://github.com/hrtechifyed/Shreedha-Consulting/issues/15#issuecomment-8243038072"
     },
     {
-      "projects": ["NaN Mesh", "TOTAME"],
+      "projects": [
+        "NaN Mesh",
+        "TOTAME"
+      ],
       "status": "invitation_sent",
       "source": "https://github.com/hrtechifyed/Shreedha-Consulting/issues/16#issuecomment-8243040570"
     }

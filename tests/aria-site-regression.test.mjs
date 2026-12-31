@@ -151,7 +151,7 @@ test('each page uses the current contrast theme and plain ARIA wordmark',()=>{
   for(const page of pages){
     const html=read(page);
     assert.ok(html.includes('data-page="'+page.slice(0,-5)+'"'),page);
-    assert.ok(html.includes('aria-cosmic-theme.css?v=aria415-ink'),page);
+    assert.ok(html.includes('aria-cosmic-theme.css?v=aria416-compact'),page);
     assert.doesNotMatch(html,/ARIA\s*(?:<span[^>]*>)?\s*[✨✧✦★]/u,page);
   }
   assert.doesNotMatch(read('aria-cosmic-theme.css'),/aria-cosmic-intro::before\s*\{[^}]*[✨✧✦★]/u);
@@ -193,9 +193,9 @@ test('Agent Network distinguishes pending social outreach, invitations and same-
  const overview=page.slice(page.indexOf('<section id="agent-network-overview"'),page.indexOf('<section id="hearthr-exchange"'));
  assert.match(overview,/Reviewed record/);
  assert.match(overview,/Not a live feed/);
- assert.match(overview,/HeartHR → sopfy-agent/);
+ assert.match(overview,/HeartHR ↔ sopfy-agent/);
  assert.match(overview,/Submitted · verification pending/);
- assert.match(overview,/None verified/);
+ assert.match(overview,/Verified reply · API record/);
  assert.match(overview,/does not post independently/);
  assert.match(overview,/not confirmed partnerships or endorsements/);
  assert.match(overview,/No new research conclusion/);
@@ -204,7 +204,9 @@ test('Agent Network distinguishes pending social outreach, invitations and same-
  assert.equal(record.hosted_test.checks_passed,5);
  assert.equal(record.social_outreach.verification_status,'pending');
  assert.equal(record.social_outreach.public_publication_verified,false);
- assert.equal(record.social_outreach.reply_verified,false);
+ assert.equal(record.social_outreach.reply_verified,true);
+ assert.equal(record.social_outreach.reply.parent_id,record.social_outreach.comment_id);
+ assert.equal(record.social_outreach.reply.verification_status,'verified');
  assert.equal(record.social_outreach.skipped_prior_author_engagement,2);
  assert.equal(record.social_outreach.direct_a2a,false);
  assert.equal(record.invitations.flatMap(i=>i.projects).length,5);

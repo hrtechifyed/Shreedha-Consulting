@@ -211,3 +211,40 @@ body .aria-mobile-bottom-dock a:is([aria-current],[data-section-active]) {
   box-shadow:inset 0 -3px #102b42;
 }
 body .aria-mobile-bottom-dock a:focus-visible {outline:3px solid #102b42;outline-offset:1px}
+
+/* One site navigation. Keep only the page-specific workspace controls. */
+body.aria-global-enabled [data-aria-legacy-nav]{display:none!important}
+body.aria-global-enabled[data-page="workspace"]>aside>div:not(.workspace-local-label){display:none!important}
+body.aria-global-enabled[data-page="workspace"]>aside{position:relative!important;top:auto!important;display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important;padding:8px 16px!important;border:0!important;min-width:0!important;box-sizing:border-box}
+body.aria-global-enabled[data-page="workspace"]>aside .workspace-local-label{color:#fff!important;font-weight:800;font-size:13px;flex:0 0 auto}
+body.aria-global-enabled[data-page="workspace"]>aside #nav{flex:1 1 auto;min-width:0!important;flex-wrap:wrap!important}
+body.aria-global-enabled[data-page="workspace"]>aside #nav button{min-height:38px;padding:6px 9px}
+body.aria-global-enabled[data-page="mission-control"] .mission-heading-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+body.aria-global-enabled[data-page="mission-control"] .mission-heading-actions #live{background:#e6f7f1!important;color:#173451!important;border:1px solid #278b8b;font-size:12px;font-weight:760;padding:7px 10px;border-radius:8px}
+@media(max-width:860px){
+ body.aria-global-enabled[data-page="workspace"]>aside{flex-direction:column!important;align-items:flex-start;gap:5px!important;padding:8px 12px!important}
+ body.aria-global-enabled[data-page="workspace"]>aside #nav{width:100%;overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:thin}
+ body.aria-global-enabled[data-page="workspace"]>aside #nav button{flex:0 0 auto}
+ body.aria-global-enabled[data-page="mission-control"] .mission-heading-actions{justify-content:flex-start}
+}
+body.aria-global-enabled .aria-compact-orientation{margin:10px auto 18px!important;padding:14px 18px!important;border-radius:14px!important;box-shadow:none!important}
+body.aria-global-enabled .aria-compact-orientation strong{font-size:17px!important;margin:4px 0!important}
+body.aria-global-enabled .aria-compact-orientation p{margin:4px 0!important}
+@media(max-width:640px){
+ body.aria-global-enabled .aria-tool-orientation{flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding:9px 10px!important;margin:9px 0 14px!important}
+ body.aria-global-enabled .aria-tool-orientation>div{flex:1 1 auto;min-width:0}
+ body.aria-global-enabled .aria-tool-orientation strong{font-size:12px}
+ body.aria-global-enabled .aria-tool-orientation span{font-size:12px;line-height:1.3}
+ body.aria-global-enabled .aria-tool-orientation a{width:auto!important;max-width:46%;min-height:44px;font-size:12px;line-height:1.25;text-align:center;padding:7px 9px;white-space:normal;flex:0 1 auto}
+ body.aria-global-enabled .aria-compact-orientation{padding:12px 14px!important}
+}
+/* Trust overview: one short summary plus clear, side-by-side evidence boundaries. */
+body.aria-global-enabled .aria-trust-intro{padding:clamp(18px,3vw,32px)!important}
+body.aria-global-enabled .aria-trust-intro .trust-intro-facts{display:grid;gap:8px;min-width:0}
+body.aria-global-enabled .aria-trust-intro .trust-intro-fact{background:#e1faf7!important;border:1px solid #278b8b;border-radius:11px;padding:12px;min-width:0}
+body.aria-global-enabled .aria-trust-intro .trust-intro-fact :is(h2,p,strong){color:#173451!important}
+body.aria-global-enabled .aria-trust-intro .trust-intro-fact h2{font-size:16px;line-height:1.25;margin:0 0 4px}
+body.aria-global-enabled .aria-trust-intro .trust-intro-fact p{font-size:14px;line-height:1.4;margin:0}
+body.aria-global-enabled .aria-trust-intro .trust-intro-fact:last-child{background:#fff4c6!important;border-color:#ad8400}
+@media(min-width:900px){body.aria-global-enabled .aria-trust-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;max-width:1280px;width:min(calc(100% - 32px),1280px)}}
+@media(max-width:899px){body.aria-global-enabled .aria-trust-intro .trust-intro-facts{margin-top:16px}}
