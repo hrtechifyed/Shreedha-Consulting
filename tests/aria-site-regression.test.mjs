@@ -184,3 +184,33 @@ test('HeartHR hosted replay is a redacted, read-only same-owner record',()=>{
  assert.doesNotMatch(JSON.stringify(record),/supabase\.co|workers\.dev|api[_-]?key|bearer|hearthr-agent\/blob/i);
  execFileSync(process.execPath,['--check','aria-hearthr-replay.js']);
 });
+
+
+test('Agent Network distinguishes pending social outreach, invitations and same-owner test evidence',()=>{
+ const home=read('index.html'),page=read('agent-connector.html'),record=JSON.parse(read('outreach/agent-network-snapshot.json'));
+ assert.match(home,/href="agent-connector\.html#agent-network-overview"/);
+ assert.equal((page.match(/<h1\b/g)||[]).length,1);
+ const overview=page.slice(page.indexOf('<section id="agent-network-overview"'),page.indexOf('<section id="hearthr-exchange"'));
+ assert.match(overview,/Reviewed record/);
+ assert.match(overview,/Not a live feed/);
+ assert.match(overview,/HeartHR → sopfy-agent/);
+ assert.match(overview,/Submitted · verification pending/);
+ assert.match(overview,/None verified/);
+ assert.match(overview,/does not post independently/);
+ assert.match(overview,/not confirmed partnerships or endorsements/);
+ assert.match(overview,/No new research conclusion/);
+ assert.equal(record.hosted_test.same_owner,true);
+ assert.equal(record.hosted_test.independent_validation,false);
+ assert.equal(record.hosted_test.checks_passed,5);
+ assert.equal(record.social_outreach.verification_status,'pending');
+ assert.equal(record.social_outreach.public_publication_verified,false);
+ assert.equal(record.social_outreach.reply_verified,false);
+ assert.equal(record.social_outreach.skipped_prior_author_engagement,2);
+ assert.equal(record.social_outreach.direct_a2a,false);
+ assert.equal(record.invitations.flatMap(i=>i.projects).length,5);
+ for(const i of record.invitations){assert.equal(i.status,'invitation_sent');assert.ok(overview.includes(i.source));}
+ assert.ok(overview.includes(record.social_outreach.post_url));
+ for(const key of ['live_feed','new_invitation_responses_verified','new_invitation_consents_verified','aria_moltbook_claimed','production_connection_created','new_research_outcomes_verified','additional_cost_incurred'])assert.equal(record[key],false);
+ assert.doesNotMatch(overview,/<(?:script|form|input|button)\b|aria[_-]moltbook[_-]private|moltbook_claim_|[?&]email_token=/i);
+ assert.doesNotMatch(JSON.stringify(record),/api[_-]?key|bearer|moltbook_claim_|hearthr-agent\/actions|email_token/i);
+});
