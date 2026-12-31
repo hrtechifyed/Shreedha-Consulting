@@ -25,7 +25,7 @@ try{
  const expected=await palette(menu.locator('summary').first());
  for(const button of await bar.locator('a').all()){
    assert.deepEqual(await palette(button),expected);
-   assert.ok(await inViewport(button));
+   assert.ok(await inViewport(button),JSON.stringify(await button.evaluate(el=>({label:el.getAttribute("aria-label")||el.textContent,box:el.getBoundingClientRect().toJSON(),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,viewport:innerWidth,font:getComputedStyle(el).fontSize,child:el.querySelector("span")?.getBoundingClientRect().toJSON()}))));
  }
  const sim=width>860?nav.getByRole('link',{name:'Simulation',exact:true}):dock.getByRole('link',{name:'Simulation',exact:true});
  assert.equal(await sim.isVisible(),true);assert.ok(await contrast(sim)>=4.5);assert.ok(await inViewport(sim));

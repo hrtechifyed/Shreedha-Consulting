@@ -269,3 +269,9 @@ body.aria-global-enabled .aria-trust-intro .trust-intro-fact:last-child{backgrou
 }
 
 #aria-global-nav .aria-contact-menu>summary[data-section-active=true]{box-shadow:inset 0 -3px #102b42}
+/* Narrow phones keep all five tasks plus Home without clipped labels. */
+@media(max-width:350px){
+ .aria-mobile-bottom-dock{grid-template-columns:44px minmax(52px,1.1fr) repeat(4,minmax(0,1fr));gap:3px;padding-inline:3px}
+ body .aria-mobile-bottom-dock a{padding-inline:0;min-width:0}
+ body .aria-mobile-bottom-dock a span{font-size:9px;letter-spacing:-.025em;max-width:100%;white-space:nowrap}
+}

@@ -54,3 +54,7 @@ body.aria-cosmic[data-page="index"] .founder-resource-links a{display:flex;align
 @media(max-width:1050px){.founder-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero,body.aria-cosmic[data-page="index"] .founder-film,body.aria-cosmic[data-page="index"] .founder-resource-row{grid-template-columns:minmax(0,1fr);gap:18px}body.aria-cosmic[data-page="index"] #discover h1{font-size:clamp(31px,7vw,44px)}}
 @media(max-width:480px){.founder-path-grid{grid-template-columns:1fr;gap:10px}body.aria-cosmic[data-page="index"] .founder-path-grid>.founder-path{padding:15px!important}body.aria-cosmic[data-page="index"] .founder-case{padding:15px}body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding:22px 16px!important}body.aria-cosmic[data-page="index"] main>.founder-section{padding-inline:16px!important}}
+/* Keep the decision and the four product routes near the first screen. */
+@media(min-width:761px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding-top:clamp(24px,3vw,44px)!important;padding-bottom:clamp(20px,2.8vw,40px)!important}}
+body.aria-cosmic[data-page="index"] #discover .actions{margin:12px 0 8px}
+body.aria-cosmic[data-page="index"] #discover .founder-hero-copy>p:has(>a.founder-case-link){margin:3px 0}
