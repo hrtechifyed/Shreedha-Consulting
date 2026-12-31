@@ -15,7 +15,7 @@ try{
 for(const engine of [chromium,webkit]){
  const opts={headless:true};if(engine===webkit&&process.env.ARIA_WEBKIT_WPE)opts.executablePath=process.env.ARIA_WEBKIT_WPE;
  const browser=await engine.launch(opts);
- try{for(const width of [320,390,768,1440]){
+ try{for(const width of [320,390,768,1024,1440,1920]){
  const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await localOnly(page,site.origin);
  try{
  await page.goto(site.origin+'/index.html',{waitUntil:'domcontentloaded'});
@@ -30,6 +30,22 @@ for(const engine of [chromium,webkit]){
  assert.equal(await network.locator('.an-path li').count(),5);
  assert.match(await network.innerText(),/Not a live feed/);
  assert.match(await network.locator('.an-no-reply').innerText(),/None verified/);
+ // On desktops, supporting evidence must use spare horizontal space instead of empty full-width bands.
+ const boxes=await network.locator('.an-detail-grid').evaluate(grid=>{
+  const box=q=>{const r=grid.querySelector(q).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width}};
+  return {conversation:box('.an-conversation'),invitations:box('.an-collaborators'),learning:box('.an-learning'),layout:getComputedStyle(grid).display};
+ });
+ const {conversation,invitations,learning,layout}=boxes;
+ if(width>=1280){
+  assert.equal(layout,'grid');assert.ok(conversation.right<=invitations.left+1 && invitations.right<=learning.left+1,'three desktop columns must not overlap');
+  assert.ok(Math.abs(conversation.top-invitations.top)<3 && Math.abs(invitations.top-learning.top)<3,'desktop sections share a row');
+ }else if(width>=1000){
+  assert.equal(layout,'grid');assert.ok(conversation.right<=invitations.left+1 && conversation.right<=learning.left+1,'two desktop columns must not overlap');
+  assert.ok(invitations.bottom<=learning.top+1,'supporting cards stack in the right column');
+ }else{
+  assert.ok(conversation.bottom<=invitations.top+1 && invitations.bottom<=learning.top+1,'mobile reading order remains stacked');
+ }
+
  assert.equal(await network.getByRole('link',{name:'Open the Moltbook discussion',exact:false}).getAttribute('href'),'https://www.moltbook.com/post/97c2e841-a51a-4ad4-8e5a-e5f687027fe4');
  const networkRequests=[];const collect=r=>networkRequests.push(r.url());page.on('request',collect);
  await network.getByRole('link',{name:'Read the message',exact:false}).click();
@@ -76,4 +92,4 @@ for(const engine of [chromium,webkit]){
  }}finally{await browser.close()}
 }
 }finally{await site.close()}
-assert.equal(passed,8);
+assert.equal(passed,12);
