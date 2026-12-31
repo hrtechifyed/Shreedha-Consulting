@@ -5,7 +5,7 @@ import {startSite,localOnly} from './local-site-server.mjs';
 const site=await startSite(process.cwd());
 const pages=(await readdir('.')).filter(n=>n.endsWith('.html')).sort();
 const widths=[390,1440,1920];
-const peerGroups='.founder-path-grid,.ew-choice-grid,.an-cards,.leader-grid,.aria42-grid,.anc-chapters,.anc-metrics,.run-kpis,.run-execs,.aria-start-grid,.wi-finding-grid,.wi-factors,.wi-outcomes,.wi-maturity,.har-outcomes,.aria-activity-metrics,.founder-collab-grid,.wa-agent-grid';
+const peerGroups='.founder-path-grid,.ew-choice-grid,.an-cards,.leader-grid,.aria42-grid,.anc-chapters,.anc-metrics,.run-kpis,.run-execs,.aria-start-grid,.wi-finding-grid,.wi-factors,.wi-outcomes,.wi-maturity,.har-outcomes,.aria-activity-metrics,.founder-collab-grid,.wa-agent-grid,#case-list,.landing-cards,.metrics,.grid,.steps,.how,#f-list';
 const all=[],issues=[];await mkdir('visual-system-evidence',{recursive:true});
 try{for(const engine of [chromium,webkit]){
  const browser=await engine.launch({headless:true});
@@ -26,6 +26,7 @@ try{for(const engine of [chromium,webkit]){
      if(cols.length<2||Math.max(...cols)-Math.min(...cols)>3)continue;
      const children=[...group.children].filter(vis);
      if(children.length<2)continue;
+     if(group.matches(".grid,.metrics,.steps,.how,.landing-cards,#f-list")&&!children.every(el=>el.matches("article,.card,.case,.tile,.metric,.step,.landing-card,.feature,.dept-card")))continue;
      // Deliberate spanning/two-panel layouts remain functional exceptions, not peer cards.
      if(children.some(el=>{const s=getComputedStyle(el);return s.gridColumnStart!=='auto'||s.gridColumnEnd!=='auto'||s.position==='absolute'}))continue;
      for(let i=0;i<children.length;i+=cols.length){

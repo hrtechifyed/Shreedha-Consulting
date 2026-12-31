@@ -140,3 +140,30 @@ body.aria-cosmic[data-page] .aria-story-chapter-lead{font-size:12px!important;fo
 }
 @media(max-width:550px){body.aria-cosmic[data-page] .aria-story-node{flex-direction:column}.aria-story-node-label{white-space:nowrap}body.aria-cosmic[data-page] main .aria-story-track{gap:3px}}
 @media(max-width:350px){body.aria-cosmic[data-page] .aria-story-node-label{font-size:9px}}
+/* Finish the older research and consulting tools with the same primary action style. */
+body.aria-cosmic[data-page="index"] #discover .actions .btn.primary,
+body.aria-cosmic[data-page="enterprise-workflow"] .enterprise .ew-choice-card .leader-action.secondary,
+body.aria-cosmic[data-page] main a:is(.btn,.button):not(.secondary),
+body.aria-cosmic[data-page] main .aria-advanced-banner .guide-link,
+body.aria-cosmic[data-page="agent-network"] main button#search,
+body.aria-cosmic[data-page="pilot"] main button[type=submit],
+body.aria-cosmic[data-page="studio"] main button:not(:disabled):not(.secondary),
+body.aria-cosmic[data-page="mission-control"] main #refresh,
+body.aria-cosmic[data-page="case-study"] main a.primary,
+body.aria-cosmic[data-page="founder-command-centre"] main a.simple-primary,
+body.aria-cosmic[data-page="governance-lab"] .hero-actions a.btn.primary,
+body.aria-cosmic[data-page="hr-leadership-cases"] .hero-actions a.btn.primary,
+body.aria-cosmic[data-page="workspace"] main a[href="mission-control.html"][style],
+body.aria-cosmic[data-page="workspace"] main button.primary:not(:disabled){
+ background:var(--aria-v-accent)!important;color:#fff!important;border-color:var(--aria-v-accent)!important;text-shadow:none!important;box-shadow:none!important
+}
+body.aria-cosmic[data-page="hr"] main .hero{background:linear-gradient(130deg,#182a50,#2f428d)!important;border-color:#304c98!important}
+body.aria-cosmic[data-page="workspace"]>aside{background:#203352!important}
+body.aria-cosmic[data-page="workspace"] main .landing-hero,body.aria-cosmic[data-page="workspace"] main .landing-end{background:#203352!important}
+body.aria-cosmic[data-page] main :is(#case-list,.landing-cards,.metrics,.grid:has(>article.card):not(:has(>.wide)),.steps,.how,#f-list){align-items:stretch}
+body.aria-cosmic[data-page] main :is(#case-list,.landing-cards,.metrics,.grid:has(>article.card):not(:has(>.wide)),.steps,.how,#f-list)>:is(article,.card,.case,.tile,.metric,.step,.landing-card){align-self:stretch;margin-block:0!important;min-width:0}
+body.aria-cosmic[data-page] #case-list article.case{display:flex;flex-direction:column;align-items:flex-start}
+body.aria-cosmic[data-page] #case-list article.case button{margin-top:auto}
+/* Parent-level network evidence styles formerly painted all nested text dark. */
+body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-node[aria-current=step] .aria-story-number,
+body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-next-actions>a.aria-story-primary{color:#fff!important}
