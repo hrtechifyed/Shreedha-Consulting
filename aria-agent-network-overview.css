@@ -46,3 +46,31 @@ body.aria-cosmic[data-page] #agent-network-overview details{background:#f7fdfb!i
 .hra-network-replay{margin-top:10px!important;line-height:1.35}
 .hra-network-replay a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){#agent-network-overview .an-cards{grid-template-columns:1fr;gap:10px}#agent-network-overview .an-card .an-metric{margin-top:0}#agent-network-overview .an-card{padding:13px!important}#agent-network-overview .an-path ol{gap:5px}#agent-network-overview .an-path li{font-size:.8rem}}
+
+/* Desktop evidence uses available width rather than three tall, full-width bands.
+   The DOM order and mobile reading order remain unchanged. */
+@media(min-width:1000px){
+ body.aria-cosmic[data-page] #agent-network-overview{
+  width:min(calc(100% - 32px),1440px)!important;
+  padding:clamp(18px,2vw,28px)!important;
+ }
+ #agent-network-overview .an-detail-grid{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:14px;align-items:start;margin:16px 0;
+ }
+ #agent-network-overview .an-detail-grid>.an-conversation{grid-row:span 2;min-width:0}
+ body.aria-cosmic[data-page] #agent-network-overview .an-detail-grid>:is(.an-collaborators,.an-learning){
+  margin:0!important;min-width:0;
+ }
+ #agent-network-overview .an-detail-grid .an-conversation>h2{margin-top:0}
+ #agent-network-overview .an-detail-grid .an-message{margin:8px 0 0}
+ #agent-network-overview .an-detail-grid :is(.an-collaborators,.an-learning) h2{margin-top:0}
+ #agent-network-overview .an-detail-grid :is(.an-collaborators,.an-learning) p{max-width:none}
+}
+@media(min-width:1280px){
+ #agent-network-overview .an-detail-grid{
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);
+  gap:16px;
+ }
+ #agent-network-overview .an-detail-grid>.an-conversation{grid-row:auto}
+}
