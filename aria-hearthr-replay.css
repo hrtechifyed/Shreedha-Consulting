@@ -20,19 +20,8 @@ body.aria-cosmic[data-page] #hearthr-exchange{padding:clamp(16px,3vw,32px)!impor
 .hra-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 15px}
 .hra-meta span{border:1px solid #0b7776;background:#fff;border-radius:999px;padding:5px 10px;font-weight:750;font-size:.85rem}
 .hra-meta span:first-child{background:#ffd12b;border-color:#b68500}
-.hra-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;padding:0;list-style:none}
-.hra-stage{border:2px solid #278b8b;border-radius:15px;background:#fff;padding:14px;min-width:0;position:relative}
-.hra-stage[data-active="true"]{border-color:#173451;background:#fff2b5;outline:3px solid #e6a800;outline-offset:1px}
 .hra-step-label{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.84rem;padding:3px 7px;background:#c9f4ec;border-radius:6px}
 .hra-stage:nth-child(2) .hra-step-label{background:#ffd12b}.hra-stage:nth-child(3) .hra-step-label{background:#e4f4ff}
-.hra-stage h3{font-size:1.2rem;line-height:1.2;margin:8px 0}
-.hra-stage p{margin:0;font-size:.94rem}
-.hra-stage .hra-mini{display:block;margin-top:9px;font-weight:700;font-size:.82rem}
-.hra-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 16px}
-.hra-person{min-width:0;background:#fff;border:1px solid #278b8b;border-radius:12px;padding:12px}
-.hra-person strong{display:block;font-size:1.5rem;line-height:1.15;margin:3px 0}
-.hra-person p{font-size:.89rem;line-height:1.35;margin:4px 0}
-.hra-person:nth-child(1){border-top:5px solid #c52b34}.hra-person:nth-child(2){border-top:5px solid #e7a800}.hra-person:nth-child(3){border-top:5px solid #087f78}
 .hra-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 body.aria-cosmic[data-page] #hearthr-exchange .hra-controls button:not(:first-child){background:#fff!important}
 body.aria-cosmic[data-page] #hearthr-exchange .hra-controls button:disabled{background:#405769!important;color:#fff!important;border-color:#405769!important}
@@ -45,21 +34,56 @@ body.aria-cosmic[data-page] #hearthr-exchange .hra-controls button:disabled{back
 #hearthr-exchange details a{color:#0b4f68!important;font-weight:750;text-decoration:underline}
 #hearthr-exchange code{overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:700px){
- .hra-flow,.hra-roster{grid-template-columns:1fr}
- #hearthr-exchange .hra-flow .hra-stage[data-active="false"]{display:none!important}
  #hearthr-exchange .hra-subtitle{margin-bottom:8px}
  #hearthr-exchange .hra-meta{margin:8px 0;gap:5px}
  #hearthr-exchange .hra-meta span{font-size:.77rem;padding:4px 7px}
  #hearthr-exchange .hra-current{min-height:0;padding:8px 10px;margin:8px 0}
- #hearthr-exchange .hra-flow{margin:8px 0 14px}
  .hra-entry .hra-link{width:100%}
- #hearthr-exchange .hra-stage{padding:11px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}
- #hearthr-exchange .hra-step-label{grid-row:1 / span 3}
- #hearthr-exchange .hra-stage h3{margin:0 0 5px}
- #hearthr-exchange .hra-stage :is(p,.hra-mini){grid-column:2;margin-top:0}
- #hearthr-exchange .hra-person{display:grid;grid-template-columns:76px 1fr;column-gap:10px;align-items:center}
- #hearthr-exchange .hra-person strong{grid-column:1;grid-row:1/span 2;margin:0}
- #hearthr-exchange .hra-person :is(b,p){grid-column:2}
  .hra-controls button{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){#hearthr-exchange *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Conversation view: retain all three messages in reading order on every viewport. */
+#hearthr-exchange .hra-flow{display:flex;flex-direction:column;align-items:stretch;gap:18px;max-width:850px;margin:18px auto 24px;padding:0;list-style:none}
+#hearthr-exchange .hra-stage{display:block!important;width:min(84%,680px);max-width:100%;min-width:0;padding:0;border:0;background:transparent;outline:none;border-radius:16px}
+#hearthr-exchange .hra-from-heart{align-self:flex-end}
+#hearthr-exchange .hra-from-aria{align-self:flex-start}
+#hearthr-exchange .hra-message-head{display:flex;gap:10px;align-items:center;margin-bottom:7px}
+#hearthr-exchange .hra-from-heart .hra-message-head{justify-content:flex-start;flex-direction:row-reverse;text-align:right}
+#hearthr-exchange .hra-avatar{flex:0 0 40px;width:40px;height:40px;background:#173451!important;color:#fff!important;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;font-weight:850}
+#hearthr-exchange .hra-from-aria .hra-avatar{background:#ffd12b!important;color:#173451!important;border:2px solid #173451}
+#hearthr-exchange .hra-message-head h3{margin:0 0 2px;font-size:1.12rem;line-height:1.2}
+#hearthr-exchange .hra-message-head h3 small{font-weight:650;font-size:.85rem}
+#hearthr-exchange .hra-step-label{display:inline-flex;white-space:normal;font-size:.75rem;line-height:1.2}
+#hearthr-exchange .hra-bubble{background:#fff;border:2px solid #278b8b;border-radius:16px 16px 4px 16px;padding:14px 16px;box-shadow:0 3px 8px #17345112;overflow-wrap:anywhere}
+#hearthr-exchange .hra-from-aria .hra-bubble{background:#fff4c6;border-radius:16px 16px 16px 4px;border-color:#bf8c00}
+#hearthr-exchange .hra-local-review .hra-bubble{border-style:dashed;background:#eef8ff}
+#hearthr-exchange .hra-stage[data-active=true] .hra-bubble{outline:3px solid #e7a800;outline-offset:2px}
+#hearthr-exchange .hra-bubble p{margin:0 0 10px;font-size:1rem;line-height:1.45}
+#hearthr-exchange .hra-bubble p:last-child{margin-bottom:0}
+#hearthr-exchange .hra-bubble .hra-message-label{font-weight:800;font-size:.75rem;letter-spacing:.035em;text-transform:uppercase;margin-bottom:6px}
+#hearthr-exchange .hra-input-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#hearthr-exchange .hra-input-chips span{font-weight:750;background:#e1faf7;border:1px solid #178282;border-radius:7px;padding:3px 7px;font-size:.83rem}
+#hearthr-exchange .hra-bubble .hra-message-details{padding:9px;border-radius:9px;margin:8px 0 0;background:#f7fdfb}
+#hearthr-exchange .hra-message-details p{font-size:.85rem;margin:6px 0}
+#hearthr-exchange .hra-fixture strong{display:block;font-size:.88rem;margin-top:10px}
+#hearthr-exchange .hra-findings{margin:6px 0 10px;padding:0 0 0 19px;list-style:disc}
+#hearthr-exchange .hra-findings li{line-height:1.4;margin:6px 0}
+#hearthr-exchange .hra-local-review code{display:inline-block;padding:5px 7px;border-radius:6px;background:#d8eafa;font-weight:800;font-size:.82rem;margin:0 0 8px;max-width:100%;overflow-wrap:anywhere}
+#hearthr-exchange .hra-bubble .hra-local-note{font-size:.86rem}
+#hearthr-exchange .hra-stage .hra-mini{display:block;margin-top:6px;font-size:.76rem;font-weight:650}
+#hearthr-exchange .hra-from-heart .hra-mini{text-align:right}
+@media(max-width:700px){
+ #hearthr-exchange .hra-flow{gap:18px;margin:15px 0 22px}
+ #hearthr-exchange .hra-stage{width:94%}
+ #hearthr-exchange .hra-bubble{padding:11px 12px}
+ #hearthr-exchange .hra-message-head{gap:7px}
+ #hearthr-exchange .hra-avatar{width:34px;height:34px;flex-basis:34px;font-size:1rem}
+ #hearthr-exchange .hra-message-head h3{font-size:1.06rem}
+ #hearthr-exchange .hra-bubble p,#hearthr-exchange .hra-findings li{font-size:.91rem}
+ #hearthr-exchange .hra-bubble .hra-message-label{font-size:.69rem}
+}
+body.aria-cosmic[data-page] #hearthr-exchange .hra-from-heart .hra-avatar{color:#fff!important;background:#173451!important}
+body.aria-cosmic[data-page] #hearthr-exchange .hra-from-aria .hra-avatar{color:#173451!important;background:#ffd12b!important}
+
+body.aria-cosmic[data-page] #hearthr-exchange .hra-collab{margin:12px 0;padding:12px 14px;background:#fff;border:1px solid #278b8b;border-radius:10px;font-size:.93rem}
+body.aria-cosmic[data-page] #hearthr-exchange .hra-collab a{color:#0b4f68!important;font-weight:800;text-decoration:underline}
