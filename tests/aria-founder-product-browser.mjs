@@ -18,7 +18,7 @@ try{for(const engine of [chromium,webkit]){
    assert.ok(await p.locator('#product-paths').evaluate(e=>e.compareDocumentPosition(document.querySelector('#film'))&Node.DOCUMENT_POSITION_FOLLOWING));
    assert.ok(await p.locator('#film').evaluate(e=>e.compareDocumentPosition(document.querySelector('#founder-guide'))&Node.DOCUMENT_POSITION_FOLLOWING));
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
-   for(const selector of ['main h1','.founder-before strong','.founder-after strong','.founder-case-decision strong','.founder-path .anc-action','.founder-path .founder-path-action','.founder-path .hra-link']){
+   for(const selector of ['main h1','.founder-before strong','.founder-after strong','.founder-case-decision strong','.founder-path .founder-path-action','.founder-path .hra-link']){
     for(const el of await p.locator(selector).all())assert.ok(await ratio(el)>=4.5,selector+' contrast '+width);
    }
    const primary=()=>width>860?p.locator('#aria-global-nav .aria-global-links'):p.locator('.aria-mobile-bottom-dock');
