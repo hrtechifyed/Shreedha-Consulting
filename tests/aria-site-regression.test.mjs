@@ -165,6 +165,11 @@ test('HeartHR hosted replay is a redacted, read-only same-owner record',()=>{
  assert.match(page,/5 of 5 checks passed/);
  assert.match(page,/acknowledgement was local, not another transmitted message/);
  assert.match(page,/not a live chat/);
+ assert.match(page,/Recorded agent-to-agent conversation/);
+ assert.match(page,/See the exact synthetic request data/);
+ assert.match(page,/Verified findings, rendered in plain language/);
+ assert.match(page,/not invented dialogue or a verbatim response transcript/);
+ assert.match(page,/Local validation · not transmitted/);
  assert.match(page,/no production connection, public posting, real task execution or independent P6 validation/);
  assert.deepEqual(record.fixture.map(x=>x.utilization_pct),[120,75,30]);
  assert.equal(record.client_dispatches,1);

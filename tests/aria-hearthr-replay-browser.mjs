@@ -13,6 +13,11 @@ for(const engine of [chromium,webkit]){
  await panel.getByRole('heading',{name:'HeartHR ↔ ARIA'}).waitFor();
  assert.ok((await page.url()).endsWith('agent-connector.html#hearthr-exchange'));
  assert.equal(await panel.locator('.hra-stage[aria-current="step"]').count(),1);
+ assert.equal(await panel.locator('.hra-stage:visible').count(),3,'all three conversation bubbles readable without playback');
+ assert.match(await panel.locator('.hra-local-review').innerText(),/not transmitted/i);
+ await panel.getByText('See the exact synthetic request data',{exact:true}).click();
+ assert.match(await panel.locator('.hra-fixture').innerText(),/120%[\s\S]*75%[\s\S]*30%/);
+ await panel.getByText('See the exact synthetic request data',{exact:true}).click();
  await page.waitForTimeout(500);assert.match(await panel.locator('#hra-current').innerText(),/^1 of 3/);
  const requests=[];page.on('request',r=>requests.push(r.url()));
  await panel.getByRole('button',{name:'Next',exact:true}).click();assert.match(await panel.locator('#hra-current').innerText(),/^2 of 3/);
@@ -27,7 +32,7 @@ for(const engine of [chromium,webkit]){
  await panel.getByRole('button',{name:'Pause replay'}).click();
  await panel.getByText('Inspect the recorded evidence',{exact:true}).click();
  assert.ok(await panel.getByRole('link',{name:'View the redacted public record'}).isVisible());
- assert.equal(await panel.locator('.hra-stage').count(),3);assert.match(await panel.locator('.hra-roster').innerText(),/120%[\s\S]*75%[\s\S]*30%/);
+ assert.equal(await panel.locator('.hra-stage').count(),3);assert.match(await panel.locator('.hra-from-aria .hra-findings').innerText(),/120%[\s\S]*75%[\s\S]*30%/);
  assert.equal(requests.length,0,'replay controls must not send any request');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'no overflow');
  const failures=await panel.evaluate(root=>{
