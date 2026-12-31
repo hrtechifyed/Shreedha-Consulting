@@ -157,3 +157,6 @@ jobs:
 
       - name: Verify simplified desktop and mobile UX across affected pages
         run: node tests/aria-responsive-ux-browser.mjs
+
+      - name: Verify founder-first product journeys, direct tasks, and hero contrast
+        run: node tests/aria-founder-product-browser.mjs

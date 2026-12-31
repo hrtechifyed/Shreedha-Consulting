@@ -1,17 +1,21 @@
 (()=>{'use strict';if(document.getElementById('aria-global-nav'))return;
 const page=location.pathname.split('/').pop()||'index.html';
 // A single task-based navigation for all 28 public pages. Technical content is retained.
-const links=[['Home','./'],['Simulation','ai-native-company.html#how-to-simulate'],['Start','enterprise-workflow.html'],['Learn','technology-explained.html'],['Tools','aria-explore.html'],['Trust','transparency.html']];
-const menuPrimary=[...links,['Feedback & help','collaborate.html']];
+const links=[['Home','./'],['Simulation','ai-native-company.html#how-to-simulate'],['Assess team','enterprise-workflow.html'],['Test agent','enterprise-workflow.html?mode=connect#ew-connect'],['Agent Network','agent-connector.html#agent-network-overview'],['Evidence','transparency.html']];
+const menuPrimary=[...links,['Learn the basics','technology-explained.html'],['All tools & research','aria-explore.html'],['Feedback & help','collaborate.html']];
 const menuGroups=[
  ['Decision tools',[['Quick assessment','assess-agents.html'],['Estimate value','business-value.html'],['Compare AI work models','strategy.html'],['Workload & assignment simulator','workforce-intelligence.html'],['HR leadership examples','hr-leadership-cases.html']]],
- ['Technical tools & research',[['Structured records and receipts','workforce-assessment.html'],['Governance examples','governance-lab.html'],['Agent connection research','agent-connector.html'],['Agent directories','agent-network.html'],['Agent access','agent-access.html'],['Research archive','legacy-explore.html'],['Behind the build','case-study.html']]],
- ['Advanced workspaces',[['Advanced workspace','workspace.html'],['Founder control room','founder-command-centre.html'],['Mission control','mission-control.html'],['Studio','studio.html'],['Operations','operations.html'],['Pilot','pilot.html'],['HR consulting','hr.html']]],
+ ['Technical tools & research',[['Structured records and receipts','workforce-assessment.html'],['Governance examples','governance-lab.html'],['Agent directories','agent-network.html'],['Agent access','agent-access.html'],['Research archive','legacy-explore.html'],['Behind the build','case-study.html']]],
+ ['Advanced workspaces',[['Technical workspace','workspace.html'],['Founder control room','founder-command-centre.html'],['Service status dashboard','mission-control.html'],['HR project studio','studio.html'],['Operations','operations.html'],['Pilot','pilot.html'],['HR consulting','hr.html']]],
  ['More learning',[['Guided example','guided-tour.html'],['Explore technology','explore.html']]]
 ];
-const sections={simulation:['ai-native-company.html'],home:['index.html'],start:['enterprise-workflow.html','assess-agents.html'],learn:['technology-explained.html','guided-tour.html','explore.html'],trust:['transparency.html','collaborate.html','case-study.html','agent-connector.html'],tools:['aria-explore.html','business-value.html','strategy.html','workforce-intelligence.html','workforce-assessment.html','governance-lab.html','hr-leadership-cases.html','founder-command-centre.html','workspace.html','mission-control.html','agent-network.html','agent-access.html','legacy-explore.html','hr.html','studio.html','operations.html','pilot.html']};
+const sections={simulation:['ai-native-company.html'],home:['index.html'],assess:['enterprise-workflow.html','assess-agents.html'],learn:['technology-explained.html','guided-tour.html','explore.html'],network:['agent-connector.html'],evidence:['transparency.html','collaborate.html','case-study.html'],tools:['aria-explore.html','business-value.html','strategy.html','workforce-intelligence.html','workforce-assessment.html','governance-lab.html','hr-leadership-cases.html','founder-command-centre.html','workspace.html','mission-control.html','agent-network.html','agent-access.html','legacy-explore.html','hr.html','studio.html','operations.html','pilot.html']};
 const section=Object.entries(sections).find(([,pages])=>pages.includes(page))?.[0]||'tools';
-const mark=(a,label,href)=>{if(page===(href==='./'?'index.html':href.split('#')[0]))a.setAttribute('aria-current','page');else if(label.toLowerCase()===section)a.setAttribute('aria-current','location')};
+const mode=new URLSearchParams(location.search).get('mode');
+const mark=(a,label,href)=>{const same=page===(href==='./'?'index.html':href.split(/[?#]/)[0]);
+ if(same&&(page!=='enterprise-workflow.html'||(mode==='connect')===(label==='Test agent')))a.setAttribute('aria-current','page');
+ else if((label==='Assess team'&&section==='assess'&&page!=='enterprise-workflow.html')||(label==='Agent Network'&&section==='network')||(label==='Evidence'&&section==='evidence'))a.setAttribute('aria-current','location');
+};
 const homeIcon='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>';
 function setLabel(a,label){
   if(label!=='Home'){a.textContent=label;return}
@@ -24,8 +28,8 @@ const inner=document.createElement('div');inner.className='aria-nav-inner';
 const brand=document.createElement('a');brand.className='aria-global-brand';brand.href='./';brand.setAttribute('aria-label','ARIA home');brand.innerHTML='<span class="aria-global-logo" aria-hidden="true">A</span><span class="aria-global-brandcopy">ARIA<small>by Shreedha Consulting</small></span>';inner.append(brand);
 const nav=document.createElement('nav');nav.className='aria-global-links';nav.setAttribute('aria-label','Main navigation');
 for(const [label,href] of links){const a=document.createElement('a');a.className='aria-global-link';a.href=href;setLabel(a,label);mark(a,label,href);nav.append(a)}inner.append(nav);
-const menu=document.createElement('details');menu.className='aria-contact-menu';const summary=document.createElement('summary');summary.textContent='Menu';summary.setAttribute('aria-label','Open ARIA navigation');const panel=document.createElement('div');panel.className='aria-contact-panel';const heading=document.createElement('strong');heading.textContent='Choose what you need';panel.append(heading);
-for(const [label,href] of menuPrimary){const a=document.createElement('a');a.href=href;setLabel(a,label);mark(a,label,href);if(label!=='Feedback & help')a.className='aria-menu-primary-link';panel.append(a)}
+const menu=document.createElement('details');menu.className='aria-contact-menu';const summary=document.createElement('summary');summary.textContent='Menu';summary.setAttribute('aria-label','Open ARIA navigation');if(['learn','tools'].includes(section))summary.dataset.sectionActive='true';const panel=document.createElement('div');panel.className='aria-contact-panel';const heading=document.createElement('strong');heading.textContent='Choose your task';panel.append(heading);
+for(const [label,href] of menuPrimary){const a=document.createElement('a');a.href=href;setLabel(a,label);mark(a,label,href);if(links.some(([name])=>name===label))a.className='aria-menu-primary-link';panel.append(a)}
 const advanced=document.createElement('details');advanced.className='aria-menu-advanced';const advancedSummary=document.createElement('summary');advancedSummary.textContent='Advanced tools & research';advanced.append(advancedSummary);
 for(const [groupName,items] of menuGroups){const group=document.createElement('details');group.className='aria-menu-group';const groupSummary=document.createElement('summary');groupSummary.textContent=groupName;group.append(groupSummary);for(const [label,href] of items){const a=document.createElement('a');a.href=href;a.textContent=label;if(page===href)a.setAttribute('aria-current','page');group.append(a)}advanced.append(group)}panel.append(advanced);
 menu.append(summary,panel);inner.append(menu);header.append(inner);
@@ -33,8 +37,8 @@ const skip=document.createElement('a');skip.href='#aria-main-content';skip.class
 const main=document.querySelector('main');if(main&&!main.id)main.id='aria-main-content';else if(!main){const target=document.querySelector('section,[role=main]');if(target&&!target.id)target.id='aria-main-content'}
 document.body.classList.add('aria-global-enabled');document.body.prepend(header);
 const dock=document.createElement('nav');dock.className='aria-mobile-bottom-dock';dock.setAttribute('aria-label','Mobile navigation');
-const icons={Simulation:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 16l4-4 3 3 4-6M15 9h3v3"/>',Start:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',More:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
-for(const [label,href] of [...links.slice(0,3),['More','#aria-all-pages']]){const a=document.createElement('a');a.href=href;if(label==='Home')setLabel(a,label);else a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'+icons[label]+'</svg><span>'+label+'</span>';mark(a,label,href);if(label==='More'&&!['home','simulation','start'].includes(section))a.dataset.sectionActive='true';if(label==='More'){a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();menu.open=!menu.open;if(menu.open)summary.focus()})}dock.append(a)}document.body.append(dock);
+const icons={'Assess team':'<path d="M4 19V5h16v14H4zM8 14h2m2-4h4m-4 4h4"/>','Test agent':'<path d="M8 4v5l-5 8a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-5-8V4M7 4h10M7 14h10"/>','Agent Network':'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-4 7m8-7 4 7M8 18h8"/>',Simulation:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 16l4-4 3 3 4-6M15 9h3v3"/>',More:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+for(const [label,href] of [...links.slice(0,5),['More','#aria-all-pages']]){const a=document.createElement('a');a.href=href;if(label==='Home')setLabel(a,label);else a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'+icons[label]+'</svg><span>'+({'Assess team':'Assess','Test agent':'Test','Agent Network':'Network'}[label]||label)+'</span>';if(label!=='Home')a.setAttribute('aria-label',label);mark(a,label,href);if(label==='More'&&!['home','simulation','assess','network'].includes(section))a.dataset.sectionActive='true';if(label==='More'){a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();menu.open=!menu.open;if(menu.open)summary.focus()})}dock.append(a)}document.body.append(dock);
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
 // One accessible footer, shared by every page. Keep page-specific destinations in a collapsed list.
 function ensureFooterIdentity(){for(const footer of document.querySelectorAll('footer')){
@@ -70,7 +74,7 @@ const advancedTitles={
 'hr.html':'Explore the original HR consulting example.',
 'agent-network.html':'Explore directories of agents and tools.',
 'agent-access.html':'Technical discovery and public intake information.',
-'agent-connector.html':'Read controlled connection-test evidence.',
+
 'legacy-explore.html':'Read the original research and experiments.',
 'case-study.html':'Learn how ARIA was developed.'
 };

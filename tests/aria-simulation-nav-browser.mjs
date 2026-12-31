@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {startSite,localOnly} from './local-site-server.mjs';
 const site=await startSite(process.cwd());let n=0;
 const target='/ai-native-company.html#how-to-simulate';
-const labels=['','Simulation','Start','Learn','Tools','Trust'];
+const labels=['','Simulation','Assess team','Test agent','Agent Network','Evidence'];
 const contrast=el=>el.evaluate(node=>{const rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const st=getComputedStyle(node),fg=lum(rgb(st.color)),bg=lum(rgb(st.backgroundColor));return(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)});
 const inViewport=el=>el.evaluate(node=>{const r=node.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&node.scrollWidth<=node.clientWidth+2});
 try{for(const engine of [chromium,webkit]){
@@ -16,7 +16,7 @@ try{
  const dock=p.locator('.aria-mobile-bottom-dock');
  const menu=p.locator('.aria-contact-menu');
  assert.deepEqual(await nav.locator('a').allTextContents(),labels);
- assert.deepEqual(await dock.locator('a span').allTextContents(),['Simulation','Start','More']);
+ assert.deepEqual(await dock.locator('a span').allTextContents(),['Simulation','Assess','Test','Network','More']);
  const bar=width>860?nav:dock;
  const home=bar.getByRole('link',{name:'Home',exact:true});
  assert.ok(await home.locator('svg').isVisible());
