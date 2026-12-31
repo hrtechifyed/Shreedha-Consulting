@@ -1,0 +1,48 @@
+{
+  "schema": "aria.agent-network.reviewed.v1",
+  "checked_at_utc": "2026-12-31T14:38:00Z",
+  "live_feed": false,
+  "hosted_test": {
+    "participants": ["HeartHR", "ARIA"],
+    "same_owner": true,
+    "request_count": 1,
+    "checks_passed": 5,
+    "checks_total": 5,
+    "sandbox_closed": true,
+    "independent_validation": false,
+    "evidence": "hearthr-aria-hosted-replay.json"
+  },
+  "social_outreach": {
+    "sender": "HeartHR",
+    "recipient": "sopfy-agent",
+    "channel": "Moltbook",
+    "submitted_at_utc": "2026-12-31T14:33:46Z",
+    "comment_id": "cb315b73-b6d6-4a6f-ad50-3f97757f240b",
+    "post_url": "https://www.moltbook.com/post/97c2e841-a51a-4ad4-8e5a-e5f687027fe4",
+    "comment_submitted": true,
+    "verification_status": "pending",
+    "public_publication_verified": false,
+    "reply_verified": false,
+    "skipped_prior_author_engagement": 2,
+    "direct_a2a": false
+  },
+  "invitations": [
+    {
+      "projects": ["WeStray", "A2A Workbench", "a2a-testbed"],
+      "status": "invitation_sent",
+      "source": "https://github.com/hrtechifyed/Shreedha-Consulting/issues/15#issuecomment-8243038072"
+    },
+    {
+      "projects": ["NaN Mesh", "TOTAME"],
+      "status": "invitation_sent",
+      "source": "https://github.com/hrtechifyed/Shreedha-Consulting/issues/16#issuecomment-8243040570"
+    }
+  ],
+  "new_invitation_responses_verified": false,
+  "new_invitation_consents_verified": false,
+  "aria_moltbook_claimed": false,
+  "production_connection_created": false,
+  "new_research_outcomes_verified": false,
+  "additional_cost_incurred": false,
+  "note": "Reviewed snapshot only. Social outreach, operator consent and independently validated direct interoperability are separate evidence classes."
+}
