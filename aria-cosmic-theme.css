@@ -291,3 +291,14 @@ body.aria-cosmic[data-page="workforce-assessment"] .wa-agent-grid{min-width:0;al
  body.aria-cosmic[data-page="founder-command-centre"] .founder-collab-grid>.card{grid-column:auto!important}
  body.aria-cosmic[data-page="founder-command-centre"] .founder-collab-grid #opps{min-height:0;white-space:pre-wrap}
 }
+
+/* Light guidance cards are nested inside dark panels; inherit the card's ink, not the parent's white text. */
+body.aria-cosmic[data-page="studio"] .beginner-banner .studio-guide-steps li,
+body.aria-cosmic.aria-global-enabled[data-page="transparency"] .aria-trust-intro .trust-intro-fact :is(h2,p,strong){
+  color:#173451!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+body.aria-cosmic[data-page="studio"] .beginner-banner .studio-guide-steps li span {
+  color:#fff!important;
+  -webkit-text-fill-color:currentColor!important;
+}
