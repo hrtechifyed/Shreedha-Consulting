@@ -160,3 +160,25 @@ jobs:
       - name: Verify simplified desktop and mobile UX across affected pages
         run: node tests/aria-responsive-ux-browser.mjs
 
+  visual-system:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Install Chromium and WebKit
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Check every page and real peer-card geometry in both engines
+        run: node tests/aria-visual-system-browser.mjs
+      - name: Verify the linked customer story from simulation to decision
+        run: node tests/aria-customer-story-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aria-visual-system-evidence
+          path: visual-system-evidence/
+          if-no-files-found: ignore

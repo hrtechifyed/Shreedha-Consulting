@@ -1,0 +1,30 @@
+import {chromium,webkit} from 'playwright';
+import assert from 'node:assert/strict';
+import {startSite,localOnly} from './local-site-server.mjs';
+const site=await startSite(process.cwd());let count=0;
+try{for(const engine of [chromium,webkit]){
+ const browser=await engine.launch({headless:true});
+ try{for(const width of [320,390,768,1440]){
+  const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});await localOnly(p,site.origin);
+  try{
+   const contrast=el=>el.evaluate(node=>{const rgb=v=>v.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const f=lum(rgb(getComputedStyle(node).color)),b=lum(rgb(getComputedStyle(node).backgroundColor));return(Math.max(f,b)+.05)/(Math.min(f,b)+.05)});
+   const check=async(n)=>{await p.locator('#aria-story [aria-current=step]').waitFor();assert.match(await p.locator('.aria-story-stage-title').innerText(),new RegExp('Chapter '+n+' of 6'));assert.equal(await p.locator('#aria-story .aria-story-node').count(),6);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));assert.equal(await p.locator('#aria-story [aria-current=step]').count(),1);assert.ok(await contrast(p.locator('#aria-story [aria-current=step] .aria-story-number'))>=4.5,'active chapter contrast');if(await p.locator('.aria-story-primary').count())assert.ok(await contrast(p.locator('.aria-story-primary'))>=4.5,'chapter CTA contrast')};
+   await p.goto(site.origin+'/index.html');await check(1);await p.getByRole('link',{name:'Start the story →',exact:true}).click();await p.locator('#company-dashboard').waitFor();await check(2);assert.match(p.url(),/#company-dashboard$/);
+   for(let day=0;day<6;day++)await p.locator('#run-next').click();
+   assert.match(await p.locator('#run-insight-consequence').innerText(),/120%.*30%.*₹4,20,000/);
+   await p.locator('.aria-story-next').getByRole('link',{name:'Assess a sample team →',exact:true}).click();await p.locator('#ew-review').waitFor();await check(3);assert.match(await p.locator('#ew-review-output').innerText(),/129.0%/);
+   await p.getByRole('button',{name:'Compare who should do a task'}).click();await p.locator('#ew-confirm').check();await p.getByRole('button',{name:'Get my decision report'}).click();await p.locator('#ew-report').waitFor();assert.match(await p.locator('#ew-report-output').innerText(),/DELEGATE[\s\S]*Actions taken: 0/);
+   // No external call: the optional step is a safe, owner-operated setup, not a live test.
+   await p.locator('.aria-story-next').getByRole('link',{name:'Test an agent (optional) →',exact:true}).click();await p.locator('#ew-connect').waitFor();await check(4);assert.equal(await p.locator('#ct-consent').isChecked(),false);
+   await p.locator('.aria-story-next').getByRole('link',{name:'See recorded agent interactions →',exact:true}).click();await p.locator('#agent-network-overview').waitFor();await check(5);assert.match(await p.locator('#an-latest').innerText(),/Verified reply/);
+   await p.locator('.aria-story-next').getByRole('link',{name:'Review the evidence and limits →',exact:true}).click();await p.locator('#trust-authorization').waitFor();await check(6);assert.match(await p.locator('.aria-trust-intro').innerText(),/Not yet verified/);
+   await p.locator('.aria-story-next').getByRole('link',{name:'Start an assessment →',exact:true}).click();await p.locator('#ew-choice').waitFor();await check(3);
+   await p.getByRole('button',{name:'Connect & test',exact:true}).click();await p.locator('#ew-connect').waitFor();await check(4);assert.equal(await p.locator('#ct-consent').isChecked(),false);
+   await p.getByRole('button',{name:'Continue to team assessment (optional)'}).click();await p.locator('#ew-roster-panel').waitFor();await check(3);
+   // Skip the optional agent setup without loss of navigation.
+   await p.locator('.aria-story-next').getByRole('link',{name:'Skip to the Agent Network →',exact:true}).click();await p.locator('#agent-network-overview').waitFor();await check(5);
+   console.log('PASS full founder story',engine.name(),width);count++;
+  }finally{await p.close()}
+ }}finally{await browser.close()}
+}}finally{await site.close()}
+assert.equal(count,8);console.log('Customer story journeys:',count);

@@ -33,15 +33,6 @@ body.aria-cosmic[data-page="index"] .founder-compare>.founder-after{background:#
 body.aria-cosmic[data-page="index"] .founder-case-link{display:inline-flex;align-items:center;min-height:44px;color:#005b66!important;text-decoration:underline;text-underline-offset:4px;font-weight:800;font-size:14px}
 body.aria-cosmic[data-page="index"] main>.founder-section{box-sizing:border-box;width:100%;max-width:1440px;margin:0 auto;padding:clamp(22px,3vw,36px) clamp(20px,4vw,52px)!important}
 body.aria-cosmic[data-page="index"] .founder-section h2{font-size:clamp(23px,2.7vw,36px);line-height:1.15;margin:6px 0 16px;text-wrap:balance}
-.founder-path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
-body.aria-cosmic[data-page="index"] .founder-path-grid>.founder-path{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;width:auto!important;max-width:none!important;margin:0!important;min-width:0;box-sizing:border-box;padding:18px!important;background:#fff!important;border:1px solid #87b8b1;border-radius:14px;box-shadow:none;color:#173451}
-body.aria-cosmic[data-page="index"] .founder-path h2{font-size:20px;margin:8px 0 0!important;line-height:1.18;color:#173451!important;text-wrap:balance}
-body.aria-cosmic[data-page="index"] .founder-path p{margin:4px 0;font-size:14px;line-height:1.45;color:#294b60!important}
-body.aria-cosmic[data-page="index"] .founder-path-number{display:inline-grid;place-items:center;width:33px;height:33px;border-radius:7px;background:#ffda59;color:#173451!important;font-size:14px;font-weight:850}
-body.aria-cosmic[data-page="index"] .founder-path .founder-path-note{font-size:12px;font-weight:700;border-top:1px solid #d8e5e2;padding-top:9px;margin-top:8px;color:#365b71!important}
-body.aria-cosmic[data-page="index"] .founder-path .founder-path-action,body.aria-cosmic[data-page="index"] .founder-path .anc-action,body.aria-cosmic[data-page="index"] .founder-path .hra-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;background:#005b66!important;color:#fff!important;font-size:13px;font-weight:800;text-decoration:none!important;border:1px solid #005b66;border-radius:9px;padding:9px 10px;white-space:normal;text-align:center;margin-top:auto}
-body.aria-cosmic[data-page="index"] .founder-path .hra-network-actions{width:100%;margin-top:auto;gap:4px}
-body.aria-cosmic[data-page="index"] .founder-path .hra-network-replay a{display:inline-flex;align-items:center;min-height:44px;color:#005b66!important;font-size:12px}
 body.aria-cosmic[data-page="index"] .founder-film{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:24px;align-items:center;border-top:1px solid #d4e2df}
 body.aria-cosmic[data-page="index"] .founder-film .aria42-film{width:100%;margin:0;background:#173451;box-shadow:none}
 body.aria-cosmic[data-page="index"] #founder-guide{border-top:1px solid #d4e2df;padding-top:25px!important}
@@ -51,9 +42,9 @@ body.aria-cosmic[data-page="index"] .aria42-grid article{background:#fff!importa
 body.aria-cosmic[data-page="index"] .founder-resource-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:24px;align-items:center}
 body.aria-cosmic[data-page="index"] .founder-resource-links{display:grid;gap:4px}
 body.aria-cosmic[data-page="index"] .founder-resource-links a{display:flex;align-items:center;min-height:44px;background:#fff;border:1px solid #87b8b1;border-radius:8px;padding:8px 12px;color:#005b66!important;font-weight:750}
-@media(max-width:1050px){.founder-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media(max-width:760px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero,body.aria-cosmic[data-page="index"] .founder-film,body.aria-cosmic[data-page="index"] .founder-resource-row{grid-template-columns:minmax(0,1fr);gap:18px}body.aria-cosmic[data-page="index"] #discover h1{font-size:clamp(31px,7vw,44px)}}
-@media(max-width:480px){.founder-path-grid{grid-template-columns:1fr;gap:10px}body.aria-cosmic[data-page="index"] .founder-path-grid>.founder-path{padding:15px!important}body.aria-cosmic[data-page="index"] .founder-case{padding:15px}body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding:22px 16px!important}body.aria-cosmic[data-page="index"] main>.founder-section{padding-inline:16px!important}}
+@media(max-width:480px){body.aria-cosmic[data-page="index"] .founder-case{padding:15px}body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding:22px 16px!important}body.aria-cosmic[data-page="index"] main>.founder-section{padding-inline:16px!important}}
 /* Keep the decision and the four product routes near the first screen. */
 @media(min-width:761px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding-top:clamp(24px,3vw,44px)!important;padding-bottom:clamp(20px,2.8vw,40px)!important}}
 body.aria-cosmic[data-page="index"] #discover .actions{margin:12px 0 8px}
