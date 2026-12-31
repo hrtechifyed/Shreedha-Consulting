@@ -22,7 +22,7 @@ const surfaces=[
  {selector:'.leader-kicker',background:[255,249,219],minimum:4.5,description:'light section kicker'},
  {selector:'.leader-action.secondary',background:[20,40,59],minimum:4.5,description:'dark secondary action'},
  {selector:'.aria-global-brandcopy, .aria-global-brandcopy small',background:[255,255,255],minimum:4.5,description:'brand'},
- {selector:'.aria-contact-menu>summary',background:[234,240,255],minimum:4.5,description:'menu'}
+ {selector:'.aria-contact-menu>summary',background:[233,243,251],minimum:4.5,description:'menu'}
 ];
 for(const width of [375,768,1280]){
  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
