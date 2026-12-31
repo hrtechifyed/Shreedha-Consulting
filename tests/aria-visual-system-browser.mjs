@@ -41,8 +41,8 @@ try{for(const engine of [chromium,webkit]){
    },{peerGroups,width});
    checked++;const key=engine.name()+' '+width+' '+name;
    if(result.scrollWidth>result.width+5)issues.push(key+' overflow '+result.scrollWidth);
-   if(result.bodyBg!=='rgb(244, 246, 252)')issues.push(key+' canvas '+result.bodyBg);
-   if(!result.navColors.length||result.navColors.some(c=>c[0]!=='rgb(234, 240, 255)'||c[1]!=='rgb(23, 39, 68)'))issues.push(key+' navigation palette '+JSON.stringify(result.navColors));
+   if(result.bodyBg!=='rgb(245, 248, 252)')issues.push(key+' canvas '+result.bodyBg);
+   if(!result.navColors.length||result.navColors.some(c=>c[0]!=='rgb(233, 243, 251)'||c[1]!=='rgb(32, 52, 74)'))issues.push(key+' navigation palette '+JSON.stringify(result.navColors));
    for(const g of result.groups){if(g.topDelta>3||g.widthDelta>3||g.heightDelta>3)issues.push(key+' peer cards '+JSON.stringify(g))}
    if(result.founder){
     const cards=result.founder;
@@ -51,7 +51,7 @@ try{for(const engine of [chromium,webkit]){
     const rows=width>=1051?[cards]:width>=601?[cards.slice(0,2),cards.slice(2)]:cards.map(c=>[c]);
     for(const row of rows){const base=row[0].card.y;
      if(row.length>1){for(const k of ['card','heading','note','primary','secondary'])if(spread(row.map(x=>x[k]),'y')>2)issues.push(key+' founder '+k+' misaligned');}
-     for(const c of row){if(c.background!=='rgb(255, 255, 255)'||c.color[0]!=='rgb(37, 74, 194)'||Math.abs(c.primary.h-50)>2||Math.abs(c.secondary.h-38)>2)issues.push(key+' founder color or CTA size '+JSON.stringify(c));if(c.secondary.bottom>c.card.bottom+1)issues.push(key+' clipped founder card content')}
+     for(const c of row){if(c.background!=='rgb(255, 255, 255)'||c.color[0]!=='rgb(8, 99, 186)'||Math.abs(c.primary.h-50)>2||Math.abs(c.secondary.h-38)>2)issues.push(key+' founder color or CTA size '+JSON.stringify(c));if(c.secondary.bottom>c.card.bottom+1)issues.push(key+' clipped founder card content')}
     }
     if(engine===chromium)await p.locator('#product-paths').screenshot({path:'visual-system-evidence/home-cards-'+width+'.png',animations:'disabled'});
    }
