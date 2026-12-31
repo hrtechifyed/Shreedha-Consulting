@@ -248,3 +248,30 @@ body.aria-global-enabled .aria-trust-intro .trust-intro-fact p{font-size:14px;li
 body.aria-global-enabled .aria-trust-intro .trust-intro-fact:last-child{background:#fff4c6!important;border-color:#ad8400}
 @media(min-width:900px){body.aria-global-enabled .aria-trust-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;max-width:1280px;width:min(calc(100% - 32px),1280px)}}
 @media(max-width:899px){body.aria-global-enabled .aria-trust-intro .trust-intro-facts{margin-top:16px}}
+
+/* Product-first task navigation. Six mobile destinations, with short labels and large tap targets. */
+#aria-global-nav .aria-nav-inner{width:min(1360px,calc(100% - 28px));gap:14px}
+#aria-global-nav .aria-global-links{gap:5px}
+#aria-global-nav .aria-global-link{padding-inline:11px}
+#aria-global-nav .aria-contact-panel{background:#fffdf6;border-color:#b9cfca;box-shadow:0 10px 30px #17345129}
+@media(min-width:861px) and (max-width:1020px){
+ #aria-global-nav .aria-nav-inner{gap:8px;width:calc(100% - 20px)}
+ #aria-global-nav .aria-global-links{gap:3px}
+ #aria-global-nav .aria-global-link{padding:9px 7px;font-size:12px}
+ #aria-global-nav .aria-global-brand{gap:6px}
+ #aria-global-nav .aria-contact-menu>summary{padding:8px 10px;font-size:12px}
+}
+@media(max-width:860px){
+ .aria-mobile-bottom-dock{grid-template-columns:44px minmax(56px,1.2fr) repeat(4,minmax(0,1fr));gap:4px;padding-inline:5px;background:#fff9e8}
+ body .aria-mobile-bottom-dock a{min-height:48px;padding:5px 1px;border-radius:8px;min-width:0;font-size:10px;gap:2px;line-height:1.1}
+ body .aria-mobile-bottom-dock a svg{width:18px;height:18px;flex:none}
+ body .aria-mobile-bottom-dock a span{font-size:10px;white-space:nowrap}
+}
+
+#aria-global-nav .aria-contact-menu>summary[data-section-active=true]{box-shadow:inset 0 -3px #102b42}
+/* Narrow phones keep all five tasks plus Home without clipped labels. */
+@media(max-width:350px){
+ .aria-mobile-bottom-dock{grid-template-columns:44px minmax(52px,1.1fr) repeat(4,minmax(0,1fr));gap:3px;padding-inline:3px}
+ body .aria-mobile-bottom-dock a{padding-inline:0;min-width:0}
+ body .aria-mobile-bottom-dock a span{font-size:9px;letter-spacing:-.025em;max-width:100%;white-space:nowrap}
+}

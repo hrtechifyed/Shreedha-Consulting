@@ -302,3 +302,9 @@ body.aria-cosmic.aria-global-enabled[data-page="studio"] .beginner-banner[aria-l
   color:#fff!important;
   -webkit-text-fill-color:currentColor!important;
 }
+
+/* Founder-first canvas: retain sunshine/teal accents without saturating entire screens. */
+body.aria-cosmic{background:#f6faf9!important}
+body.aria-cosmic::before{background:none}
+body.aria-cosmic[data-page] #aria-global-nav{background:#fff9e8!important;border-bottom-color:#c88d23}
+body.aria-cosmic footer[data-aria-unified=true]{background:#f0f8f5!important;border-top-color:#278b8b!important}

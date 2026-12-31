@@ -128,6 +128,8 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium webkit
+      - name: Verify founder-first product journeys, direct tasks, and hero contrast
+        run: node tests/aria-founder-product-browser.mjs
       - name: Verify circular footer logo and mobile viewport
         run: node tests/mobile-footer.mjs
       - name: Verify local leader journey, custom case and ROI in Chromium and WebKit
@@ -157,3 +159,4 @@ jobs:
 
       - name: Verify simplified desktop and mobile UX across affected pages
         run: node tests/aria-responsive-ux-browser.mjs
+

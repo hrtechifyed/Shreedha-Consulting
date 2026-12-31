@@ -151,7 +151,7 @@ test('each page uses the current contrast theme and plain ARIA wordmark',()=>{
   for(const page of pages){
     const html=read(page);
     assert.ok(html.includes('data-page="'+page.slice(0,-5)+'"'),page);
-    assert.ok(html.includes('aria-cosmic-theme.css?v=aria417-readable'),page);
+    assert.ok(html.includes('aria-cosmic-theme.css?v=aria418-founder'),page);
     assert.doesNotMatch(html,/ARIA\s*(?:<span[^>]*>)?\s*[✨✧✦★]/u,page);
   }
   assert.doesNotMatch(read('aria-cosmic-theme.css'),/aria-cosmic-intro::before\s*\{[^}]*[✨✧✦★]/u);
