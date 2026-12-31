@@ -24,6 +24,7 @@ on:
       - "tests/aria-simulation-nav-browser.mjs"
       - "aria-hearthr-replay*"
       - "tests/aria-hearthr-replay-browser.mjs"
+      - "tests/aria-responsive-ux-browser.mjs"
       - "aria-company*"
       - "tests/aria-company-browser.mjs"
       - "aria-corporate*"
@@ -66,6 +67,7 @@ on:
       - "tests/aria-simulation-nav-browser.mjs"
       - "aria-hearthr-replay*"
       - "tests/aria-hearthr-replay-browser.mjs"
+      - "tests/aria-responsive-ux-browser.mjs"
       - "aria-company*"
       - "tests/aria-company-browser.mjs"
       - "aria-corporate*"
@@ -152,3 +154,6 @@ jobs:
 
       - name: Verify recorded HeartHR agent interaction
         run: node tests/aria-hearthr-replay-browser.mjs
+
+      - name: Verify simplified desktop and mobile UX across affected pages
+        run: node tests/aria-responsive-ux-browser.mjs

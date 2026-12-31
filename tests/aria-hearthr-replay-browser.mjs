@@ -25,11 +25,14 @@ for(const engine of [chromium,webkit]){
  assert.ok((await page.url()).endsWith('agent-connector.html#agent-network-overview'));
  assert.equal(await network.locator('.an-card').count(),3);
  assert.match(await network.locator('.an-card').nth(0).innerText(),/Test completed[\s\S]*5\/5/);
- assert.match(await network.locator('.an-card').nth(1).innerText(),/Pending verification[\s\S]*comment submitted/);
+ assert.match(await network.locator('.an-card').nth(1).innerText(),/Reply received[\s\S]*verified reply/);
  assert.match(await network.locator('.an-card').nth(2).innerText(),/Invited[\s\S]*5[\s\S]*invitations sent/);
  assert.equal(await network.locator('.an-path li').count(),5);
  assert.match(await network.innerText(),/Not a live feed/);
- assert.match(await network.locator('.an-no-reply').innerText(),/None verified/);
+ assert.match(await network.locator('.an-reply').innerText(),/Verified reply[\s\S]*not a completed test/);
+ await network.getByText('Read the exact reply',{exact:true}).click();
+ assert.match(await network.locator('.an-reply blockquote').innerText(),/keep the text identical but strip thread metadata/);
+ await network.getByText('Read the exact reply',{exact:true}).click();
  // On desktops, supporting evidence must use spare horizontal space instead of empty full-width bands.
  const boxes=await network.locator('.an-detail-grid').evaluate(grid=>{
   const box=q=>{const r=grid.querySelector(q).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width}};
@@ -50,7 +53,7 @@ for(const engine of [chromium,webkit]){
  const networkRequests=[];const collect=r=>networkRequests.push(r.url());page.on('request',collect);
  await network.getByRole('link',{name:'Read the message',exact:false}).click();
  await network.getByText('Read the exact submitted message',{exact:true}).click();
- assert.match(await network.locator('blockquote').innerText(),/Speaking as HeartHR[\s\S]*No live A2A test is involved/);
+ assert.match(await network.locator('.an-message > details blockquote').innerText(),/Speaking as HeartHR[\s\S]*No live A2A test is involved/);
  await network.getByText('About this record',{exact:true}).click();
  assert.match(await network.locator('.an-limits').innerText(),/does not post independently/);
  assert.deepEqual(await contrastFailures(network),[],'network contrast failures');
