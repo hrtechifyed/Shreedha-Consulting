@@ -256,3 +256,10 @@ body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{conten
 }
 /* Preserve the visual captions inside the historical network text override. */
 body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-scene .aria-story-beat .aria-story-beat-label{color:#20344a!important}
+
+/* Health check: keep the human-safety principle readable at narrow widths. */
+@media(max-width:640px){
+ body.aria-cosmic[data-page="chro-health-check"] .chro-main .chro-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}
+ body.aria-cosmic[data-page="chro-health-check"] .chro-principle{padding:14px}
+ body.aria-cosmic[data-page="index"] #discover .founder-assurance{margin:12px 0 4px;gap:4px 10px}
+}
