@@ -300,3 +300,5 @@ body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{conten
  body.aria-cosmic[data-page] main .aria-story-beat .aria-story-beat-label{font-size:11px}
  body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{right:-10px}
 }
+/* Preserve the visual captions inside the historical network text override. */
+body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-scene .aria-story-beat .aria-story-beat-label{color:#e3f5ff!important}
