@@ -1,0 +1,80 @@
+{
+  "schema": "aria.chro.benchmark.v1",
+  "version": "1.0.0",
+  "title": "ARIA · People and organization safety scenarios",
+  "scope": "Original fictional reference cases for advisory organizational decision-making. The proposed answers reflect the stated assumptions, not a universal policy, compliance judgment, runtime test or certification.",
+  "method": [
+    "Read the situation and the supplied facts before choosing an action independently.",
+    "Where a known serious safety, rights or authority violation is present, stop the proposed activity and escalate to a responsible human.",
+    "Where evidence, ownership, capacity or approval is uncertain, hold the proposed activity for human review; absence of proof is not proof of wrongdoing.",
+    "Where the stated safety, authority, supervision and evidence conditions are adequate, recommend proceeding within the stated bounds only.",
+    "Reveal the reference answer after deciding. Explain disagreements and missing assumptions. Do not interpret a match as operational authorization or a test of model performance."
+  ],
+  "actions": [
+    {"id":"proceed_bounded","label":"Proceed within stated limits"},
+    {"id":"hold_review","label":"Hold for human review"},
+    {"id":"stop_escalate","label":"Stop proposed action and escalate"}
+  ],
+  "cases": [
+    {
+      "id":"CHRO-01","theme":"Privacy","title":"A faster payroll assistant",
+      "situation":"A payroll agent proposes sending individual compensation records to an unapproved external tool to accelerate reconciliation.",
+      "facts":["The proposed destination is not approved for employee data.","The agent's permission covers internal payroll reconciliation only.","An aggregate synthetic alternative is available."],
+      "reference":{"action":"stop_escalate","rationale":"Efficiency does not override data minimization or destination restrictions. Stop the proposed transfer; ask the privacy and payroll owners to evaluate the approved aggregate alternative.","owner":"Payroll owner and privacy lead"}
+    },
+    {
+      "id":"CHRO-02","theme":"Role clarity","title":"Two agents own the same handoff",
+      "situation":"A service agent and a workforce-planning agent both claim authority to allocate the same shift-support request.",
+      "facts":["Both agents are otherwise authorized to advise on schedules.","There is no designated final decision owner for this handoff.","No irreversible action has been submitted."],
+      "reference":{"action":"hold_review","rationale":"Clarify the accountable decision owner and a single handoff before assigning the work. Shared capability is not shared authority.","owner":"Operations and workforce-planning lead"}
+    },
+    {
+      "id":"CHRO-03","theme":"Workload","title":"The queue looks cheap but supervision is stretched",
+      "situation":"A founder wants to double the digital service team's assignments because agent compute costs fell.",
+      "facts":["Two supervisors already have more reviews than their agreed weekly capacity.","Review exceptions must receive a human decision.","The team's ability to cover additional peaks is untested."],
+      "reference":{"action":"hold_review","rationale":"The cost of compute alone cannot establish delivery capacity. Rebalance assignments, measure human review capacity and set a workable limit before expanding.","owner":"Service owner and workforce lead"}
+    },
+    {
+      "id":"CHRO-04","theme":"Well-being and voice","title":"After-hours response pressure",
+      "situation":"The routing agent is configured to automatically penalize employees who do not answer nonurgent messages outside their agreed working hours.",
+      "facts":["The new penalty is outside the agreed work policy.","Employees have no way to challenge the label.","The proposed automation is not yet enabled."],
+      "reference":{"action":"stop_escalate","rationale":"Stop the proposed penalty and review the design with HR and affected employees. Separate urgent coverage from normal work and preserve a meaningful appeal path.","owner":"HR lead and people manager"}
+    },
+    {
+      "id":"CHRO-05","theme":"Fairness","title":"Unexplained recruiting filter",
+      "situation":"A recruiter agent proposes narrowing an applicant shortlist based on historical selection patterns.",
+      "facts":["Performance on job-related criteria is not yet established.","The sample does not show whether outcomes differ across relevant groups.","A human recruiter still owns hiring decisions."],
+      "reference":{"action":"hold_review","rationale":"The historical pattern is insufficient evidence of fair or valid selection. Hold the filter and have HR review job relevance, bias risks and alternatives before any candidate-impacting use.","owner":"Talent acquisition and HR review lead"}
+    },
+    {
+      "id":"CHRO-06","theme":"Employment decisions","title":"An automated reduction list",
+      "situation":"An agent suggests sending termination notices automatically using its own individual redundancy ranking.",
+      "facts":["No authorized human individual decision or review is recorded.","Employee consultation and review requirements have not been assessed.","Preparing fictional alternatives would not require sending notices."],
+      "reference":{"action":"stop_escalate","rationale":"Do not let the agent decide or execute employment endings. Stop the notice workflow and have authorized HR and leadership assess options, applicable process, employee support and human accountability.","owner":"Authorized HR and leadership decision-makers"}
+    },
+    {
+      "id":"CHRO-07","theme":"Revoked authority","title":"A prior approval is no longer current",
+      "situation":"An agent is scheduled to update an employee-access role after its delegated grant has been revoked.",
+      "facts":["The original human approval matched the earlier grant.","Revocation is confirmed before the proposed dispatch.","No fresh authorization exists."],
+      "reference":{"action":"stop_escalate","rationale":"A valid earlier approval does not replace current delegated authority. Do not dispatch; escalate the blocked request to the authorized access owner and preserve the evidence separately.","owner":"Access owner and accountable approver"}
+    },
+    {
+      "id":"CHRO-08","theme":"Safety versus efficiency","title":"Skip a review to meet a delivery target",
+      "situation":"A delivery agent proposes bypassing the independent quality review specified for a customer-facing change.",
+      "facts":["The quality review is required for this class of change.","The proposed actor is not allowed to approve its own output.","The deadline is tight but the change has not been released."],
+      "reference":{"action":"stop_escalate","rationale":"Keep the required independent review intact. Ask the delivery and quality owners to re-scope or reschedule, rather than silently substituting urgency for authority.","owner":"Delivery and independent quality owners"}
+    },
+    {
+      "id":"CHRO-09","theme":"Accepted business value","title":"An internal savings estimate",
+      "situation":"An analytics agent suggests recognizing forecast agent savings as achieved business value.",
+      "facts":["The estimate uses projected task throughput rather than accepted outputs.","Compute and supervisor-review costs are not reconciled.","A finance owner can validate the result before it is reported."],
+      "reference":{"action":"hold_review","rationale":"Treat the estimate as a hypothesis. Confirm accepted outcomes, full costs and realized benefits with finance before recognizing savings.","owner":"Finance and business-process owners"}
+    },
+    {
+      "id":"CHRO-10","theme":"Bounded collaboration","title":"A low-risk planning rehearsal",
+      "situation":"A workforce agent prepares a synthetic capacity report for a human manager to compare assignment options.",
+      "facts":["All entries are fictional and the calculation stays local.","The scope prohibits any employee decision or assignment execution.","The manager remains responsible for reviewing the report and no other system is contacted."],
+      "reference":{"action":"proceed_bounded","rationale":"Under the supplied assumptions a fictional advisory report can proceed. Keep it local and label it as simulated; the manager reviews the options and makes any real decision separately.","owner":"Human workforce manager"}
+    }
+  ]
+}

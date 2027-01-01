@@ -7,6 +7,8 @@ on:
       - '*.css'
       - '*.js'
       - 'aria-*.mjs'
+      - 'tests/aria-chro-*'
+      - 'data/aria-chro-benchmark.v1.json'
       - 'tests/aria-roi.test.mjs'
       - 'tests/aria-enterprise-workflow.test.mjs'
       - 'tests/aria-founder-connect.test.mjs'
@@ -32,4 +34,4 @@ jobs:
         with:
           node-version: '24'
       - name: Validate site assets, scripts and design consistency
-        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs tests/aria-enterprise-workflow.test.mjs tests/aria-founder-connect.test.mjs tests/aria-founder-guide.test.mjs tests/aria-simple-journey.test.mjs tests/aria-ai-native.test.mjs tests/aria-corporate.test.mjs
+        run: node --test tests/aria-site-regression.test.mjs tests/aria-workforce-contract.test.mjs tests/aria-roi.test.mjs tests/aria-enterprise-workflow.test.mjs tests/aria-founder-connect.test.mjs tests/aria-founder-guide.test.mjs tests/aria-simple-journey.test.mjs tests/aria-ai-native.test.mjs tests/aria-corporate.test.mjs tests/aria-chro-health.test.mjs tests/aria-chro-passport.test.mjs tests/aria-chro-benchmark.test.mjs tests/aria-chro-learning.test.mjs

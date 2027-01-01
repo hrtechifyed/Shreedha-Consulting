@@ -12,6 +12,9 @@ on:
       - "tests/mobile-footer.mjs"
       - "tests/leader-journey.mjs"
       - "aria-enterprise-workflow*"
+      - "aria-chro*"
+      - "data/aria-chro-benchmark.v1.json"
+      - "tests/aria-chro-*"
       - "tests/aria-enterprise-browser.mjs"
       - "aria-founder-connect.mjs"
       - "tests/aria-founder-connect-browser.mjs"
@@ -55,6 +58,9 @@ on:
       - "tests/mobile-footer.mjs"
       - "tests/leader-journey.mjs"
       - "aria-enterprise-workflow*"
+      - "aria-chro*"
+      - "data/aria-chro-benchmark.v1.json"
+      - "tests/aria-chro-*"
       - "tests/aria-enterprise-browser.mjs"
       - "aria-founder-connect.mjs"
       - "tests/aria-founder-connect-browser.mjs"
@@ -176,6 +182,8 @@ jobs:
         run: node tests/aria-visual-system-browser.mjs
       - name: Verify the linked customer story from simulation to decision
         run: node tests/aria-customer-story-browser.mjs
+      - name: Verify CHRO health, passport, benchmark, learning and design partners
+        run: node tests/aria-chro-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
