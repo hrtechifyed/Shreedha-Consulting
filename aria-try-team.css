@@ -40,8 +40,8 @@ body.aria-cosmic[data-page="index"] #discover .at-advice small{font-size:11px}
 body.aria-cosmic[data-page="index"] #discover .aria-team-demo>a{min-height:34px;font-size:12px;color:#07508f!important}
 body.aria-cosmic[data-page="index"] #discover .founder-direct{margin:3px 0!important;font-size:13px;line-height:1.35}
 @media(max-width:1050px) and (min-width:761px), (max-width:480px){
- body.aria-cosmic[data-page="index"] #discover .at-agent{grid-template-columns:22px minmax(0,1fr) 54px;grid-template-rows:auto auto auto;grid-template-areas:"icon name pct" "icon role pct" "meter meter state";gap:3px 8px;padding:9px 8px}
- body.aria-cosmic[data-page="index"] #discover .at-agent .at-state{text-align:right}
+ body.aria-cosmic[data-page="index"] #discover .at-agent{grid-template-columns:22px minmax(0,1fr) 96px;grid-template-rows:auto auto auto;grid-template-areas:"icon name pct" "icon role pct" "meter meter state";gap:3px 8px;padding:9px 8px}
+ body.aria-cosmic[data-page="index"] #discover .at-agent .at-state{text-align:right;white-space:normal;overflow-wrap:normal}
 }
 @media(max-width:760px){
  body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1{max-width:none;font-size:clamp(29px,7vw,44px)!important}

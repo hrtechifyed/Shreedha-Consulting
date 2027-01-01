@@ -15,6 +15,7 @@ try{for(const engine of [chromium,webkit]){
    assert.match(await p.locator('#discover .founder-lead').innerText(),/digital assistants.*human oversight/);
    await p.locator('#at-allowed:enabled').waitFor();
    assert.deepEqual(await p.locator('.at-pct').allTextContents(),['129%','72%','42%']);
+   if(width<=480)for(const state of await p.locator('.at-state').all())assert.ok(await state.evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1}),'mobile workload state fits in one line');
    assert.match(await p.locator('#at-advice').innerText(),/Give new work to Brook[\s\S]*72% → 86%[\s\S]*Atlas remains overloaded/);
    await p.locator('#at-denied').click();assert.equal(await p.locator('#at-advice').getAttribute('data-decision'),'BLOCK');assert.match(await p.locator('#at-detail').innerText(),/cannot override human authority/);assert.match(await p.locator('#at-limit').innerText(),/No work executed/);
    await p.locator('#at-allowed').click();assert.equal(await p.locator('#at-advice').getAttribute('data-decision'),'DELEGATE');
