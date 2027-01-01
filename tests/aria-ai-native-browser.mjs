@@ -11,7 +11,7 @@ try{
   const p=await b.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await localOnly(p,site.origin);
   try{
    await p.goto(site.origin+'/index.html',{waitUntil:'domcontentloaded'});await p.locator('#aria-global-nav').waitFor();
-   const homeLink=p.getByRole('link',{name:'Start the story →',exact:true});
+   const homeLink=p.getByRole('link',{name:'Open simulation →',exact:true});
    assert.equal(await homeLink.isVisible(),true);
    assert.ok(await ratio(homeLink)>=4.5,'home CTA contrast');
    assert.ok(await ratio(p.locator('#ai-native-intro h2'))>=4.5,'home intro heading');
@@ -25,7 +25,7 @@ try{
    await p.locator('#anc-detail-snapshot > summary').click();
    await p.locator('#anc-detail-story > summary').click();
    await p.locator('#anc-detail-growth > summary').click();
-   assert.equal(await p.locator('h1').innerText(),'The AI-Native Company Experiment');
+   assert.equal(await p.locator('h1').innerText(),'AI company simulation');
    assert.equal(await p.locator('.anc-chapters article').count(),6);
    assert.match(await p.locator('#snapshot').innerText(),/\$3,056\s*₹2.75L/);
    assert.match(await p.locator('#snapshot').innerText(),/\$5,911\s*₹5.32L/);
@@ -70,7 +70,7 @@ try{
    assert.ok(await ratio(how.locator('li').first())>=4.5,'guided instruction contrast');
    assert.equal(await p.locator('footer .aria-footer-hrtechify-logo').count(),1);
    await p.reload();await p.locator('#anc-choices').waitFor();assert.equal(await p.locator('#anc-results article:visible').count(),0);
-   await p.goto(site.origin+'/aria-explore.html',{waitUntil:'domcontentloaded'});assert.equal(await p.getByRole('link',{name:'Explore the AI-Native Company Experiment',exact:true}).isVisible(),true);
+   await p.goto(site.origin+'/aria-explore.html',{waitUntil:'domcontentloaded'});assert.equal(await p.getByRole('link',{name:'Open company simulation',exact:true}).isVisible(),true);
    console.log('PASS AI-native company founder story',engine.name(),width);n++;
   }finally{await p.close()}
  }}finally{await b.close()}

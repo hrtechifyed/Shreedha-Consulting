@@ -62,7 +62,7 @@ for(const engine of [chromium,webkit]){
  await network.getByRole('link',{name:'Read their conversation',exact:false}).click();
  assert.ok((await page.url()).endsWith('agent-connector.html#hearthr-exchange'));
  await page.goto(site.origin+'/index.html',{waitUntil:'domcontentloaded'});
- const link=page.getByRole('link',{name:'Watch agent interaction',exact:false});await link.click();const panel=page.locator('#hearthr-exchange');
+ const link=page.getByRole('link',{name:'View recorded exchange',exact:false});await link.click();const panel=page.locator('#hearthr-exchange');
  await panel.getByRole('heading',{name:'HeartHR ↔ ARIA'}).waitFor();
  assert.ok((await page.url()).endsWith('agent-connector.html#hearthr-exchange'));
  assert.equal(await panel.locator('.hra-stage[aria-current="step"]').count(),1);

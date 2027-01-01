@@ -11,10 +11,11 @@ try{for(const engine of [chromium,webkit]){
   try{
    const home=async()=>{await p.goto(site.origin+'/index.html');await p.locator('#aria-global-nav').waitFor()};
    await home();
-   assert.match(await p.locator('main h1').innerText(),/Lead your AI team with confidence/);
+   assert.match(await p.locator('main h1').innerText(),/Understand your AI workforce. Stay in control./);
    assert.match(await p.locator('#discover .founder-lead').innerText(),/digital assistants.*human oversight/);
    await p.locator('#at-allowed:enabled').waitFor();
    assert.deepEqual(await p.locator('.at-pct').allTextContents(),['129%','72%','42%']);
+   if(width<=480)for(const state of await p.locator('.at-state').all())assert.ok(await state.evaluate(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length===1}),'mobile workload state fits in one line');
    assert.match(await p.locator('#at-advice').innerText(),/Give new work to Brook[\s\S]*72% → 86%[\s\S]*Atlas remains overloaded/);
    await p.locator('#at-denied').click();assert.equal(await p.locator('#at-advice').getAttribute('data-decision'),'BLOCK');assert.match(await p.locator('#at-detail').innerText(),/cannot override human authority/);assert.match(await p.locator('#at-limit').innerText(),/No work executed/);
    await p.locator('#at-allowed').click();assert.equal(await p.locator('#at-advice').getAttribute('data-decision'),'DELEGATE');
@@ -24,7 +25,7 @@ try{for(const engine of [chromium,webkit]){
    assert.ok(await p.locator('#product-paths').evaluate(e=>e.compareDocumentPosition(document.querySelector('#film'))&Node.DOCUMENT_POSITION_FOLLOWING));
    assert.ok(await p.locator('#film').evaluate(e=>e.compareDocumentPosition(document.querySelector('#founder-guide'))&Node.DOCUMENT_POSITION_FOLLOWING));
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
-   for(const selector of ['main h1','.at-agent strong','.at-pct','.at-advice strong','.at-choice button','.founder-path .founder-path-action','.founder-path .hra-link']){
+   for(const selector of ['main h1','.aria-team-demo .founder-case-link','.at-agent strong','.at-pct','.at-advice strong','.at-choice button','.founder-path .founder-path-action','.founder-path .hra-link']){
     for(const el of await p.locator(selector).all())assert.ok(await ratio(el)>=4.5,selector+' contrast '+width);
    }
    const primary=()=>width>860?p.locator('#aria-global-nav .aria-global-links'):p.locator('.aria-mobile-bottom-dock');

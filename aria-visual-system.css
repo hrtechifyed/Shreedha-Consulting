@@ -183,7 +183,7 @@ body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .actions .btn.s
 body.aria-cosmic[data-page="index"] #discover .founder-case{background:#102a45!important;border:1px solid #31597e!important;border-radius:18px!important;box-shadow:0 16px 40px #102a4526}
 body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-kicker{background:#153d5d!important;color:#bcecff!important;border-color:#427395}
 body.aria-cosmic[data-page="index"] #discover .founder-case figcaption h2{color:#fff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-link{color:#8adcff!important}
+body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-link{color:#07508f!important}
 body.aria-cosmic[data-page="index"] #discover .founder-assurance{display:flex;flex-wrap:wrap;gap:6px 13px;list-style:none;padding:0;margin:18px 0 10px;color:#445970!important}
 body.aria-cosmic[data-page="index"] #discover .founder-assurance li{font-size:12px;color:#445970!important;font-weight:700}
 body.aria-cosmic[data-page="index"] #discover .founder-assurance li::before{content:'✓';color:#07508f;font-weight:900;margin-right:5px}
@@ -266,3 +266,37 @@ body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-stor
 
 /* The mobile menu and dock use the same clear outline. */
 @media(max-width:860px){body.aria-cosmic[data-page] #aria-global-nav .aria-contact-menu>summary{border-color:#c1d8ef!important}}
+
+/* Enterprise finish: business content first, restrained controls, neutral workspace. */
+:root{--aria-v-radius:8px;--aria-v-gap:14px}
+body.aria-cosmic[data-page] #aria-global-nav .aria-global-brandcopy{font-weight:760;letter-spacing:-.02em}
+body.aria-cosmic[data-page] #aria-global-nav .aria-global-brandcopy small{font-weight:580}
+body.aria-cosmic[data-page] #aria-global-nav .aria-global-logo{border-radius:6px}
+body.aria-cosmic[data-page] #aria-global-nav .aria-global-links a{font-weight:650}
+body.aria-cosmic[data-page] main h1,body.aria-cosmic[data-page] main h2,body.aria-cosmic[data-page] main h3{font-weight:710;letter-spacing:-.025em}
+body.aria-cosmic[data-page]:not([data-page="index"]) main h1{font-size:clamp(29px,3.4vw,46px)!important;font-weight:730!important;letter-spacing:-.035em!important}
+body.aria-cosmic[data-page] main :is(.btn,.leader-action,.anc-action,.founder-path-action,.hra-link,.guide-link){border-radius:6px!important;text-shadow:none!important}
+body.aria-cosmic[data-page] main :is(.card,.panel,.tile,.step,.report-card,.feature,.module,.leader-card,.an-card,.ew-choice-card,.run-panel){border-radius:8px!important;box-shadow:none}
+body.aria-cosmic[data-page] main :is(.card,.panel,.tile,.step,.feature):hover{transform:none;box-shadow:none}
+body.aria-cosmic[data-page] main :is(.leader-kicker,.anc-kicker,.eyebrow,.wi-kicker,.aria4-kicker){letter-spacing:.06em;font-weight:700}
+body.aria-cosmic[data-page] main .eyebrow::before{content:none}
+body.aria-cosmic[data-page] main .aria-story-next{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;max-width:100%;padding:15px 16px!important;margin:20px 0!important;border:1px solid #d8e1ea!important;border-radius:8px;background:#fff!important;box-shadow:none}
+body.aria-cosmic[data-page] main .aria-story-next-title{font-size:14px!important;font-weight:700;color:#20344a!important;margin:0!important}
+body.aria-cosmic[data-page] main .aria-story-next-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+body.aria-cosmic[data-page] main .aria-story-next-actions>a{min-height:44px;font-size:13px;font-weight:700;border-radius:6px}
+body.aria-cosmic[data-page="enterprise-workflow"] main.enterprise{max-width:1280px}
+body.aria-cosmic[data-page="enterprise-workflow"] .ew-choice-card{border-radius:8px}
+body.aria-cosmic[data-page="agent-connector"] #agent-network-overview{background:#fff!important;border-radius:8px}
+body.aria-cosmic[data-page="ai-native-company"] .anc-hero{background:#fff!important;border-radius:8px}
+body.aria-cosmic[data-page="index"] #product-paths{background:#f5f8fc;border-bottom:1px solid #d8e1ea}
+body.aria-cosmic[data-page="index"] .founder-path-grid>article.founder-path{border-radius:8px!important}
+body.aria-cosmic[data-page="index"] .founder-path-grid .founder-path-number{background:#e9f3fb;border-radius:6px}
+body.aria-cosmic[data-page="index"] .founder-card-actions>a{border-radius:6px!important}
+body.aria-cosmic[data-page="index"] .founder-section h2{font-weight:730;letter-spacing:-.035em}
+@media(max-width:640px){
+ body.aria-cosmic[data-page] main .aria-story-next{align-items:flex-start}
+ body.aria-cosmic[data-page] main .aria-story-next-actions{width:100%;display:grid;grid-template-columns:1fr}
+}
+body.aria-cosmic[data-page="index"] #product-paths .founder-direct{margin:0 0 14px!important;display:flex;gap:5px;flex-wrap:wrap}
+body.aria-cosmic[data-page="ai-native-company"] .anc-hero-art>div{padding:clamp(20px,4vw,36px);border-radius:8px;background:#f5f8fc!important}
+body.aria-cosmic[data-page="ai-native-company"] .anc-hero{padding:clamp(20px,3vw,36px)}
