@@ -13,6 +13,8 @@ on:
       - "tests/leader-journey.mjs"
       - "aria-enterprise-workflow*"
       - "aria-chro*"
+      - "aria-try-team*"
+      - "tests/aria-try-team.test.mjs"
       - "data/aria-chro-benchmark.v1.json"
       - "tests/aria-chro-*"
       - "tests/aria-enterprise-browser.mjs"
@@ -59,6 +61,8 @@ on:
       - "tests/leader-journey.mjs"
       - "aria-enterprise-workflow*"
       - "aria-chro*"
+      - "aria-try-team*"
+      - "tests/aria-try-team.test.mjs"
       - "data/aria-chro-benchmark.v1.json"
       - "tests/aria-chro-*"
       - "tests/aria-enterprise-browser.mjs"
@@ -134,8 +138,6 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium webkit
-      - name: Verify founder-first product journeys, direct tasks, and hero contrast
-        run: node tests/aria-founder-product-browser.mjs
       - name: Verify circular footer logo and mobile viewport
         run: node tests/mobile-footer.mjs
       - name: Verify local leader journey, custom case and ROI in Chromium and WebKit
@@ -178,6 +180,8 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium webkit
+      - name: Verify founder-first product journeys, direct tasks, and hero contrast
+        run: node tests/aria-founder-product-browser.mjs
       - name: Check every page and real peer-card geometry in both engines
         run: node tests/aria-visual-system-browser.mjs
       - name: Verify the linked customer story from simulation to decision
