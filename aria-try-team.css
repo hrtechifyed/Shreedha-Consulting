@@ -35,11 +35,9 @@ body.aria-cosmic[data-page="index"] #discover .at-advice :is(p,small){margin:0;f
 body.aria-cosmic[data-page="index"] #discover .at-advice small{font-size:11px}
 body.aria-cosmic[data-page="index"] #discover .aria-team-demo>a{min-height:34px;font-size:12px}
 body.aria-cosmic[data-page="index"] #discover .founder-direct{margin:3px 0!important;font-size:13px;line-height:1.35}
-body.aria-cosmic[data-page="index"] .founder-path-grid>article.founder-path{grid-template-rows:34px minmax(44px,auto) 1fr minmax(36px,auto) 96px!important}
 @media(max-width:760px){
  body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1{max-width:none}
  body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .actions{margin:10px 0;display:grid;grid-template-columns:1fr 1fr}
  body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .actions .btn{font-size:12px;padding:8px!important;min-height:44px}
  body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .founder-lead{font-size:15px}
 }
-@media(max-width:600px){body.aria-cosmic[data-page="index"] .founder-path-grid>article.founder-path{grid-template-rows:28px auto auto auto auto!important}}
