@@ -6,7 +6,7 @@ const read=name=>readFileSync(name,'utf8');
 const page=read('ai-native-company.html');
 const js=read('aria-ai-native.js');
 test('founder story is discoverable and includes six chapters and the four scenario paths',()=>{
- assert.match(read('index.html'),/href="ai-native-company\.html">Explore the company experiment/);
+ assert.match(read('index.html'),/href="ai-native-company\.html#company-dashboard">Start the story →/);
  assert.match(read('aria-explore.html'),/href="ai-native-company\.html"/);
  assert.equal([...page.matchAll(/class="anc-number"/g)].length,6);
  assert.deepEqual([...page.matchAll(/data-decision="(.*?)"/g)].map(m=>m[1]),['approve','conditional','rescope','reject']);
@@ -46,7 +46,7 @@ test('all currency conversions are USD-first and numerically consistent with the
   assert.match(read('index.html'),/₹9 crore · planning assumption ₹90\/\$/);
 });
 test('explicit guided paths preserve both a local example and the existing own-team tools',()=>{
-  assert.match(page,/href="#how-to-simulate">Start simulation/);assert.match(read('index.html'),/href="ai-native-company.html#how-to-simulate">Explore the company simulation →/);
+  assert.match(page,/href="#how-to-simulate">Start simulation/);assert.match(read('index.html'),/href="ai-native-company.html#how-to-simulate">How to simulate →/);
   assert.match(page,/How to simulate/);assert.match(page,/No signup/);
   assert.match(page,/Watch agents work/);assert.match(page,/Optional: Play as an executive/);assert.match(page,/Simulate your own company/);
   for(const link of ['href="#snapshot">See the starting dashboard','href="#chairman">Try the Chairman case','href="enterprise-workflow.html?mode=team">Assess my team','href="strategy.html">Compare operating models','href="enterprise-workflow.html?mode=connect#ew-connect">Test my agent (optional)'])assert.ok(page.includes(link),link);

@@ -11,11 +11,11 @@ try{
   const p=await b.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await localOnly(p,site.origin);
   try{
    await p.goto(site.origin+'/index.html',{waitUntil:'domcontentloaded'});await p.locator('#aria-global-nav').waitFor();
-   const homeLink=p.getByRole('link',{name:'Explore the company experiment',exact:true});
+   const homeLink=p.getByRole('link',{name:'Start the story →',exact:true});
    assert.equal(await homeLink.isVisible(),true);
    assert.ok(await ratio(homeLink)>=4.5,'home CTA contrast');
    assert.ok(await ratio(p.locator('#ai-native-intro h2'))>=4.5,'home intro heading');
-   const topShortcut=p.getByRole('link',{name:'Explore the company simulation →',exact:true});
+   const topShortcut=p.getByRole('link',{name:'How to simulate →',exact:true});
    assert.equal(await topShortcut.isVisible(),true);
    assert.equal(await topShortcut.getAttribute('href'),'ai-native-company.html#how-to-simulate');
    if(width===320){await topShortcut.click();assert.match(p.url(),/ai-native-company.html#how-to-simulate$/);}

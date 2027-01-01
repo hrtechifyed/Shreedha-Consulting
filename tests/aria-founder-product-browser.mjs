@@ -11,14 +11,20 @@ try{for(const engine of [chromium,webkit]){
   try{
    const home=async()=>{await p.goto(site.origin+'/index.html');await p.locator('#aria-global-nav').waitFor()};
    await home();
-   assert.match(await p.locator('main h1').innerText(),/1,000 AI agents/);
-   assert.match(await p.locator('.founder-case').innerText(),/120%[\s\S]*30%[\s\S]*₹4.2 lakh/);
-   assert.match(await p.locator('.founder-case').innerText(),/Simulated contract after review, not actual revenue or savings/);
+   assert.match(await p.locator('main h1').innerText(),/Manage your AI team/);
+   assert.match(await p.locator('#discover .founder-lead').innerText(),/digital assistants.*human oversight/);
+   await p.locator('#at-allowed:enabled').waitFor();
+   assert.deepEqual(await p.locator('.at-pct').allTextContents(),['129%','72%','42%']);
+   assert.match(await p.locator('#at-advice').innerText(),/Give new work to Brook[\s\S]*72% → 86%[\s\S]*Atlas remains overloaded/);
+   await p.locator('#at-denied').click();assert.equal(await p.locator('#at-advice').getAttribute('data-decision'),'BLOCK');assert.match(await p.locator('#at-detail').innerText(),/cannot override human authority/);assert.match(await p.locator('#at-limit').innerText(),/No work executed/);
+   await p.locator('#at-allowed').click();assert.equal(await p.locator('#at-advice').getAttribute('data-decision'),'DELEGATE');
+   if(engine===chromium&&[390,1440].includes(width)){await (await import('node:fs/promises')).mkdir('visual-system-evidence',{recursive:true});await p.locator('#discover').screenshot({path:'visual-system-evidence/quick-team-'+width+'.png',animations:'disabled'});}
+   assert.equal(await p.locator('#discover').getByRole('link',{name:'Check my AI team →',exact:true}).getAttribute('href'),'enterprise-workflow.html?mode=team');
    assert.equal(await p.locator('.founder-path-grid>.founder-path').count(),4);
    assert.ok(await p.locator('#product-paths').evaluate(e=>e.compareDocumentPosition(document.querySelector('#film'))&Node.DOCUMENT_POSITION_FOLLOWING));
    assert.ok(await p.locator('#film').evaluate(e=>e.compareDocumentPosition(document.querySelector('#founder-guide'))&Node.DOCUMENT_POSITION_FOLLOWING));
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
-   for(const selector of ['main h1','.founder-before strong','.founder-after strong','.founder-case-decision strong','.founder-path .founder-path-action','.founder-path .hra-link']){
+   for(const selector of ['main h1','.at-agent strong','.at-pct','.at-advice strong','.at-choice button','.founder-path .founder-path-action','.founder-path .hra-link']){
     for(const el of await p.locator(selector).all())assert.ok(await ratio(el)>=4.5,selector+' contrast '+width);
    }
    const primary=()=>width>860?p.locator('#aria-global-nav .aria-global-links'):p.locator('.aria-mobile-bottom-dock');

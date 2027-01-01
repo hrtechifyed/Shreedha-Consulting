@@ -11,23 +11,23 @@ const severityLabels={critical:'Critical gap — pause',critical_unknown:'Critic
 function mountHealth(container){
  let mode='owner_reported',last=null;
  const tools=el('div',undefined,'chro-actions'),sample=button('chro-sample','Load fictional example'),clear=button('chro-clear','Start my own assessment',true),evaluate=button('chro-evaluate','Get my health brief'),exportBtn=button('chro-download','Download health brief',true);exportBtn.disabled=true;
- const state=el('p','Mode: your authorized anonymized team. All answers begin Not sure.','chro-note');state.id='chro-mode';state.setAttribute('role','status');
+ const state=el('p','Your anonymized team · All answers start Not sure.','chro-note');state.id='chro-mode';state.setAttribute('role','status');
  tools.append(sample,clear);container.replaceChildren(tools,state);
- const grid=el('div',undefined,'chro-grid');grid.id='chro-questions';const inputs={};
+ const grid=el('div',undefined,'chro-grid');grid.id='chro-questions';const inputs={};const guide=el('details',undefined,'chro-question-guide');guide.append(el('summary','Need help with the questions?'));const guideList=el('ul');guide.append(guideList);
  for(const d of DIMENSIONS){const group=el('fieldset',undefined,'chro-card'),legend=el('legend',d.label);group.append(legend);
   for(const q of QUESTIONS.filter(q=>q.dimension===d.id)){
    const wrap=el('div',undefined,'chro-field'),label=el('label',q.label+(q.critical?' · Critical safeguard':''));label.htmlFor='health-'+q.id;
-   const help=el('small',q.help);help.id='help-'+q.id;
+   const help=el('span',q.help);help.id='help-'+q.id;const guideItem=el('li');guideItem.append(el('strong',q.label+' '),help);guideList.append(guideItem);
    const select=el('select');select.id='health-'+q.id;select.setAttribute('aria-describedby',help.id);
-   for(const [value,text] of [['unknown','Not sure / insufficient evidence'],['yes','Yes — reported present'],['no','No — reported gap']]){const opt=el('option',text);opt.value=value;select.append(opt)}
-   inputs[q.id]=select;wrap.append(label,help,select);group.append(wrap);
+   for(const [value,text] of [['unknown','Not sure'],['yes','Yes'],['no','No']]){const opt=el('option',text);opt.value=value;select.append(opt)}
+   inputs[q.id]=select;wrap.append(label,select);group.append(wrap);
   }grid.append(group);
- }container.append(grid);
+ }container.append(grid,guide);
  const actions=el('div',undefined,'chro-actions');actions.append(evaluate,exportBtn);container.append(actions);
  const results=el('div',undefined,'chro-result');results.id='chro-health-result';results.hidden=true;results.setAttribute('role','region');results.setAttribute('aria-label','Health assessment result');results.setAttribute('tabindex','-1');container.append(results);
  const statusMessage=el('p');statusMessage.id='chro-health-status';statusMessage.setAttribute('role','status');container.append(statusMessage);
  const answers=()=>Object.fromEntries(QUESTIONS.map(q=>[q.id,inputs[q.id].value]));
- function resetResult(){last=null;results.hidden=true;results.replaceChildren();exportBtn.disabled=true;statusMessage.textContent='Answers changed. Get a new health brief to update the findings.'}
+ function resetResult(){last=null;results.hidden=true;results.replaceChildren();exportBtn.disabled=true;statusMessage.textContent='Answers changed. Update your brief.'}
  function render(focus=true){
   const values=answers();const r=evaluateHealth(values);last={schema:'aria.chro.health.v1',mode,answers:values,assessment:r,scope:'advisory self-report only; no individual employee data, monitoring, authorization or actions'};
   results.hidden=false;results.dataset.status=r.status;results.replaceChildren(el('p',mode==='fictional'?'Fictional example · local advisory brief':'Owner-reported inputs · local advisory brief','chro-kicker'),el('h3',r.label),el('p',r.summary));
@@ -36,8 +36,8 @@ function mountHealth(container){
   if(r.findings.length){results.append(el('h3','Priorities for a responsible person'));const list=el('ol',undefined,'chro-findings');for(const f of r.findings){const row=el('li');row.dataset.severity=f.severity;row.append(el('span',severityLabels[f.severity],'chro-severity'),el('strong',f.title),el('p',f.action));list.append(row)}results.append(list)}
   results.append(el('p',r.limitations,'chro-note'),el('p','Actions executed: 0. Human owners must verify and decide.'));exportBtn.disabled=false;statusMessage.textContent='Health brief ready. '+r.label+'.';if(focus){results.focus({preventScroll:true});results.scrollIntoView({block:"start",behavior:"instant"});}
  }
- sample.addEventListener('click',()=>{mode='fictional';for(const q of QUESTIONS)inputs[q.id].value=SAMPLE_ANSWERS[q.id]??'unknown';state.textContent='Mode: fictional example. Change any answer to explore a what-if scenario.';render(true)});
- clear.addEventListener('click',()=>{mode='owner_reported';for(const q of QUESTIONS)inputs[q.id].value='unknown';state.textContent='Mode: your authorized anonymized team. All answers begin Not sure.';resetResult();statusMessage.textContent='Ready for your own assessment.'});
+ sample.addEventListener('click',()=>{mode='fictional';for(const q of QUESTIONS)inputs[q.id].value=SAMPLE_ANSWERS[q.id]??'unknown';state.textContent='Fictional example · Change any answer.';render(true)});
+ clear.addEventListener('click',()=>{mode='owner_reported';for(const q of QUESTIONS)inputs[q.id].value='unknown';state.textContent='Your anonymized team · All answers start Not sure.';resetResult();statusMessage.textContent='Ready for your own assessment.'});
  for(const input of Object.values(inputs))input.addEventListener('change',resetResult);evaluate.addEventListener('click',()=>render());exportBtn.addEventListener('click',()=>{if(last)download(last,'aria-chro-health-brief.json')});
 }
 const keys=['health','passport','benchmark','learning','pilot'];
