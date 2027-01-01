@@ -21,7 +21,7 @@ try{
       if(await visibleHeader.count())assert.equal(await visibleHeader.isVisible(),false,name+' redundant header hidden');
       if(name==='index.html'){
        assert.equal(await page.getByRole('link',{name:'Explore the Agent Network',exact:false}).count(),1);
-       assert.equal(await page.getByRole('link',{name:'Watch agent interaction',exact:false}).count(),1);
+       assert.equal(await page.getByRole('link',{name:'View recorded exchange',exact:false}).count(),1);
        assert.equal(await page.locator('.hra-network-actions a').count(),2);
        if(width>=900)assert.ok(await isGrid(page.locator('#experience .aria-experience-grid')),'sample and optional decisions grouped in desktop grid');
        const details=page.locator('#experience details');await details.locator('summary').click();await details.getByRole('button',{name:'Ask for human approval',exact:true}).click();

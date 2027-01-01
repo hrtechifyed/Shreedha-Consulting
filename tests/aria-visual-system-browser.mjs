@@ -18,7 +18,7 @@ try{for(const engine of [chromium,webkit]){
     const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none';
     const colors=e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.color,s.borderTopColor]};
     const nav=width<=860?document.querySelector('.aria-mobile-bottom-dock'):document.querySelector('#aria-global-nav .aria-global-links');
-    const report={width:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyBg:getComputedStyle(document.body).backgroundColor,navColors:[...nav.querySelectorAll('a')].filter(vis).map(colors),heading:document.querySelector('main h1')?.textContent.trim()??'',groups:[],founder:null};
+    const report={width:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyBg:getComputedStyle(document.body).backgroundColor,navColors:[...nav.querySelectorAll('a')].filter(vis).map(colors),heading:document.querySelector('main h1')?.textContent.trim()??'',chapterLabel:/chapter\s+\d+\s+of\s+\d+|next chapter/i.test(document.body.innerText),groups:[],founder:null};
     for(const group of document.querySelectorAll(peerGroups)){
      if(!vis(group))continue;
      const gs=getComputedStyle(group);if(gs.display!=='grid')continue;
@@ -40,6 +40,7 @@ try{for(const engine of [chromium,webkit]){
     return report;
    },{peerGroups,width});
    checked++;const key=engine.name()+' '+width+' '+name;
+   if(result.chapterLabel)issues.push(key+' visible chapter label');
    if(result.scrollWidth>result.width+5)issues.push(key+' overflow '+result.scrollWidth);
    if(result.bodyBg!=='rgb(245, 248, 252)')issues.push(key+' canvas '+result.bodyBg);
    if(!result.navColors.length||result.navColors.some(c=>!['rgb(233, 243, 251)','rgb(255, 255, 255)'].includes(c[0])||c[1]!=='rgb(32, 52, 74)'))issues.push(key+' navigation palette '+JSON.stringify(result.navColors));

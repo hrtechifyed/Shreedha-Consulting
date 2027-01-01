@@ -11,7 +11,7 @@ try{for(const engine of [chromium,webkit]){
   try{
    const home=async()=>{await p.goto(site.origin+'/index.html');await p.locator('#aria-global-nav').waitFor()};
    await home();
-   assert.match(await p.locator('main h1').innerText(),/Lead your AI team with confidence/);
+   assert.match(await p.locator('main h1').innerText(),/Understand your AI workforce. Stay in control./);
    assert.match(await p.locator('#discover .founder-lead').innerText(),/digital assistants.*human oversight/);
    await p.locator('#at-allowed:enabled').waitFor();
    assert.deepEqual(await p.locator('.at-pct').allTextContents(),['129%','72%','42%']);

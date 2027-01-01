@@ -5,10 +5,10 @@ import {readFileSync} from 'node:fs';
 const read=name=>readFileSync(name,'utf8');
 const page=read('ai-native-company.html');
 const js=read('aria-ai-native.js');
-test('founder story is discoverable and includes six chapters and the four scenario paths',()=>{
- assert.match(read('index.html'),/href="ai-native-company\.html#company-dashboard">Start the story →/);
+test('company operating model is discoverable and includes six business areas and the four scenario paths',()=>{
+ assert.match(read('index.html'),/href="ai-native-company\.html#company-dashboard">Open simulation →/);
  assert.match(read('aria-explore.html'),/href="ai-native-company\.html"/);
- assert.equal([...page.matchAll(/class="anc-number"/g)].length,6);
+ assert.equal((page.match(/class="anc-takeaway"/g)||[]).length,6);assert.doesNotMatch(page,/Six chapters|CHAPTER 0/i);
  assert.deepEqual([...page.matchAll(/data-decision="(.*?)"/g)].map(m=>m[1]),['approve','conditional','rescope','reject']);
  assert.deepEqual([...page.matchAll(/data-result="(.*?)"/g)].map(m=>m[1]),['approve','conditional','rescope','reject']);
  assert.match(page,/Nothing is submitted, signed or executed/);
