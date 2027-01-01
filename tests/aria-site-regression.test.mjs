@@ -218,7 +218,7 @@ test('Agent Network distinguishes pending social outreach, invitations and same-
 });
 
 test('all root pages load the final visual system and the homepage cards use one template',()=>{
- for(const page of readdirSync('.').filter(x=>x.endsWith('.html'))){const html=read(page);assert.match(html,/aria-visual-system\.css\?v=2/);assert.ok(html.lastIndexOf('aria-visual-system.css')>html.lastIndexOf('aria-site-nav.css'),page)}
+ for(const page of readdirSync('.').filter(x=>x.endsWith('.html'))){const html=read(page);assert.match(html,/aria-visual-system\.css\?v=3/);assert.ok(html.lastIndexOf('aria-visual-system.css')>html.lastIndexOf('aria-site-nav.css'),page)}
  const home=read('index.html');assert.equal((home.match(/class="founder-card-actions(?: hra-network-actions)?"/g)||[]).length,4);assert.equal((home.match(/class="founder-path-description"/g)||[]).length,4);
 });
 

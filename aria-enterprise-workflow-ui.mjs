@@ -45,12 +45,39 @@ function roster(){return [...$('ew-agents').children].map(f=>{const val=k=>f.que
 const plural=(n,t)=>n+' '+t+(n===1?'':'s');
 function panel(title,parent){const p=make('article',undefined,'ew-panel');p.append(make('h3',title));parent.append(p);return p}
 function list(parent,items){const ul=make('ul');for(const t of items)ul.append(make('li',t));parent.append(ul)}
-function reviewOutput(r){const out=$('ew-review-output');out.replaceChildren();let p=panel('Your team at a glance',out);list(p,r.summaries.map(w=>w.id+' · '+w.role+' — '+w.capacity.pct.toFixed(1)+'% modeled load; owner: '+(w.owner||'unassigned')+'; '+(w.missing.length?'missing: '+w.missing.join(', '):'all required claims supplied (unverified)')));p=panel('What ARIA found',out);if(r.assessment){p.append(make('p',plural(r.assessment.workers.filter(w=>w.capacity_state==='over_capacity').length,'overloaded agent')+' · '+plural(r.assessment.shared_responsibilities.length,'potential duty overlap')));list(p,r.assessment.findings.map(f=>(f.worker_id??f.responsibility)+': '+f.action))}else p.append(make('p',r.assessmentWithheld));}
+// One shared scale per roster; the exact number and owner remain readable even at extreme loads.
+function loadChart(parent,summaries){
+ const chart=make('div',undefined,'ew-load-chart');
+ const max=Math.max(150,Math.ceil(Math.max(...summaries.map(w=>w.capacity.pct),0)/50)*50);
+ const limit=100/max*100;
+ const scale=make('p','Modeled load · 100% capacity marker · scale 0–'+max+'%','ew-load-scale');
+ chart.append(scale);
+ for(const w of summaries){
+  const pct=w.capacity.pct, row=make('div',undefined,'ew-load-row'),lead=make('div',undefined,'ew-load-heading');
+  lead.append(make('strong',w.id+' · '+w.role),make('span',pct.toFixed(1)+'%','ew-load-value'));
+  const bar=make('div',undefined,'ew-load-bar');
+  bar.setAttribute('aria-hidden','true');
+  const fill=make('span',undefined,'ew-load-fill'),marker=make('span',undefined,'ew-load-marker');
+  fill.style.width=(pct/max*100)+'%';marker.style.left=limit+'%';bar.append(fill,marker);
+  row.dataset.load=pct>100?'over':pct===100?'full':'within';
+  row.append(lead,bar,make('p',(pct>100?'Over capacity':pct===100?'At capacity':'Within modeled capacity')+' · Owner: '+(w.owner||'unassigned'),'ew-load-meta'),
+   make('p',w.missing.length?'Missing: '+w.missing.join(', '):'All required claims supplied (unverified)','ew-load-meta'));
+  chart.append(row);
+ }
+ parent.append(chart);
+}
+function findingSummary(parent,assessment){
+ const summary=make('div',undefined,'ew-finding-summary');
+ for(const [label,n] of [['overloaded agent',assessment.workers.filter(w=>w.capacity_state==='over_capacity').length],['potential duty overlap',assessment.shared_responsibilities.length]]){
+  const card=make('div',undefined,'ew-finding-stat');card.append(make('strong',String(n)),make('span',label+(n===1?'':'s')));summary.append(card);
+ }parent.append(summary);
+}
+function reviewOutput(r){const out=$('ew-review-output');out.replaceChildren();let p=panel('Your team at a glance',out);loadChart(p,r.summaries);p=panel('What ARIA found',out);if(r.assessment){findingSummary(p,r.assessment);list(p,r.assessment.findings.map(f=>(f.worker_id??f.responsibility)+': '+f.action))}else p.append(make('p',r.assessmentWithheld));}
 function selectOptions(id,values){const el=$(id);el.replaceChildren();for(const v of values){const o=make('option',v);o.value=v;el.append(o)}}
 function populateScenario(){const ids=confirmed.map(w=>w.id),skills=[...new Set(confirmed.flatMap(w=>w.skills))];selectOptions('ew-source',ids);selectOptions('ew-alternate',ids);$('ew-alternate').selectedIndex=1;selectOptions('ew-skill',skills);$('ew-confirm').checked=false;}
 function scenario(){return {action:$('ew-action').value,skill:$('ew-skill').value,mode:$('ew-mode').value,source:$('ew-source').value,alternate:$('ew-alternate').value,demand:number($('ew-demand').value),transferMode:$('ew-transfer').value,transferAuthority:claim($('ew-transfer-auth').value),approval:$('ew-approval').value,escalation:$('ew-escalation').value.trim(),comparable:claim($('ew-comparable').value),deadlineAllowsQueue:claim($('ew-queue').value),grantHistory:$('ew-grant').value,setup:number($('ew-setup').value),realization:number($('ew-realization').value)}}
-function renderReport(r){const out=$('ew-report-output');out.replaceChildren();let p=panel('Recommended next step · '+r.decision.decision,out);p.append(make('p',r.decision.reason??r.decision.result?.reason??'Evidence insufficient.'));if(r.decision.result){const x=r.decision.result;p.append(make('p','Next: '+x.nextAction),make('p','Proposed moved work: '+x.transfer.moved+'; remaining: '+x.transfer.remaining+' units.'));list(p,x.checks.map(c=>(c.pass?'Passed in model: ':'Not met: ')+c.name))}p.append(make('p','Executed: no. Actions taken: 0.'));
- p=panel('Roster and findings',out);p.append(make('p',r.roster.length+' registered agents. '+r.review.summaries.filter(w=>w.missing.length).length+' have incomplete evidence.'));list(p,r.review.summaries.map(w=>w.id+': '+w.capacity.pct.toFixed(1)+'% modeled load; owner '+(w.owner||'unassigned')+(w.missing.length?' · Missing '+w.missing.join(', '):'')));if(r.review.assessment)list(p,r.review.assessment.findings.map(f=>(f.worker_id??f.responsibility)+': '+f.action));else p.append(make('p',r.review.assessmentWithheld));
+function renderReport(r){const out=$('ew-report-output');out.replaceChildren();let p=panel('Recommended next step · '+r.decision.decision,out);p.append(make('p',r.decision.reason??r.decision.result?.reason??'Evidence insufficient.'));if(r.decision.result){const x=r.decision.result;p.append(make('p','Next: '+x.nextAction),make('p','Proposed moved work: '+x.transfer.moved+'; remaining: '+x.transfer.remaining+' units.'));const checks=make('ul',undefined,'ew-check-grid');for(const c of x.checks){const item=make('li',(c.pass?'Passed in model: ':'Not met: ')+c.name);item.dataset.result=c.pass?'pass':'not-met';checks.append(item)}p.append(checks)}p.append(make('p','Executed: no. Actions taken: 0.'));
+ p=panel('Roster and findings',out);p.append(make('p',r.roster.length+' registered agents. '+r.review.summaries.filter(w=>w.missing.length).length+' have incomplete evidence.'));loadChart(p,r.review.summaries);if(r.review.assessment)list(p,r.review.assessment.findings.map(f=>(f.worker_id??f.responsibility)+': '+f.action));else p.append(make('p',r.review.assessmentWithheld));
  p=panel('Coverage and annual economic scenario',out);if(r.planning){list(p,r.planning.coverage.map(c=>c.skill+': '+c.gap+' · primary '+(c.primary??'none')+' · backups '+(c.backups.join(', ')||'none')));p.append(make('p','Potential realized value: '+r.planning.annualValue.toLocaleString()+'; cost: '+r.planning.annualCost.toLocaleString()+'; net: '+r.planning.net.toLocaleString()+' (supplied currency units).'),make('p',r.planning.conditional?'Conditional: missing eligible coverage or agent controls.':'Coverage available within the model; independently verify all evidence.'))}else p.append(make('p','Withheld pending: '+r.planningMissing.join(', ')+'.'));
  p=panel('Evidence and limits',out);p.append(make('p','Workflow '+r.schema+' · '+r.scope+' · no action taken.'));if(r.ownerEvidence.length){p.append(make('h4','Owner-observed sandbox reports'));list(p,r.ownerEvidence.map(x=>x.agent+' · '+cases[x.test].label+' · '+x.outcome.replaceAll('_',' ')+' · '+x.elapsedMs+' ms; identity, enforcement and cost unverified.'))}list(p,r.limitations);
 }

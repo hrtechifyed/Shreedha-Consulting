@@ -282,3 +282,21 @@ body.aria-cosmic[data-page="ai-native-company"] #company-dashboard .run-panel{bo
 body.aria-cosmic[data-page="ai-native-company"] #company-dashboard progress{accent-color:#0863ba}
 @media(max-width:760px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero::before{background-position:55% center;opacity:.84}}
 @media(prefers-reduced-motion:reduce){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero::before{animation:none!important;transform:none!important}}
+
+
+/* Chapter storyboard: small semantic diagrams replace paragraphs of explanation. */
+body.aria-cosmic[data-page] main .aria-story-rail .aria-story-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:12px}
+body.aria-cosmic[data-page] main .aria-story-caption{display:grid;gap:5px;min-width:0}
+body.aria-cosmic[data-page] main .aria-story-scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
+body.aria-cosmic[data-page] main .aria-story-scene .aria-story-beat{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;padding:9px 6px;min-width:0;min-height:51px;border:1px solid #426889;border-radius:9px;background:#123451;color:#e3f5ff!important}
+body.aria-cosmic[data-page] main .aria-story-beat svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:#8adcff;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+body.aria-cosmic[data-page] main .aria-story-beat .aria-story-beat-label{font-size:12px;line-height:1.24;font-weight:750;color:#e3f5ff!important;overflow-wrap:anywhere}
+body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{content:'›';position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:#8adcff;font-size:20px;line-height:1}
+@media(max-width:760px){
+ body.aria-cosmic[data-page] main .aria-story-rail .aria-story-context{grid-template-columns:1fr;gap:9px}
+ body.aria-cosmic[data-page] main .aria-story-scene{gap:12px}
+ body.aria-cosmic[data-page] main .aria-story-scene .aria-story-beat{flex-direction:column;gap:4px;padding:6px 3px;min-height:56px}
+ body.aria-cosmic[data-page] main .aria-story-beat svg{width:18px;height:18px;flex-basis:18px}
+ body.aria-cosmic[data-page] main .aria-story-beat .aria-story-beat-label{font-size:11px}
+ body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{right:-10px}
+}
