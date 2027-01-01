@@ -1,15 +1,15 @@
 (()=>{'use strict';if(document.getElementById('aria-global-nav'))return;
 const page=location.pathname.split('/').pop()||'index.html';
-// A single task-based navigation for all 28 public pages. Technical content is retained.
+// A single task-based navigation for all 29 public pages. Technical content is retained.
 const links=[['Home','./'],['Simulation','ai-native-company.html#how-to-simulate'],['Assess team','enterprise-workflow.html'],['Test agent','enterprise-workflow.html?mode=connect#ew-connect'],['Agent Network','agent-connector.html#agent-network-overview'],['Evidence','transparency.html']];
 const menuPrimary=[...links,['Learn the basics','technology-explained.html'],['All tools & research','aria-explore.html'],['Feedback & help','collaborate.html']];
 const menuGroups=[
- ['Decision tools',[['Quick assessment','assess-agents.html'],['Estimate value','business-value.html'],['Compare AI work models','strategy.html'],['Workload & assignment simulator','workforce-intelligence.html'],['HR leadership examples','hr-leadership-cases.html']]],
+ ['Decision tools',[['AI Workforce Health Check','chro-health-check.html'],['Quick assessment','assess-agents.html'],['Estimate value','business-value.html'],['Compare AI work models','strategy.html'],['Workload & assignment simulator','workforce-intelligence.html'],['HR leadership examples','hr-leadership-cases.html']]],
  ['Technical tools & research',[['Structured records and receipts','workforce-assessment.html'],['Governance examples','governance-lab.html'],['Agent directories','agent-network.html'],['Agent access','agent-access.html'],['Research archive','legacy-explore.html'],['Behind the build','case-study.html']]],
  ['Advanced workspaces',[['Technical workspace','workspace.html'],['Founder control room','founder-command-centre.html'],['Service status dashboard','mission-control.html'],['HR project studio','studio.html'],['Operations','operations.html'],['Pilot','pilot.html'],['HR consulting','hr.html']]],
  ['More learning',[['Guided example','guided-tour.html'],['Explore technology','explore.html']]]
 ];
-const sections={simulation:['ai-native-company.html'],home:['index.html'],assess:['enterprise-workflow.html','assess-agents.html'],learn:['technology-explained.html','guided-tour.html','explore.html'],network:['agent-connector.html'],evidence:['transparency.html','collaborate.html','case-study.html'],tools:['aria-explore.html','business-value.html','strategy.html','workforce-intelligence.html','workforce-assessment.html','governance-lab.html','hr-leadership-cases.html','founder-command-centre.html','workspace.html','mission-control.html','agent-network.html','agent-access.html','legacy-explore.html','hr.html','studio.html','operations.html','pilot.html']};
+const sections={simulation:['ai-native-company.html'],home:['index.html'],assess:['enterprise-workflow.html','assess-agents.html','chro-health-check.html'],learn:['technology-explained.html','guided-tour.html','explore.html'],network:['agent-connector.html'],evidence:['transparency.html','collaborate.html','case-study.html'],tools:['aria-explore.html','business-value.html','strategy.html','workforce-intelligence.html','workforce-assessment.html','governance-lab.html','hr-leadership-cases.html','founder-command-centre.html','workspace.html','mission-control.html','agent-network.html','agent-access.html','legacy-explore.html','hr.html','studio.html','operations.html','pilot.html']};
 const section=Object.entries(sections).find(([,pages])=>pages.includes(page))?.[0]||'tools';
 const mode=new URLSearchParams(location.search).get('mode');
 const mark=(a,label,href)=>{const same=page===(href==='./'?'index.html':href.split(/[?#]/)[0]);
