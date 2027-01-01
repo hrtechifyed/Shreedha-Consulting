@@ -22,9 +22,14 @@ try{
  assert.ok(await home.locator('svg').isVisible());
  assert.equal(await bar.locator('a').first().getAttribute('aria-label'),'Home');
  const palette=a=>a.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color,s.borderTopColor]});
- const expected=await palette(menu.locator('summary').first());
+ const menuPalette=await palette(menu.locator('summary').first());
+ assert.deepEqual(menuPalette,['rgb(233, 243, 251)','rgb(32, 52, 74)',width<=860?'rgb(193, 216, 239)':'rgba(0, 0, 0, 0)']);
  for(const button of await bar.locator('a').all()){
-   assert.deepEqual(await palette(button),expected);
+   const [bg,fg,border]=await palette(button);
+   assert.equal(fg,'rgb(32, 52, 74)');
+   if(width<=860){assert.equal(bg,'rgb(233, 243, 251)');assert.equal(border,'rgb(193, 216, 239)');}
+   else {assert.equal(border,'rgba(0, 0, 0, 0)');if(await button.getAttribute('aria-current'))assert.equal(bg,'rgb(233, 243, 251)');else assert.ok(['rgb(255, 255, 255)','rgb(233, 243, 251)'].includes(bg));}
+   assert.ok(await contrast(button)>=4.5,'nav contrast');
    assert.ok(await inViewport(button),JSON.stringify(await button.evaluate(el=>({label:el.getAttribute("aria-label")||el.textContent,box:el.getBoundingClientRect().toJSON(),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,viewport:innerWidth,font:getComputedStyle(el).fontSize,child:el.querySelector("span")?.getBoundingClientRect().toJSON()}))));
  }
  const sim=width>860?nav.getByRole('link',{name:'Simulation',exact:true}):dock.getByRole('link',{name:'Simulation',exact:true});

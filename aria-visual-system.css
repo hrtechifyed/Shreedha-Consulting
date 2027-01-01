@@ -263,3 +263,6 @@ body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-stor
  body.aria-cosmic[data-page="chro-health-check"] .chro-principle{padding:14px}
  body.aria-cosmic[data-page="index"] #discover .founder-assurance{margin:12px 0 4px;gap:4px 10px}
 }
+
+/* The mobile menu and dock use the same clear outline. */
+@media(max-width:860px){body.aria-cosmic[data-page] #aria-global-nav .aria-contact-menu>summary{border-color:#c1d8ef!important}}
