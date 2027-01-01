@@ -169,102 +169,56 @@ body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-stor
 body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-next-actions>a.aria-story-primary{color:#fff!important}
 
 
-/* ARIA's own infrastructure-inspired treatment: dark, luminous first chapter, calm reading surfaces thereafter. */
+/* Professional product presentation: a quiet light canvas and a focused dark product preview.
+   The original film and artwork remain in the repository, not as decorative page backgrounds. */
 body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{
- --aria-hero-glow:#25c7f4;
- max-width:none!important;
- padding-inline:max(24px,calc((100% - 1336px)/2))!important;
- background:radial-gradient(ellipse at 91% 3%,#125f82 0%,transparent 46%),linear-gradient(120deg,#071c35 0%,#0b3155 100%) #071c35!important;
- border-bottom:1px solid #16486b!important
+ background:#f5f8fc!important;border-bottom:1px solid #d5e5f1;
+ grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(22px,4vw,58px);
 }
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1{color:#f8fbff!important;letter-spacing:-.04em}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1 span{color:var(--aria-hero-glow)!important}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy :is(.eyebrow,.founder-assurance,.founder-direct){color:#bce7fa!important}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .founder-lead{color:#e3f3ff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy :is(.founder-case-link,.founder-direct a,.anc-hero-shortcut a){color:#8adcff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .actions .btn.primary{background:#0863ba!important;border:1px solid #2589dd!important;color:#fff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .actions .btn.secondary{background:#153a5d!important;border:1px solid #8bc9ef!important;color:#fff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy :is(a,button):focus-visible{outline:3px solid #25c7f4!important;outline-offset:4px}
-body.aria-cosmic[data-page="index"] #discover .founder-case{background:#fff!important;border:1px solid #b9d6ea!important;border-top:4px solid #25c7f4!important;box-shadow:0 18px 45px #02122455}
-body.aria-cosmic[data-page="index"] #discover .founder-case h2{color:#20344a!important}
-@media(max-width:760px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding-inline:20px!important}}
-@media(max-width:480px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding-inline:16px!important}}
-
-/* Original cinematic worldbuilding: a quiet, illuminated infrastructure city.
-   The scene is decorative and silent; the actual UI remains semantic HTML. */
-body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{
- position:relative;isolation:isolate;overflow:hidden;
- background:#071c35!important;
-}
-body.aria-cosmic[data-page="index"] #discover.aria-founder-hero::before{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(90deg,rgba(3,17,34,.97) 0%,rgba(7,28,53,.85) 43%,rgba(7,28,53,.38) 74%,rgba(7,28,53,.12) 100%),linear-gradient(0deg,rgba(3,17,34,.70),transparent 43%),url('assets/aria-cinema-city-v1.webp') center right/cover no-repeat;
- transform:scale(1.02);
- animation:aria-cinema-pan 28s ease-in-out infinite alternate
-}
-@keyframes aria-cinema-pan{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.08) translateX(-.8%)}}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy>p.eyebrow{color:#a9e7ff!important;letter-spacing:.14em;font-weight:800}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1{font-weight:790!important;line-height:1.045!important}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1 span{text-shadow:0 0 24px #25c7f42a}
-body.aria-cosmic[data-page="index"] #discover .founder-case{
- background:#102a45!important;
- border:1px solid #427395!important;border-top:3px solid #25c7f4!important;
- box-shadow:0 18px 50px #020c1d66
-}
+body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1{color:#102b49!important;font-weight:790!important;letter-spacing:-.055em;line-height:1.05!important}
+body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1 span{color:#0863ba!important;text-shadow:none}
+body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .eyebrow{color:#07508f!important;letter-spacing:.085em;font-weight:800}
+body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .founder-lead{color:#445970!important}
+body.aria-cosmic[data-page="index"] #discover .founder-hero-copy .actions .btn.secondary{background:#fff!important;color:#07508f!important;border:1px solid #9bbad7!important}
+body.aria-cosmic[data-page="index"] #discover .founder-case{background:#102a45!important;border:1px solid #31597e!important;border-radius:18px!important;box-shadow:0 16px 40px #102a4526}
 body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-kicker{background:#153d5d!important;color:#bcecff!important;border-color:#427395}
 body.aria-cosmic[data-page="index"] #discover .founder-case figcaption h2{color:#fff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case figcaption p{color:#c5dff1!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-compare>div{background:#34271e!important;border-color:#a16936;color:#fff}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-compare>.founder-after{background:#0b383a!important;border-color:#3b9b91;color:#fff}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-compare span{color:#f6faff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-before strong{color:#ffbf78!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-after strong{color:#72e5c1!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-compare small{color:#e8f0f6!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-meter{background:#2f5268}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-before .founder-meter i{background:#ef9c51}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-after .founder-meter i{background:#53d6ae}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-meter b{border-color:#d8e8ee}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-decision{border-top-color:#427395}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-decision>span{color:#e1f3ff!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-decision strong{color:#72e5c1!important}
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-decision strong span,
-body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-decision small{color:#c5dff1!important}
 body.aria-cosmic[data-page="index"] #discover .founder-case .founder-case-link{color:#8adcff!important}
-/* Intertitles are cinematic; data, forms and records are intentionally light below them. */
-body.aria-cosmic[data-page] main .aria-story-rail,
-body.aria-cosmic[data-page] main .aria-story-next{
- background:linear-gradient(110deg,rgba(4,21,40,.98),rgba(10,42,70,.94) 65%,rgba(9,48,75,.87)),url('assets/aria-cinema-city-v1.webp') center 55%/cover no-repeat #071c35!important;
- border:1px solid #2d547b!important;
- box-shadow:0 5px 18px #0a25461a
+body.aria-cosmic[data-page="index"] #discover .founder-assurance{display:flex;flex-wrap:wrap;gap:6px 13px;list-style:none;padding:0;margin:18px 0 10px;color:#445970!important}
+body.aria-cosmic[data-page="index"] #discover .founder-assurance li{font-size:12px;color:#445970!important;font-weight:700}
+body.aria-cosmic[data-page="index"] #discover .founder-assurance li::before{content:'✓';color:#07508f;font-weight:900;margin-right:5px}
+body.aria-cosmic[data-page="index"] #discover .founder-direct a{color:#07508f!important}
+body.aria-cosmic[data-page="index"] .founder-path-number svg{width:23px;height:23px}
+body.aria-cosmic[data-page="index"] .founder-path-grid .founder-path-number{border-radius:8px}
+body.aria-cosmic[data-page="index"] .founder-path-grid>article.founder-path{box-shadow:none!important}
+body.aria-cosmic[data-page="index"] .founder-card-actions>.founder-card-secondary{background:#fff}
+body.aria-cosmic[data-page="index"] main>.founder-section{padding-top:clamp(28px,3.4vw,44px)!important;padding-bottom:clamp(28px,3.4vw,44px)!important}
+body.aria-cosmic[data-page="index"] #product-paths{border-bottom:1px solid var(--aria-v-border)}
+body.aria-cosmic[data-page="index"] .founder-film .aria42-film{border-radius:12px}
+body.aria-cosmic[data-page="index"] #discover .founder-case .at-advice{border-radius:10px}
+body.aria-cosmic[data-page] main .aria-story-rail,body.aria-cosmic[data-page] main .aria-story-next{
+ background:#fff!important;border:1px solid #c4d5e6!important;box-shadow:none
 }
-body.aria-cosmic[data-page] main .aria-story-rail .aria-story-node{
- background:#102e4d!important;color:#dcefff!important;border-color:#31597e!important
-}
-body.aria-cosmic[data-page] main .aria-story-rail .aria-story-node .aria-story-node-label{color:#dcefff!important}
-body.aria-cosmic[data-page] main .aria-story-rail .aria-story-node .aria-story-number{background:#1d466c!important;color:#d8f2ff!important}
-body.aria-cosmic[data-page] main .aria-story-rail .aria-story-node[aria-current=step]{
- background:#1a456b!important;color:#fff!important;border-color:#25c7f4!important;box-shadow:inset 0 -2px #25c7f4
-}
-body.aria-cosmic[data-page] main .aria-story-rail .aria-story-node[aria-current=step] .aria-story-number{
- background:#0863ba!important;color:#fff!important
-}
-body.aria-cosmic[data-page] main .aria-story-rail .aria-story-stage-title{color:#8adcff!important}
-body.aria-cosmic[data-page] main .aria-story-rail .aria-story-stage-detail{color:#dcefff!important}
-body.aria-cosmic[data-page] main .aria-story-next .aria-story-next-kicker{color:#8adcff!important}
-body.aria-cosmic[data-page] main .aria-story-next .aria-story-next-title{color:#fff!important}
-body.aria-cosmic[data-page] main .aria-story-next .aria-story-next-copy{color:#dcefff!important}
-body.aria-cosmic[data-page] main .aria-story-next-actions>a.aria-story-primary{background:#0863ba!important;color:#fff!important;border-color:#3695e6!important}
-body.aria-cosmic[data-page] main .aria-story-next-actions>a.aria-story-secondary{background:#153a5d!important;color:#e3f5ff!important;border-color:#427395!important}
-body.aria-cosmic[data-page] main :is(.aria-story-rail,.aria-story-next) a:focus-visible{outline:3px solid #25c7f4!important}
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-rail :is(.aria-story-node-label,.aria-story-stage-detail),
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-next .aria-story-next-copy{color:#dcefff!important}
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-rail .aria-story-node .aria-story-number{color:#d8f2ff!important}
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-rail .aria-story-node[aria-current=step] .aria-story-number,
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-next .aria-story-next-title,
+body.aria-cosmic[data-page] main .aria-story-rail .aria-story-node[aria-current=step] .aria-story-number{background:#0863ba!important;color:#fff!important}
+body.aria-cosmic[data-page] main .aria-story-rail .aria-story-node .aria-story-node-label{color:#20344a!important}
+body.aria-cosmic[data-page] main .aria-story-rail .aria-story-stage-title,body.aria-cosmic[data-page] main .aria-story-next .aria-story-next-kicker{color:#07508f!important}
+body.aria-cosmic[data-page] main .aria-story-rail .aria-story-stage-detail,body.aria-cosmic[data-page] main .aria-story-next .aria-story-next-copy{color:#445970!important}
+body.aria-cosmic[data-page] main .aria-story-next .aria-story-next-title{color:#20344a!important}
+body.aria-cosmic[data-page] main .aria-story-next-actions>a.aria-story-primary{color:#fff!important}
+body.aria-cosmic[data-page] main .aria-story-next-actions>a.aria-story-secondary{background:#fff!important;color:#07508f!important;border-color:#c4d5e6!important}
+body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-rail .aria-story-node[aria-current=step] .aria-story-number{color:#fff!important}
 body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-next-actions>a.aria-story-primary{color:#fff!important}
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-rail .aria-story-stage-title,
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-next .aria-story-next-kicker{color:#8adcff!important}
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-next-actions>a.aria-story-secondary{color:#e3f5ff!important}
+@media(max-width:760px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{grid-template-columns:minmax(0,1fr);padding-inline:20px!important}}
+@media(max-width:480px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero{padding-inline:16px!important}}
+/* Shared chrome: fewer decorative effects and readable, aligned surfaces. */
+body.aria-cosmic[data-page] #aria-global-nav{box-shadow:none}
+body.aria-cosmic[data-page] #aria-global-nav .aria-nav-inner{width:min(1360px,100% - 32px)}
+body.aria-cosmic[data-page] #aria-global-nav .aria-global-links a,body.aria-cosmic[data-page] #aria-global-nav .aria-contact-menu>summary{border-color:transparent!important;border-radius:7px;font-weight:700}
+body.aria-cosmic[data-page] #aria-global-nav .aria-global-links a:not([aria-current]):not(:hover){background:#fff!important}
+body.aria-cosmic[data-page] #aria-global-nav .aria-global-links a[aria-current]{background:#e9f3fb!important}
+body.aria-cosmic[data-page] main :is(.card,.panel,.tile,.step,.report-card,.feature,.module){box-shadow:0 1px 2px #20344a0b;border-radius:12px}
+body.aria-cosmic[data-page] main :is(.card,.panel,.tile,.step,.feature):hover{transform:none;box-shadow:0 1px 3px #20344a15}
+body.aria-cosmic[data-page] footer[data-aria-unified=true]{background:#fff!important}
 /* The company operating room reads like a command centre without hiding or simulating controls. */
 body.aria-cosmic[data-page="ai-native-company"] .run-company{background:#edf5fc!important;border-color:#8ebbdc!important}
 body.aria-cosmic[data-page="ai-native-company"] #company-dashboard .run-head{padding:14px 16px;border-radius:12px;background:#071c35!important;border:1px solid #31597e}
@@ -280,18 +234,18 @@ body.aria-cosmic[data-page="ai-native-company"] #company-dashboard .run-exec,
 body.aria-cosmic[data-page="ai-native-company"] #company-dashboard .run-kpi,
 body.aria-cosmic[data-page="ai-native-company"] #company-dashboard .run-panel{border-color:#b9d5e9!important}
 body.aria-cosmic[data-page="ai-native-company"] #company-dashboard progress{accent-color:#0863ba}
-@media(max-width:760px){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero::before{background-position:55% center;opacity:.84}}
-@media(prefers-reduced-motion:reduce){body.aria-cosmic[data-page="index"] #discover.aria-founder-hero::before{animation:none!important;transform:none!important}}
+
+
 
 
 /* Chapter storyboard: small semantic diagrams replace paragraphs of explanation. */
 body.aria-cosmic[data-page] main .aria-story-rail .aria-story-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:12px}
 body.aria-cosmic[data-page] main .aria-story-caption{display:grid;gap:5px;min-width:0}
 body.aria-cosmic[data-page] main .aria-story-scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
-body.aria-cosmic[data-page] main .aria-story-scene .aria-story-beat{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;padding:9px 6px;min-width:0;min-height:51px;border:1px solid #426889;border-radius:9px;background:#123451;color:#e3f5ff!important}
-body.aria-cosmic[data-page] main .aria-story-beat svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:#8adcff;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
-body.aria-cosmic[data-page] main .aria-story-beat .aria-story-beat-label{font-size:12px;line-height:1.24;font-weight:750;color:#e3f5ff!important;overflow-wrap:anywhere;min-width:0;max-width:100%}
-body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{content:'›';position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:#8adcff;font-size:20px;line-height:1}
+body.aria-cosmic[data-page] main .aria-story-scene .aria-story-beat{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;gap:7px;padding:9px 6px;min-width:0;min-height:51px;border:1px solid #c4d5e6;border-radius:8px;background:#f5f8fc;color:#20344a!important}
+body.aria-cosmic[data-page] main .aria-story-beat svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:#0863ba;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+body.aria-cosmic[data-page] main .aria-story-beat .aria-story-beat-label{font-size:12px;line-height:1.24;font-weight:750;color:#20344a!important;overflow-wrap:anywhere;min-width:0;max-width:100%}
+body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{content:'›';position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:#0863ba;font-size:20px;line-height:1}
 @media(max-width:760px){
  body.aria-cosmic[data-page] main .aria-story-rail .aria-story-context{grid-template-columns:1fr;gap:9px}
  body.aria-cosmic[data-page] main .aria-story-scene{gap:12px}
@@ -301,4 +255,4 @@ body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{conten
  body.aria-cosmic[data-page] main .aria-story-beat:not(:last-child)::after{right:-10px}
 }
 /* Preserve the visual captions inside the historical network text override. */
-body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-scene .aria-story-beat .aria-story-beat-label{color:#e3f5ff!important}
+body.aria-cosmic[data-page="agent-connector"] #agent-network-overview .aria-story-scene .aria-story-beat .aria-story-beat-label{color:#20344a!important}

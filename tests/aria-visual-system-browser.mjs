@@ -42,7 +42,7 @@ try{for(const engine of [chromium,webkit]){
    checked++;const key=engine.name()+' '+width+' '+name;
    if(result.scrollWidth>result.width+5)issues.push(key+' overflow '+result.scrollWidth);
    if(result.bodyBg!=='rgb(245, 248, 252)')issues.push(key+' canvas '+result.bodyBg);
-   if(!result.navColors.length||result.navColors.some(c=>c[0]!=='rgb(233, 243, 251)'||c[1]!=='rgb(32, 52, 74)'))issues.push(key+' navigation palette '+JSON.stringify(result.navColors));
+   if(!result.navColors.length||result.navColors.some(c=>!['rgb(233, 243, 251)','rgb(255, 255, 255)'].includes(c[0])||c[1]!=='rgb(32, 52, 74)'))issues.push(key+' navigation palette '+JSON.stringify(result.navColors));
    for(const g of result.groups){if(g.topDelta>3||g.widthDelta>3||g.heightDelta>3)issues.push(key+' peer cards '+JSON.stringify(g))}
    if(result.founder){
     const cards=result.founder;
