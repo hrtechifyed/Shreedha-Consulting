@@ -1,8 +1,8 @@
 /* Customer-first quick demo. Keep colors paired and controls accessible at 320px. */
 body.aria-cosmic[data-page="index"] #discover .aria-team-demo{padding:clamp(12px,2vw,20px)!important;min-width:0}
 body.aria-cosmic[data-page="index"] #discover .aria-team-demo figcaption h2{font-size:clamp(19px,2.2vw,25px);margin:7px 0 10px}
-body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1{font-size:clamp(36px,5.2vw,72px)!important;max-width:11ch}
-body.aria-cosmic[data-page="index"] #discover .founder-lead{max-width:43ch}
+body.aria-cosmic[data-page="index"] #discover .founder-hero-copy h1{font-size:clamp(36px,4.6vw,68px)!important;max-width:15ch}
+body.aria-cosmic[data-page="index"] #discover .founder-lead{max-width:48ch}
 body.aria-cosmic[data-page="index"] #discover .at-human{display:grid;grid-template-columns:30px 1fr;gap:1px 8px;align-items:center;max-width:230px;margin:0 auto;background:#153b5c;color:#f5fbff;border:1px solid #577d9e;padding:8px 10px;border-radius:10px;font-size:13px}
 body.aria-cosmic[data-page="index"] #discover .at-human svg{grid-row:span 2;width:27px;height:27px}
 body.aria-cosmic[data-page="index"] #discover .at-human span{font-size:11px;color:#c6e6ff!important}
